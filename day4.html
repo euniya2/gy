@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAY 4 | 데이터 대시보드로 회의 준비하기</title>
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#f6f6f9; --card:#fff; --ink:#1c1b22; --dim:#5d5b68;
+    --line:#e4e3ea; --code:#f3f2f7;
+    --accent:#3b3577; --accent2:#6e5fb0; --red:#c8323f; --teal:#23807f;
+    --grad:linear-gradient(90deg,#da3c48 0%,#d8539a 32%,#8a7cc0 64%,#7b9ecf 82%,#5ab8b7 100%);
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","맑은 고딕",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.72;font-size:16px;letter-spacing:-0.011em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .topline{height:6px;background:var(--grad)}
+  header{background:var(--accent);color:#fff;padding:22px 20px}
+  header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;z-index:10}
+  nav>.wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  nav>.urlbar{max-width:900px;margin:0 auto 9px;padding:0 20px 9px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line)}
+  .urlbar .label{font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:3px 9px;border-radius:4px;align-self:center}
+  .urlbar .addr{font-size:19px;font-weight:700;color:var(--red)}
+  .urlbar .links{margin-left:auto;display:flex;gap:6px;align-self:center}
+  nav a{display:inline-block;padding:6px 12px;border-radius:20px;font-size:13.5px;color:var(--accent);text-decoration:none;background:var(--code)}
+  nav a.on{background:var(--accent);color:#fff;font-weight:700}
+  nav .urlbar .links a{background:#fff;border:1px solid var(--accent2);color:var(--accent);font-weight:700;padding:5px 12px}
+  nav .urlbar .links a:hover{background:var(--accent);color:#fff}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
+  h2{font-size:20px;margin:0 0 4px;color:var(--accent);font-weight:700;letter-spacing:-0.02em}
+  .sub{color:var(--dim);font-size:14px;margin:0}
+  .ready{text-align:center;padding:70px 20px}
+  .ready b{display:block;font-size:30px;color:var(--accent);letter-spacing:-0.03em}
+  .ready span{display:block;margin-top:8px;color:var(--dim);font-size:15px}
+  footer{color:var(--dim);font-size:13px;text-align:center;padding:24px 20px}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap"><h1>DAY 4 | 데이터 대시보드로 회의 준비하기</h1></div></header>
+<nav>
+<div class="urlbar"><span class="label">실습 페이지</span><span class="addr">bit.ly/aiday04</span><span class="links"><a href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">📌 패들렛</a><a href="https://chatgpt.com" target="_blank" rel="noopener">💬 ChatGPT 열기</a></span></div>
+<div class="wrap" id="menu"><a href="#start" class="on">시작</a></div>
+</nav>
+<div class="wrap">
+<section>
+  <h2>오늘 할 일</h2>
+  <p class="sub">직책자 AI 모닝클래스 | 넷째 날</p>
+</section>
+<section class="ready"><b>준비 중입니다</b><span>수업 당일에 열립니다</span></section>
+</div>
+<footer>AI 모닝클래스 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다</footer>
+</body>
+</html>
