@@ -1,0 +1,102 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>상품본부 성과 대시보드</title><style>
+*{box-sizing:border-box} :root{--red:#b70928;--green:#237747;--line:#dedede} body{margin:0;background:#f5f5f5;color:#171717;font:13px/1.5 system-ui,'Malgun Gothic',sans-serif} main{max-width:1440px;margin:auto;padding:16px} header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px} h1{font-size:22px;margin:0} h2{font-size:15px;margin:0 0 6px} p{margin:0} .muted,small{font-size:12px;color:#666} button{font:inherit;font-weight:600;border:1px solid #bbb;background:white;color:#222;border-radius:5px;padding:8px 14px;cursor:pointer} .primary{background:var(--red);border-color:var(--red);color:white} button:focus-visible{outline:2px solid #555;outline-offset:2px} .actions{display:flex;gap:6px} section{background:white;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0} .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .number-card{min-height:94px;border:1px solid var(--line);border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center;min-width:0;overflow-wrap:anywhere} .metric-label{font-size:13px;font-weight:600} .metric-value{font-size:28px;color:#000;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums} .metric-detail{font-size:12px;color:#666} .middle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0} .middle section{height:420px;display:flex;flex-direction:column;overflow:hidden} .slot{flex:1;min-height:0;min-width:0;margin-top:8px;border:1px dashed #c5c5c5;border-radius:5px;background:#fafafa;overflow:hidden;overflow-wrap:anywhere} .table-wrap{overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:680px} th,td{padding:8px;border-bottom:1px solid #e5e5e5;text-align:left;overflow-wrap:anywhere} th{background:#f3f3f3;white-space:nowrap} .numeric{text-align:right;font-variant-numeric:tabular-nums} .empty{text-align:center;color:#666;padding:24px} .table-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap} dialog{width:min(680px,calc(100% - 24px));border:1px solid #bbb;border-radius:8px;padding:16px;color:#171717} dialog::backdrop{background:#0005} textarea{width:100%;min-height:150px;resize:vertical;font:inherit;margin:8px 0;padding:8px;border:1px solid #aaa;border-radius:4px} input{font:inherit;max-width:100%} .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px} #error{margin-top:8px;color:#333;white-space:pre-wrap} .bad{color:var(--red)} .good{color:var(--green)} @media(max-width:600px){main{padding:8px} section{padding:8px}.middle{gap:6px}.middle section{height:420px}.cards{gap:5px}}
+
+.chart-subtitle{font-size:12px;color:#666;font-weight:400;margin-left:6px}
+#comparisonSlot{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;overflow:hidden}
+.chart-empty{margin:auto;text-align:center;color:#666;font-size:13px}
+.chart-row{display:flex;align-items:center;gap:8px;min-width:0;min-height:26px;flex:1}
+.chart-name{width:23%;max-width:120px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.chart-track{position:relative;flex:1;min-width:0;height:24px}
+.chart-plot{position:absolute;inset:0 65px 0 0}
+.chart-bar{position:absolute;height:8px;border-radius:1px}
+.chart-bar.previous{top:3px;background:#c9c9c9}.chart-bar.current{top:13px;background:#555}.chart-bar.below{background:var(--red)}
+.chart-target{position:absolute;top:0;height:24px;width:2px;background:#222;transform:translateX(-1px)}
+.chart-rate{position:absolute;top:9px;line-height:16px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#222}
+.chart-legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12px;color:#555;padding-top:8px}.chart-legend[hidden]{display:none}.chart-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.swatch{display:inline-block;width:14px;height:8px;background:#555}.swatch.previous{background:#c9c9c9}.swatch.below{background:var(--red)}.swatch.target{width:2px;height:14px;background:#222;margin:0 6px}
+.chart-overflow{font-size:12px;color:#666;text-align:center;flex-shrink:0}
+@media(max-width:600px){.chart-name{font-size:12px;width:22%}.chart-row{gap:4px}.chart-legend{gap:3px 6px}}
+</style></head><body><main><header><div><h1>상품본부 성과 대시보드</h1><p class="muted">교육용 예시 · 가상 데이터</p></div><div class="actions"><button class="primary" id="openInput">데이터 넣기</button><button id="clearData">데이터 지우기</button></div></header>
+<section id="keyNumbers"><h2>꼭 볼 숫자</h2><div class="cards" id="numberCards"></div></section><div class="middle"><section id="teamComparison"><h2>팀별 비교 <span class="chart-subtitle">판로지원액 기준</span></h2><div id="comparisonSlot"></div><div class="chart-legend" id="comparisonLegend" hidden><span><i class="swatch previous"></i>전년 실적</span><span><i class="swatch current"></i>올해 실적</span><span><i class="swatch target"></i>목표</span><span><i class="swatch below"></i>달성률 95% 미만</span></div></section><section id="decisionTools"><h2>판단 도구</h2><p class="muted">성과 판단 기준과 등급을 표시할 자리입니다.</p><div class="slot" id="decisionSlot"></div></section></div>
+<section><div class="table-head"><h2>데이터 표</h2><span class="muted">단위: 백만 원</span></div><p class="muted">목표·실적·전년실적: 판로지원액 / 목표: 올해 사업계획 기준</p><div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div></section></main>
+<dialog id="inputDialog"><h2>데이터 넣기</h2><p>엑셀에서 열 이름을 포함해 복사한 데이터를 붙여넣거나 CSV 파일을 선택하세요.</p><textarea id="paste" aria-label="데이터 붙여넣기" placeholder="팀&#9;목표&#9;실적&#9;전년실적&#9;공헌이익목표&#9;공헌이익실적&#9;비고"></textarea><label>CSV 파일 <input id="file" type="file" accept=".csv,text/csv,.tsv,text/tab-separated-values"></label><p id="error" role="alert"></p><div class="dialog-actions"><button id="cancel">취소</button><button class="primary" id="apply">적용</button></div></dialog>
+<script>
+'use strict';
+const columns=['팀','목표','실적','전년실적','공헌이익목표','공헌이익실적','비고'];
+const numeric=new Set(columns.slice(1,6));
+const state={rows:[]};
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:20});
+function renderKeyNumbers(rows){
+ const sum=col=>rows.reduce((total,row)=>total+(row[col]??0),0);
+ const one=new Intl.NumberFormat('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
+ const metrics=[
+  {label:'판로지원액 달성률',num:'실적',den:'목표',offset:0},
+  {label:'전년 대비',num:'실적',den:'전년실적',offset:1},
+  {label:'공헌이익 달성률',num:'공헌이익실적',den:'공헌이익목표',offset:0}
+ ];
+ $('numberCards').replaceChildren(...metrics.map(m=>{
+  const n=sum(m.num),d=sum(m.den);
+  const rate=d===0?NaN:(n/d-m.offset)*100;
+  const card=document.createElement('div');card.className='number-card';
+  const label=document.createElement('div');label.className='metric-label';label.textContent=m.label;
+  const value=document.createElement('div');value.className='metric-value';value.textContent=rows.length&&Number.isFinite(rate)?one.format(rate)+'%':'-';
+  const detail=document.createElement('div');detail.className='metric-detail';
+  detail.textContent=rows.length?`${m.num} ${one.format(n)} / ${m.den} ${one.format(d)} (백만 원)${d===0?' · 분모 0':''}`:'-';
+  card.append(label,value,detail);return card;
+ }));
+}
+let comparisonObserver;
+function renderTeamComparison(rows){
+ const slot=$('comparisonSlot'),legend=$('comparisonLegend');
+ if(comparisonObserver)comparisonObserver.disconnect();
+ slot.replaceChildren();legend.hidden=!rows.length;
+ if(!rows.length){const p=document.createElement('p');p.className='chart-empty';p.textContent='데이터를 넣으면 그래프가 나타납니다';slot.append(p);return;}
+ const values=rows.flatMap(r=>[r['목표'],r['실적'],r['전년실적']]).filter(Number.isFinite);
+ const lo=Math.min(0,...values),hi=Math.max(0,...values),span=hi-lo||1;
+ const pos=v=>(v-lo)/span*100;
+ const one=new Intl.NumberFormat('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
+ function draw(){
+  slot.replaceChildren();
+  const capacity=Math.max(1,Math.floor(slot.clientHeight/26));
+  const count=rows.length>capacity?Math.max(1,capacity-1):rows.length;
+  for(const r of rows.slice(0,count)){
+   const row=document.createElement('div');row.className='chart-row';
+   const name=document.createElement('div');name.className='chart-name';name.textContent=r['팀'];name.title=r['팀'];
+   const track=document.createElement('div');track.className='chart-track';
+   const plot=document.createElement('div');plot.className='chart-plot';track.append(plot);row.append(name,track);slot.append(row);
+   const goal=r['목표'],actual=r['실적'],prev=r['전년실적'];
+   const rate=goal!==null&&goal!==0&&actual!==null?actual/goal*100:NaN;
+   const valid=Number.isFinite(rate);
+   for(const [v,cls] of [[prev,'previous'],[actual,'current'+(valid&&rate<95?' below':'')]]){
+    if(!Number.isFinite(v))continue;
+    const bar=document.createElement('div');bar.className='chart-bar '+cls;bar.style.left=Math.min(pos(0),pos(v))+'%';bar.style.width=Math.abs(pos(v)-pos(0))+'%';bar.title=(cls==='previous'?'전년 실적':'올해 실적')+': '+fmt.format(v);plot.append(bar);
+   }
+   if(Number.isFinite(goal)){const line=document.createElement('div');line.className='chart-target';line.style.left=pos(goal)+'%';line.title='목표: '+fmt.format(goal);plot.append(line);}
+   const label=document.createElement('span');label.className='chart-rate';label.textContent=valid?one.format(rate)+'%':'-';track.append(label);
+   const width=plot.clientWidth, labelWidth=label.offsetWidth;
+   let x=(Number.isFinite(actual)?pos(actual):pos(0))*width/100+5;
+   const targetX=Number.isFinite(goal)?pos(goal)*width/100:NaN;
+   if(Number.isFinite(targetX)&&targetX>=x-3&&targetX<=x+labelWidth+3)x=targetX+5;
+   label.style.left=Math.max(0,Math.min(x,track.clientWidth-labelWidth))+'px';
+  }
+  if(count<rows.length){const note=document.createElement('p');note.className='chart-overflow';note.textContent=`나머지 ${rows.length-count}개 팀은 아래 데이터 표에서 확인하세요.`;slot.append(note);}
+ }
+ draw();if(typeof ResizeObserver!=='undefined'){comparisonObserver=new ResizeObserver(draw);comparisonObserver.observe(slot);}
+}
+function renderDecisionTools(rows){
+ $('decisionSlot').replaceChildren();
+}
+function renderTable(rows){const body=$('tableBody');body.replaceChildren();if(!rows.length){const tr=body.insertRow();const td=tr.insertCell();td.colSpan=columns.length;td.className='empty';td.textContent='데이터를 넣어 주세요';return;}for(const row of rows){const tr=body.insertRow();for(const col of columns){const td=tr.insertCell();if(numeric.has(col)){td.className='numeric';td.textContent=row[col]===null?'':fmt.format(row[col]);}else td.textContent=row[col];}}}
+function renderAll(){renderKeyNumbers(state.rows);renderTeamComparison(state.rows);renderDecisionTools(state.rows);renderTable(state.rows);}
+function setData(rows){state.rows=rows;renderAll();}
+const head=$('tableHead').insertRow();for(const col of columns){const th=document.createElement('th');th.scope='col';th.textContent=col;if(numeric.has(col))th.className='numeric';head.append(th);}
+function parseDelimited(text,sep){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else quoted=false;}else field+=c;}else if(c==='"'&&field===''){quoted=true;}else if(c===sep){row.push(field);field='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);rows.push(row);row=[];field='';}else field+=c;}if(quoted)throw Error('닫히지 않은 따옴표가 있습니다.');row.push(field);rows.push(row);return rows.filter(r=>r.some(v=>v.trim()!==''));}
+function parseData(text){text=text.replace(/^\uFEFF/,'');const first=text.split(/\r?\n|\r/)[0];const sep=first.includes('\t')?'\t':',';const records=parseDelimited(text,sep);if(!records.length)throw Error('데이터를 입력해 주세요.');const headers=records.shift().map(v=>v.trim());if(headers.length!==columns.length||new Set(headers).size!==columns.length||!columns.every(c=>headers.includes(c)))throw Error('열 이름 7개를 확인해 주세요: '+columns.join(', '));return records.map((r,i)=>{if(r.length!==headers.length)throw Error(`${i+2}번째 행의 열 수가 맞지 않습니다. CSV에서 쉼표가 포함된 숫자는 큰따옴표로 감싸 주세요.`);const obj={};headers.forEach((col,j)=>{const v=r[j].trim();if(!numeric.has(col)){obj[col]=v;return;}if(!v){obj[col]=null;return;}const clean=v.replace(/,/g,'');if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(clean)||!Number.isFinite(Number(clean)))throw Error(`${i+2}번째 행의 ${col} 값이 숫자가 아닙니다.`);obj[col]=Number(clean);});return obj;});}
+async function decodeFile(file){const bytes=new Uint8Array(await file.arrayBuffer());if(bytes[0]===255&&bytes[1]===254)return new TextDecoder('utf-16le').decode(bytes);if(bytes[0]===254&&bytes[1]===255)return new TextDecoder('utf-16be').decode(bytes);try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{return new TextDecoder('euc-kr',{fatal:true}).decode(bytes);}}
+let fileVersion=0;function resetInput(){fileVersion++;$('paste').value='';$('file').value='';$('error').textContent='';$('apply').disabled=false;}
+$('openInput').onclick=()=>{resetInput();$('inputDialog').showModal();};$('cancel').onclick=()=>$('inputDialog').close();$('inputDialog').addEventListener('close',resetInput);
+$('clearData').onclick=()=>{setData([]);resetInput();};
+$('file').onchange=async()=>{const f=$('file').files[0];const version=++fileVersion;if(!f){$('apply').disabled=false;return;}$('apply').disabled=true;try{const text=await decodeFile(f);if(version!==fileVersion)return;$('paste').value=text;$('error').textContent='';}catch(e){if(version===fileVersion)$('error').textContent='파일을 읽을 수 없습니다. UTF-8 또는 한국어 CSV 파일을 확인해 주세요.';}finally{if(version===fileVersion)$('apply').disabled=false;}};
+$('apply').onclick=()=>{try{setData(parseData($('paste').value));$('inputDialog').close();}catch(e){$('error').textContent=e.message;}};
+renderAll();
+</script></body></html>
