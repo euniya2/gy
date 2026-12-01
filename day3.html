@@ -79,6 +79,11 @@
   .logempty{font-size:14.5px;color:var(--dim);border:1.5px dashed var(--line);border-radius:8px;padding:12px 14px;margin:14px 0 0}
   .note{border-left:3px solid var(--accent2);background:#f3f1fa;padding:10px 14px;margin:12px 0;font-size:14.5px;border-radius:0 6px 6px 0}
   .warn{border-left:3px solid var(--red);background:#fdf0f1;padding:10px 14px;margin:12px 0;font-size:14.5px;border-radius:0 6px 6px 0}
+  .catch{margin:18px 0 4px;border:1.5px dashed var(--line);border-radius:8px;padding:0 14px;background:#fff}
+  .catch summary{cursor:pointer;padding:10px 0;font-size:14.5px;font-weight:700;color:var(--dim)}
+  .catch[open]{padding-bottom:12px}
+  .catch .steps{margin-top:2px}
+  .catch .btn{margin:2px 0 6px}
   .save{display:inline-block;font-size:13.5px;color:var(--dim);background:var(--code);border-radius:6px;padding:4px 10px;margin-top:4px}
   .save b{color:var(--ink)}
 
@@ -327,6 +332,21 @@
 건강뷰티팀,1040,1081,960,90,96,신규 브랜드 입점</pre><button class="bigcopy ghost" type="button">📋 데이터 복사</button></div>
   <div class="note">화면을 새로 열면 데이터가 사라집니다. 단계마다 맨 위 <b>[상품본부 데이터 복사]</b>로 다시 붙여넣으세요.</div>
   <div class="pager"><a class="btn ghost" href="#p1">← 1 숫자 고르기</a><a class="btn" href="#p3">3 숫자 카드 →</a></div>
+  <details class="catch"><summary>중간에 놓쳤을 때만 · 2단계 완성 파일로 따라잡기</summary>
+  <div class="steps">
+    <div>아래 <b>[파일 받기]</b>를 눌러 내려받습니다.</div>
+    <div>ChatGPT에서 <b>새 채팅</b>을 열고, 받은 파일을 첨부합니다.</div>
+    <div>아래 문장을 <b>[📋 복사]</b>해 함께 보냅니다. '준비됐습니다'가 나오면 3단계부터 같은 채팅에 이어서 합니다.</div>
+  </div>
+  <a class="btn ghost" href="day3_catchup_step2.html" download="대시보드_2단계.html">파일 받기</a>
+  <div class="box mini"><pre>첨부한 HTML 파일은 지금까지 만든 「상품본부 성과 대시보드」의 구조입니다. 이 파일을 기준으로 이어서 고치겠습니다.
+- 데이터 열 이름: 팀, 목표, 실적, 전년실적, 공헌이익목표, 공헌이익실적, 비고 (단위: 백만 원, 목표·실적·전년실적은 판로지원액)
+- 지금 화면 구성과 글자 크기는 그대로 둘 것
+- 색 규칙: 기본은 검정과 회색. 빨강 #b70928은 주요 버튼([데이터 넣기])과 기준에 걸린 것(목표 미달, 공헌이익 미달, 낮은 등급, 감소)에만, 초록은 좋은 것(우수, 증가)에만 쓸 것. 숫자 카드의 큰 숫자는 검정
+- 외부 라이브러리 없이, 인터넷 없이도 열릴 것. 넣은 데이터는 저장하거나 밖으로 보내지 말 것
+- 고칠 때마다 수정한 전체 파일을 .html로 내려받을 수 있게 할 것
+지금은 고치지 말고, 파일을 읽었으면 '준비됐습니다'라고만 답할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  </details>
 </section>
 </div>
 
@@ -386,6 +406,23 @@
   <textarea class="write" id="judge1" placeholder="예) 패션팀 — 달성률이 가장 낮고 작년보다도 줄었다"></textarea>
   <div class="note">답하기 어려웠다면, 화면에 무엇이 더 있으면 좋겠습니까? 그것이 다음 단계에서 넣을 기능입니다.</div>
   <div class="pager"><a class="btn ghost" href="#p3">← 3 숫자 카드</a><a class="btn" href="#p5">5 판단 도구 →</a></div>
+  <details class="catch"><summary>중간에 놓쳤을 때만 · 4단계 완성 파일로 따라잡기</summary>
+  <div class="steps">
+    <div>아래 <b>[파일 받기]</b>를 눌러 내려받습니다.</div>
+    <div>ChatGPT에서 <b>새 채팅</b>을 열고, 받은 파일을 첨부합니다.</div>
+    <div>아래 문장을 <b>[📋 복사]</b>해 함께 보냅니다. '준비됐습니다'가 나오면 5단계부터 같은 채팅에 이어서 합니다.</div>
+    <div>꼭 볼 숫자는 예시 3개(판로지원액 달성률 · 전년 대비 · 공헌이익 달성률)로 들어 있습니다.</div>
+  </div>
+  <a class="btn ghost" href="day3_catchup_step4.html" download="대시보드_4단계.html">파일 받기</a>
+  <div class="box mini"><pre>첨부한 HTML 파일은 지금까지 만든 「상품본부 성과 대시보드」입니다. 이 파일을 기준으로 이어서 고치겠습니다.
+- 칸 1 「꼭 볼 숫자」에는 숫자 카드 3개, 칸 2 「팀별 비교」에는 팀별 막대그래프(달성률 95% 미만 빨강)가 들어 있고, 칸 3 「판단 도구」는 비어 있음
+- 데이터 열 이름: 팀, 목표, 실적, 전년실적, 공헌이익목표, 공헌이익실적, 비고 (단위: 백만 원, 목표·실적·전년실적은 판로지원액)
+- 지금 화면 구성과 글자 크기, 칸 2·3 높이는 그대로 둘 것
+- 색 규칙: 기본은 검정과 회색. 빨강 #b70928은 주요 버튼([데이터 넣기])과 기준에 걸린 것(목표 미달, 공헌이익 미달, 낮은 등급, 감소)에만, 초록은 좋은 것(우수, 증가)에만 쓸 것. 숫자 카드의 큰 숫자는 검정
+- 외부 라이브러리 없이, 인터넷 없이도 열릴 것. 넣은 데이터는 저장하거나 밖으로 보내지 말 것
+- 고칠 때마다 수정한 전체 파일을 .html로 내려받을 수 있게 할 것
+지금은 고치지 말고, 파일을 읽었으면 '준비됐습니다'라고만 답할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  </details>
 </section>
 </div>
 
@@ -463,6 +500,7 @@
 [필수 조건]
 - 외부 라이브러리 없이, 인터넷 없이도 열릴 것
 - 수정한 전체 파일을 .html로 내려받을 수 있게 할 것</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+  <span class="save again">전년 대비까지 했으면 같은 이름 <b>대시보드_V1.html</b>로 다시 저장</span>
 
   <h3>모양 바꿔 보기 <small>시간이 남으면</small></h3>
   <div class="box"><pre>칸 3의 판단 도구마다 [표] [그래프] 버튼을 두어 모양을 바꿔 볼 수 있게 할 것. 버튼은 전환 버튼 아래 줄 오른쪽 끝에 두고, 같은 줄 왼쪽에는 지금 보고 있는 도구의 기준 입력 칸만 둘 것(다른 도구의 입력 칸은 숨길 것, 도구 이름 줄은 따로 만들지 말 것). 모양을 바꿔도 칸 높이는 그대로 둘 것. 표로 볼 때도 칸 3의 남은 높이를 채우게, 표의 줄 높이를 늘려 고르게 나눠 쓸 것. 나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
@@ -498,7 +536,7 @@
 </div>
 
 </div>
-<footer>AI 모닝클래스 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다<br><small>모든 팀 이름·지표·숫자는 교육용 가상 데이터입니다</small></footer>
+<footer>AI 모닝클래스 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다<br><small>숫자는 교육용 가상 데이터입니다</small></footer>
 
 <script>
 /* ---------- 하위페이지 전환 ---------- */
@@ -724,7 +762,7 @@ document.getElementById('clearLog').addEventListener('click', () => {
 (function(){
   const sec = document.querySelector('#p5 section');
   const pager = sec.querySelector('.pager');
-  const moveToGrade = [sec.querySelector('.save'), ...[...document.querySelectorAll('#p5 .ask')].filter(a => a.textContent.includes('다시 답해')), document.getElementById('judge2')].filter(Boolean);
+  const moveToGrade = [sec.querySelector('.save:not(.again)'), ...[...document.querySelectorAll('#p5 .ask')].filter(a => a.textContent.includes('다시 답해')), document.getElementById('judge2')].filter(Boolean);
   const h3s = [...sec.querySelectorAll(':scope > h3')];
   const groups = h3s.map(h => { const g = document.createElement('div'); g.className = 'sg'; const items = []; let n = h; while (n && n !== pager && !(n !== h && n.tagName === 'H3')) { items.push(n); n = n.nextElementSibling; } items.forEach(x => g.appendChild(x)); return g; });
   moveToGrade.forEach(x => groups[1].appendChild(x));
@@ -732,7 +770,8 @@ document.getElementById('clearLog').addEventListener('click', () => {
   const nav = document.createElement('div'); nav.className = 'subnav';
   names.forEach((nm, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = nm; if (i >= 2) b.className = 'opt'; b.addEventListener('click', () => go(i)); nav.appendChild(b); });
   const end1 = document.createElement('div'); end1.className = 'sgend'; end1.innerHTML = '<span>다음은 등급 구간입니다.</span>'; const b1 = document.createElement('button'); b1.textContent = '등급 구간 →'; b1.onclick = () => go(1); end1.appendChild(b1); groups[0].appendChild(end1);
-  const end2 = document.createElement('div'); end2.className = 'sgend'; end2.innerHTML = '<span>여기까지가 오늘의 1차 목표입니다.</span>'; const b2 = document.createElement('button'); b2.textContent = '전년 대비 →'; b2.onclick = () => go(2); end2.appendChild(b2); groups[1].appendChild(end2);
+  const end2 = document.createElement('div'); end2.className = 'sgend'; end2.innerHTML = '<span></span>'; const b2 = document.createElement('button'); b2.textContent = '전년 대비 →'; b2.onclick = () => go(2); end2.appendChild(b2); groups[1].appendChild(end2);
+  const end3 = document.createElement('div'); end3.className = 'sgend'; end3.innerHTML = '<span></span>'; const b3 = document.createElement('button'); b3.textContent = '모양 바꾸기 →'; b3.onclick = () => go(3); end3.appendChild(b3); groups[2].appendChild(end3);
   const sub = sec.querySelector('.sub'); sub.after(nav); let at = nav; groups.forEach(g => { at.after(g); at = g; });
   function go(i){ groups.forEach((g, k) => g.classList.toggle('on', k === i)); [...nav.querySelectorAll('button')].forEach((b, k) => b.classList.toggle('on', k === i)); const top = nav.getBoundingClientRect().top; if (top < 150 || top > innerHeight) { window.scrollBy(0, top - 150); } }
   go(0);
