@@ -17,6 +17,7 @@
     --mono:"D2Coding",Consolas,"Courier New",monospace;
   }
   *{box-sizing:border-box}
+  html{overflow-anchor:none}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.72;font-size:16px;letter-spacing:-0.011em;-webkit-font-smoothing:antialiased}
   .wrap{max-width:900px;margin:0 auto;padding:0 20px}
 
@@ -1320,12 +1321,14 @@ function showMine() {
 mineEl.addEventListener('input', showMine);
 showMine();
 const fillBtns = [...document.querySelectorAll('[data-fill]')];
-const goTo = el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - document.querySelector('nav').offsetHeight - 14, behavior: 'smooth' });
+const goTo = el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - document.querySelector('nav').offsetHeight - 14 });
 fillBtns.forEach(b => b.addEventListener('click', () => {
-  const box = document.getElementById(b.dataset.fill);
-  box.hidden = b.closest('.fillpick') ? !box.hidden : false;
+  const box = document.getElementById(b.dataset.fill), spot = b.closest('.fillpick') || b.closest('.box');
+  const here = !box.hidden && box.dataset.at === (spot.id || 'pick');
+  box.hidden = here;
+  if (!here) { spot.after(box); box.dataset.at = spot.id || 'pick'; }
   fillBtns.filter(x => x.closest('.fillpick') && x.dataset.fill === box.id).forEach(x => x.classList.toggle('on', !box.hidden));
-  if (!box.hidden) goTo(box);
+  if (!box.hidden) goTo(b.closest('.mybtns') || spot);
 }));
 const wayBtns = [...document.querySelectorAll('[data-way]')];
 wayBtns.forEach(b => b.addEventListener('click', () => {
