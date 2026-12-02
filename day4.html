@@ -668,6 +668,7 @@
   </div>
   <div class="myscroll"><table class="mytable edit" id="myTable"></table></div>
   <div class="rowtools"><button type="button" class="btn ghost" data-row="team" data-do="add">+ 줄 추가</button><button type="button" class="btn ghost" data-row="team" data-do="clear">모두 비우기</button><button type="button" class="btn ghost" data-row="team" data-do="back">예시로 되돌리기</button></div>
+  <div id="colBox" hidden><p class="ask">화면 이름도 바꾸는 프롬프트 <small style="font-weight:400;color:var(--dim);font-size:13.5px">바꾼 열 이름으로 만들었습니다</small></p><div class="box"><pre id="colPrompt"></pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div><div class="note">대시보드가 다 만들어진 뒤 <b>같은 채팅</b>에 보냅니다. 열 이름도 ChatGPT로 가니 대외비는 적지 마세요.<br>새로 받은 파일은 <b>대시보드_내업무.html</b>로 저장하고, 데이터를 다시 넣습니다.</div></div>
   <div class="mybtns"><button class="bigcopy ghost" type="button" id="myCopy">📋 내 데이터 복사</button><button class="bigcopy ghost" type="button" id="myCsv">📥 내 CSV 내려받기</button></div>
   <div class="note">열의 순서: 이름, 목표, 실적, 전년실적, 두 번째 목표, 두 번째 실적, 비고<br>
   엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>
@@ -1013,6 +1014,9 @@ const colNames = () => colInputs.map((x, i) => x.value.trim().replace(/,/g, ' ')
 const nm = id => document.getElementById(id).value.trim();
 function updateCols() {
   const names = colNames().map((n, i) => n === MY_COLS[i] ? '' : `- ${MY_COLS[i]}(${i + 2}번째 열) → ${n}`).filter(Boolean);
+  const head = nm('myHead');
+  if (head && head !== '상품군') names.unshift(`- [이름 변경]의 '팀 대신 쓸 이름' → ${head}`);
+  document.getElementById('colBox').hidden = !names.length;
   [['판로지원액', 'nmSales'], ['공헌이익', 'nmProfit'], ['백만 원', 'nmUnit']].forEach(([from, id]) => { if (nm(id)) names.push(`- 화면의 '${from}' → ${nm(id)}`); });
   const lines = id => nm(id).split(/\r?\n/).map(t => t.replace(/^[-\s]+/, '').trim()).filter(Boolean).map(t => `- ${t}`);
   const calc = lines('nmCalc'), red = lines('nmRed');
@@ -1024,7 +1028,7 @@ function updateCols() {
   if (calc.length) out.push('', '[계산식]', ...calc, `- 팀별 데이터의 열 순서: ${[nm('myHead') || '팀', ...colNames()].map((n, i) => `${i + 1} ${n}`).join(', ')}`, '- 새 계산은 뜻이 가장 가까운 카드에 넣고, 어느 카드를 바꿨는지 알려 줄 것');
   if (red.length) out.push('', '[빨강 기준]', ...red);
   out.push('', '- 카드, 그래프, 판단 도구, 팀 살펴보기, 회의 자료에 모두 같게 적용할 것', '- 팀별 데이터는 지금처럼 열 순서로 읽고, 적지 않은 계산식과 기준은 그대로 둘 것', '나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.');
-  document.getElementById('namePrompt').textContent = out.join('\n');
+  document.getElementById('colPrompt').textContent = document.getElementById('namePrompt').textContent = out.join('\n');
 }
 ['myHead', 'nmSales', 'nmProfit', 'nmUnit', 'nmCalc', 'nmRed'].forEach(id => document.getElementById(id).addEventListener('input', updateCols));
 colInputs.forEach(x => x.addEventListener('input', updateCols));
