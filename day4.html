@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAY 4 | 데이터 대시보드로 회의 준비하기</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -13,46 +14,1546 @@
     --accent:#3b3577; --accent2:#6e5fb0; --red:#c8323f; --teal:#23807f;
     --grad:linear-gradient(90deg,#da3c48 0%,#d8539a 32%,#8a7cc0 64%,#7b9ecf 82%,#5ab8b7 100%);
     --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","맑은 고딕",sans-serif;
+    --mono:"D2Coding",Consolas,"Courier New",monospace;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.72;font-size:16px;letter-spacing:-0.011em;-webkit-font-smoothing:antialiased}
   .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
   .topline{height:6px;background:var(--grad)}
   header{background:var(--accent);color:#fff;padding:22px 20px}
   header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em}
+  .testmark{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;vertical-align:3px;background:#fff;color:var(--red);padding:1px 8px;border-radius:4px}
+
   nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;z-index:10}
   nav>.wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   nav>.urlbar{max-width:900px;margin:0 auto 9px;padding:0 20px 9px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line)}
   .urlbar .label{font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:3px 9px;border-radius:4px;align-self:center}
   .urlbar .addr{font-size:19px;font-weight:700;color:var(--red)}
-  .urlbar .links{margin-left:auto;display:flex;gap:6px;align-self:center}
+  .urlbar .dl{margin-left:auto;align-self:center;background:var(--accent2);color:#fff;border:0;border-radius:6px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .urlbar .dl:hover{background:var(--accent)}
+  .urlbar .dl.done{background:var(--teal)}
+  nav .day{font-size:12.5px;font-weight:700;color:var(--dim);margin:0 2px 0 8px}
   nav a{display:inline-block;padding:6px 12px;border-radius:20px;font-size:13.5px;color:var(--accent);text-decoration:none;background:var(--code)}
+  nav a:hover{background:#e7e4f3}
   nav a.on{background:var(--accent);color:#fff;font-weight:700}
-  nav .urlbar .links a{background:#fff;border:1px solid var(--accent2);color:var(--accent);font-weight:700;padding:5px 12px}
-  nav .urlbar .links a:hover{background:var(--accent);color:#fff}
+  #menu .links{margin-left:auto;display:flex;gap:6px}
+  nav #menu .links a{background:#fff;border:1px solid var(--accent2);font-weight:700}
+  nav #menu .links a:hover{background:var(--accent);color:#fff}
+
+  .page{display:none;padding-bottom:30px}
+  .page.on{display:block}
   section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
   h2{font-size:20px;margin:0 0 4px;color:var(--accent);font-weight:700;letter-spacing:-0.02em}
-  .sub{color:var(--dim);font-size:14px;margin:0}
-  .ready{text-align:center;padding:70px 20px}
-  .ready b{display:block;font-size:30px;color:var(--accent);letter-spacing:-0.03em}
-  .ready span{display:block;margin-top:8px;color:var(--dim);font-size:15px}
+  .sub{color:var(--dim);font-size:14px;margin:0 0 14px}
+  h3{font-size:16px;margin:20px 0 6px;font-weight:700}
+  h3 small{font-weight:400;color:var(--dim);font-size:13px}
+  .badge{display:inline-block;color:#fff;font-size:12.5px;padding:2px 9px;border-radius:4px;margin-right:7px;vertical-align:2px;background:var(--accent2)}
+
+  .box{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
+  pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:13.5px;line-height:1.62;letter-spacing:0}
+  .box pre{padding-right:0}
+  .bigcopy{display:block;width:100%;margin-top:12px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:13px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+  .bigcopy:hover{filter:brightness(1.08)}
+  .bigcopy.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+  .bigcopy.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .box.mini{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;margin:8px 0}
+  .box.mini .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .box.mini pre{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+  .minicopy{flex:none;width:84px;height:48px;display:flex;align-items:center;justify-content:center;border:0;background:var(--red);color:#fff;border-radius:8px;padding:0 6px;font:inherit;font-size:14px;font-weight:700;line-height:1;text-align:center;cursor:pointer}
+  .minicopy:hover{filter:brightness(1.08)}
+  .minicopy.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .mininote{font-size:13.5px;color:var(--dim);margin:-2px 0 8px 40px;line-height:1.75}
+  .mininote b{color:var(--ink);margin-right:6px}
+  .chip{display:inline-flex;align-items:center;margin:2px 4px 2px 0;padding:2px 9px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--dim);font:inherit;font-size:13px;cursor:pointer}
+  .chip:hover{border-color:var(--accent2)}
+  .chip.on{border:2px solid var(--accent);color:var(--ink);font-weight:700}
+  .chipnote{font-size:12.5px}
+  .own{display:flex;align-items:center;gap:4px;margin:6px 0 2px}
+  .own b{flex:none}
+  .own input{flex:1;min-width:0;max-width:340px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:5px 10px;background:#fff;color:var(--ink)}
+  .dlspare{margin-top:8px;padding:6px 14px;font-size:14px}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.18);vertical-align:-2px;margin-right:4px}
+  .swapbody{flex:1;min-width:0}
+  .swaprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin-bottom:8px}
+  .swaprow b{color:var(--accent);margin-right:6px}
+  .swaprow select{font:inherit;font-size:14px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+  .copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:6px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .copy:hover{background:var(--accent);color:#fff}
+  .copy.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .auto{color:var(--accent2);font-weight:700}
+  .wait{border:1.5px dashed var(--accent2);background:#fbfaff;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+
+  .rec{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:10px 0;background:#fff}
+  .rec h4{margin:0 0 6px;color:var(--accent);font-size:15.5px}
+  .rec div{white-space:pre-wrap;font-size:15px;line-height:1.55}
+  .logempty{font-size:14.5px;color:var(--dim);border:1.5px dashed var(--line);border-radius:8px;padding:12px 14px;margin:14px 0 0}
+  .note{border-left:3px solid var(--accent2);background:#f3f1fa;padding:10px 14px;margin:12px 0;font-size:14.5px;border-radius:0 6px 6px 0}
+  .warn{border-left:3px solid var(--red);background:#fdf0f1;padding:10px 14px;margin:12px 0;font-size:14.5px;border-radius:0 6px 6px 0}
+  .save{display:inline-block;font-size:13.5px;color:var(--dim);background:var(--code);border-radius:6px;padding:4px 10px;margin-top:4px}
+  .save b{color:var(--ink)}
+
+  .steps{counter-reset:step;display:grid;gap:8px;margin:12px 0}
+  .steps div{position:relative;padding:10px 12px 10px 42px;background:#fbfbfd;border:1px solid var(--line);border-radius:8px;font-size:15px}
+  .steps div:before{counter-increment:step;content:counter(step);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+  .cardbox{border:1px solid var(--line);border-radius:9px;padding:14px;background:#fbfbfd;font-size:14.5px}
+  .cardbox b{display:block;color:var(--accent);font-size:15px;margin-bottom:4px}
+
+  .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+  .pick{display:block;border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;background:#fff;cursor:pointer}
+  .pick input{margin-right:6px;transform:scale(1.15);vertical-align:-1px}
+  .pick b{font-size:15.5px}
+  #sits .pick{word-break:keep-all;text-wrap:balance}
+  .pick .q{display:block;font-size:13.5px;color:var(--dim);margin-top:2px}
+  .pick .f{display:block;font-size:12.5px;color:var(--accent2);margin-top:6px}
+  .pick.on{border-color:var(--accent2);background:#f3f1fa}
+  .pick.off{opacity:.45;cursor:not-allowed}
+  .count{font-size:14px;font-weight:700;color:var(--accent2)}
+  @media(max-width:650px){.grid,.picks{grid-template-columns:1fr}}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:var(--code);font-weight:700}
+  .n{text-align:right;white-space:nowrap}
+  @media(max-width:650px){table{display:block;overflow-x:auto;white-space:nowrap}}
+
+  .write{width:100%;min-height:84px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink)}
+  .reasons{display:grid;gap:8px;margin:8px 0 14px}
+  .reasons .rrow{display:flex;align-items:center;gap:10px}
+  .reasons .rname{flex:none;width:170px;font-weight:700;font-size:15px;color:var(--accent)}
+  .reasons input{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;color:var(--ink)}
+  .reasons .empty{font-size:14.5px;color:var(--dim);border:1.5px dashed var(--line);border-radius:8px;padding:12px 14px}
+  @media(max-width:650px){.reasons .rrow{flex-direction:column;align-items:stretch;gap:4px}.reasons .rname{width:auto}}
+  .ext{display:inline-block;margin-left:4px;font-weight:700;color:var(--accent2);text-decoration:underline}
+  .ext:hover{color:var(--accent)}
+
+  .wire{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;display:grid;gap:9px;margin:10px 0 4px}
+  .wire .row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+  .wire .num{flex:none;justify-self:start;font-size:12px;font-weight:700;color:var(--accent);background:#fff;border:1px solid var(--accent2);border-radius:4px;padding:1px 7px;line-height:1.5;white-space:nowrap}
+  .wire .mid{display:grid;gap:6px}
+  .wire .ttl{font-weight:700;font-size:15px;line-height:1.4}
+  .wire .dim{font-size:12.5px;color:var(--dim)}
+  .wire .grow{flex:1}
+  .wire .btnlike{font-size:13px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:3px 11px;white-space:nowrap}
+  .wire .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .wire .col{background:#f3f1fa;border:1px solid #cfc9ea;border-radius:8px;padding:11px 12px}
+  .wire .col .k{font-size:12.5px;color:var(--accent2)}
+  .wire .col .ttl{color:var(--accent)}
+  .wire .ph{display:flex;gap:5px;margin:10px 0 5px}
+  .wire .ph i{flex:1;height:28px;border:1px dashed var(--accent2);border-radius:4px;font-style:normal;font-size:12px;color:var(--accent2);display:grid;place-items:center}
+  .wire .bars{display:grid;gap:5px;margin:10px 0 5px}
+  .wire .bars i{height:6px;border:1px dashed var(--accent2);border-radius:4px}
+  .wire .lines{display:grid;gap:6px;margin-top:7px}
+  .wire .lines i{height:1px;background:var(--line)}
+  .wirecap{font-size:13.5px;color:var(--dim);margin:8px 0 0}
+  .peek{margin-left:8px;font-family:var(--sans);font-size:12.5px;font-weight:700;color:#fff;background:var(--accent2);border:0;border-radius:5px;padding:2px 10px;cursor:pointer;vertical-align:1px}
+  .peek:hover{background:var(--accent)}
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(28,27,34,.55);display:grid;place-items:center;padding:20px}
+  .modal[hidden]{display:none}
+  .sheet{background:#fff;border-radius:12px;padding:16px 18px 18px;width:min(880px,100%);max-height:90vh;overflow:auto}
+  .sheethead{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-size:16px}
+  .closex{font:inherit;font-size:13px;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 12px;cursor:pointer}
+  .closex:hover{background:var(--code)}
+  #teamModal .sheet{overflow-x:hidden}
+  .eyes{display:flex;align-items:stretch;gap:8px;margin:14px 0 6px}
+  .eyes div{flex:1;min-width:0;background:#f3f1fa;border:1px solid #cfc9ea;border-radius:8px;padding:10px 12px;text-align:center;word-break:keep-all;text-wrap:balance}
+  .eyes b{display:block;color:var(--accent);font-size:15.5px}
+  .eyes span{font-size:13px;color:var(--dim)}
+  .eyes i{align-self:center;font-style:normal;font-weight:700;color:var(--accent2)}
+  .fold{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#fff}
+  .fold summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--accent)}
+  .fillpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+  .fillpick button{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;cursor:pointer;color:var(--ink);word-break:keep-all}
+  .fillpick button.on{border-color:var(--accent);background:#f3f1fa}
+  .fillpick b{display:block;font-size:15.5px;color:var(--accent)}
+  .fillpick span{font-size:13.5px;color:var(--dim)}
+  @media(max-width:650px){.eyes{flex-direction:column}.eyes i{transform:rotate(90deg)}.fillpick{grid-template-columns:1fr}}
+  .mybtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mybtns .bigcopy{word-break:keep-all}
+  @media(max-width:650px){.mybtns{grid-template-columns:1fr;gap:0}}
+  .mybtns.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media(max-width:650px){.mybtns.three{grid-template-columns:1fr}}
+  .fillbox{border:1.5px solid var(--accent2);border-radius:10px;padding:4px 16px 14px;margin:12px 0}
+  .fillbox[hidden]{display:none}
+  #sub10{display:flex;gap:6px;align-items:center}
+  #sub10[hidden]{display:none}
+  #sub10 button{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:#fff;border:1px solid var(--accent2);border-radius:6px;padding:3px 12px;cursor:pointer}
+  #sub10 button:hover{background:var(--accent);color:#fff}
+  #p10 .steps div,#p10 .note,#p10 .wait{word-break:keep-all;text-wrap:pretty}
+  .namegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .namegrid label{font-size:14px;font-weight:700;color:var(--accent)}
+  .namegrid input,.formula{display:block;width:100%;margin-top:4px;font:inherit;font-size:14.5px;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#fff;color:var(--ink)}
+  .formula{min-height:70px;resize:vertical}
+  .formula.one{min-height:42px;height:42px}
+  @media(max-width:650px){.namegrid{grid-template-columns:1fr}}
+  .rowtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+  .mytable.edit th:last-child,.mytable.edit td:last-child{width:44px;text-align:center}
+  #myTable th:nth-child(7){width:20%}
+  #kpiTable th:first-child{width:30%}
+  #kpiTable th:nth-child(5){width:auto}
+  #kpiTable th:nth-child(6){width:auto}
+  .mytable .x{width:100%;border:0;background:transparent;color:var(--dim);font:inherit;font-size:14px;padding:9px 0;cursor:pointer}
+  .mytable .x:hover{color:var(--red)}
+  .myscroll{overflow-x:auto;margin:12px 0}
+  .mytable{display:table;min-width:720px;margin:0;table-layout:fixed}
+  .mytable th,.mytable td{padding:0;white-space:nowrap}
+  .mytable th:first-child,.mytable th:nth-child(5),.mytable th:nth-child(6){width:16%}
+  .mytable th:last-child{width:20%}
+  .mytable input{width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);padding:9px}
+  .mytable th input{font-weight:700;font-size:13px;color:var(--accent);border-bottom:2px dashed var(--accent2)}
+  .mytable input::placeholder{color:#b3b1bd}
+  .mytable input:focus{outline:2px solid var(--accent2);outline-offset:-2px;background:#fff}
+  .mytable input.num{text-align:right}
+  .mytable select{width:100%;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);padding:8px 6px}
+  #kpiTable th{padding:9px;font-size:13px}
+  #kpiTable th:nth-child(n){width:14%}
+  #kpiTable th:first-child{width:32%}
+  #kpiTable th:nth-child(2),#kpiTable th:nth-child(3){width:12%}
+  #docModal .sheet{width:min(560px,100%)}
+  .wire .row.docnew{border:2px solid var(--red);background:#fff6f7}
+  .wire .row.docnew .ttl{color:var(--red)}
+  .compare{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:start;gap:6px;margin-top:6px}
+  .compare>div{min-width:0}
+  .compare .ar{align-self:center;font-size:24px;font-weight:800;color:var(--accent2);text-align:center}
+  .cmpttl{font-size:13.5px;font-weight:700;color:var(--dim);margin:6px 0 -4px}
+  .wire .cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wire .cols.three .col{min-height:132px}
+  .wire .col.new{border:2px solid var(--red);background:#fff6f7}
+  .wire .col.new .ttl{color:var(--red)}
+  .wire .chk{display:grid;gap:5px;margin:10px 0 5px;font-size:12px;color:var(--dim)}
+  @media print{.modal,.peek{display:none}}
+  @media(max-width:650px){.wire .cols{grid-template-columns:1fr}}
+  .ask{font-size:16.5px;font-weight:700;color:var(--accent);margin:14px 0 6px}
+
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-size:14.5px;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--accent2)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+
+  .log td{vertical-align:top}
+  .log input,.log select,.log textarea{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:5px;padding:3px 6px;background:#fff;color:var(--ink)}
+  .log input{width:64px;text-align:right}
+  .log textarea{width:100%;min-height:38px;resize:vertical}
+
   footer{color:var(--dim);font-size:13px;text-align:center;padding:24px 20px}
+  @media print{nav{display:none}body{background:#fff}.copy,.bigcopy,.pager{display:none}.page{display:block}}
+  .lead{font-size:19px;font-weight:700;color:var(--accent);margin:12px 0 4px;letter-spacing:-0.02em}
+  .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+  .dcard{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fff;font-size:15px;line-height:1.55}
+  .dcard b{display:block;color:var(--accent);font-size:16px;margin-bottom:3px}
+  .dcard.today{border:2px solid var(--red)}
+  .dcard.today b{color:var(--red)}
+  @media(max-width:650px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+
 <div class="topline"></div>
 <header><div class="wrap"><h1>DAY 4 | 데이터 대시보드로 회의 준비하기</h1></div></header>
+
 <nav>
-<div class="urlbar"><span class="label">실습 페이지</span><span class="addr">bit.ly/aiday04</span><span class="links"><a href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">📌 패들렛</a><a href="https://chatgpt.com" target="_blank" rel="noopener">💬 ChatGPT 열기</a></span></div>
-<div class="wrap" id="menu"><a href="#start" class="on">시작</a></div>
+<div class="urlbar"><span class="label">실습 페이지</span><span class="addr">bit.ly/aiday04</span><button class="dl" id="copyData">상품본부 데이터 복사</button><button class="dl" id="csvData" style="margin-left:0">상품본부 CSV 내려받기</button></div>
+<div class="wrap" id="menu">
+  <a href="#start">시작</a>
+  <a href="#p6">6 다시 열기</a>
+  <a href="#p7">7 팀 살펴보기</a>
+  <a href="#p8">8 질문 준비</a>
+  <a href="#p9">9 회의 자료</a>
+  <a href="#p10">10 우리 팀 관점</a>
+  <a href="#apply">내 업무</a>
+  <a href="#log">내 기록</a>
+<div id="sub10" hidden><button type="button" data-go="goTeam">팀 데이터</button><button type="button" data-go="goKpi">지표 데이터</button></div><span class="links"><a href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">📌 패들렛</a><a href="https://chatgpt.com" target="_blank" rel="noopener">💬 ChatGPT 열기</a></span></div>
 </nav>
+
 <div class="wrap">
+
+<div class="page" id="start">
 <section>
   <h2>오늘 할 일</h2>
-  <p class="sub">직책자 AI 모닝클래스 | 넷째 날</p>
+  <p class="sub" style="margin:0">직책자 AI 모닝클래스 | 넷째 날</p>
+  <p class="lead">대시보드는 만들 때보다, 내 업무에 쓸 때 쓸모가 생깁니다.</p>
+  <div class="days">
+    <div class="dcard"><b>DAY 1</b>우리 팀<br>AI 업무분류표</div>
+    <div class="dcard"><b>DAY 2</b>AI 의사결정<br>1PAGE</div>
+    <div class="dcard today"><b>DAY 3~4 (오늘)</b>데이터<br>대시보드</div>
+    <div class="dcard"><b>DAY 5</b>30일<br>Action Plan</div>
+  </div>
+  <div class="grid">
+    <div class="cardbox"><b>도구</b>기관이 준 <b style="display:inline;color:inherit;font-size:inherit">ChatGPT Edu</b> 계정 (개인 계정 아님) <a class="ext" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT 열기 ↗</a></div>
+    <div class="cardbox"><b>오늘의 결과물</b>데이터 대시보드 V2와 회의 자료 한 장. 어제 저장한 <b style="display:inline;color:inherit;font-size:inherit">대시보드_V1</b>로 시작해, 끝에 <b style="display:inline;color:inherit;font-size:inherit">대시보드_V2</b>로 저장합니다.</div>
+    <div class="cardbox"><b>어제 실습</b>3일차 프롬프트를 다시 보려면 <a class="ext" href="day3.html">3일차 실습 페이지 ↗</a></div>
+    <div class="cardbox"><b>오늘 답할 것</b>누구를 부르고 무엇을 확인할지, 회의를 여는 핵심 메시지 한 줄 · ⭐ 시간이 남으면</div>
+  </div>
+  <div class="pager"><span></span><a class="btn" href="#p6">6 다시 열기 →</a></div>
 </section>
-<section class="ready"><b>준비 중입니다</b><span>수업 당일에 열립니다</span></section>
 </div>
-<footer>AI 모닝클래스 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다</footer>
+
+<div class="page" id="p6">
+<section>
+  <h2><span class="badge">6</span>다시 열기 · 말로 고치기</h2>
+  <p class="sub">3일차 완성본(대시보드_V1)을 열어 확인하고, 내 말로 고쳐 봅니다</p>
+  <h3>다시 열기 <small>AI 없이</small></h3>
+  <div class="steps">
+    <div><b>대시보드_V1.html</b>을 더블클릭해 엽니다.<br>파일이 없으면 아래 버튼으로 예비 파일을 받아 엽니다.<br><a class="btn ghost dlspare" href="day4_spare_v1.html" download="대시보드_V1.html">📥 예비 파일 받기 (대시보드_V1)</a></div>
+    <div>맨 위 <b>[상품본부 데이터 복사]</b>를 눌러 [데이터 넣기]에 붙여넣습니다.</div>
+    <div>새로고침(F5)해 보세요. 넣은 데이터가 사라집니다.<br>숫자는 이 화면에만 잠깐 있고, AI로 가지 않습니다.</div>
+    <div>데이터를 다시 넣고 버튼이 잘 되는지 확인한 뒤, <b>[데이터 지우기]</b>도 눌러 봅니다.</div>
+  </div>
+  <div class="note" id="yesterdayBox" hidden>어제 적은 답 · 먼저 부를 팀: <b id="yesterday" style="display:inline"></b></div>
+  <div class="note">오늘은 이 판단을 회의로 가져갑니다. 누구를 부를지 고르고, 무엇을 확인할지 정해, 회의 자료 한 장으로 만듭니다.</div>
+
+  <h3>말로 고치기 <small>ChatGPT 새 채팅</small></h3>
+  <div class="steps">
+    <div>ChatGPT에서 <b>새 채팅</b>을 열고 <b>대시보드_V1.html</b>을 첨부합니다.</div>
+    <div>아래에서 <b>하나를 골라 [📋 복사]</b>해 파일과 함께 보냅니다.</div>
+  </div>
+
+  <p class="ask">하나 골라 바꿔 봅니다</p>
+  <div class="box mini"><span class="no">1</span><div class="swapbody"><div class="swaprow"><b>꼭 볼 숫자 바꾸기</b> 바꿀 카드 <select id="swapFrom"></select> → 새 숫자 <select id="swapTo"></select></div><pre id="swapLine"></pre></div><button class="minicopy" type="button">📋 복사</button></div>
+  <div class="box mini"><span class="no">2</span><pre>강조 색을 아래 색으로 바꿀 것.
+쓸 곳: [데이터 넣기] 버튼, 판단 도구에서 선택된 버튼([표]/[그래프] 포함), 칸 제목 글자
+바꿀 색: <span class="auto" id="accPick">#______ (색상 코드)</span>
+기준에 걸린 것(미달·감소)의 빨강은 그대로 둘 것.
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  <div class="mininote">아래 색을 누르면 프롬프트에 들어갑니다.<br>
+    <b>로고 색</b><button type="button" class="chip" data-for="accPick" data-val="분홍 #D8539A"><i class="sw" style="background:#D8539A"></i>분홍 #D8539A</button><button type="button" class="chip" data-for="accPick" data-val="보라 #8A7CC0"><i class="sw" style="background:#8A7CC0"></i>보라 #8A7CC0</button><button type="button" class="chip" data-for="accPick" data-val="하늘 #7B9ECF"><i class="sw" style="background:#7B9ECF"></i>하늘 #7B9ECF</button><button type="button" class="chip" data-for="accPick" data-val="청록 #5AB8B7"><i class="sw" style="background:#5AB8B7"></i>청록 #5AB8B7</button><button type="button" class="chip" data-for="accPick" data-val="빨강 #DA3C48"><i class="sw" style="background:#DA3C48"></i>빨강 #DA3C48</button><br>
+    <span class="chipnote">빨강은 미달 표시와 겹치니 다른 색을 권합니다.</span><br>
+    <b>그 밖의 색</b><button type="button" class="chip" data-for="accPick" data-val="남색 #1F3A68"><i class="sw" style="background:#1F3A68"></i>남색 #1F3A68</button><button type="button" class="chip" data-for="accPick" data-val="진녹색 #2E6B4F"><i class="sw" style="background:#2E6B4F"></i>진녹색 #2E6B4F</button><button type="button" class="chip" data-for="accPick" data-val="자주 #7A2E5A"><i class="sw" style="background:#7A2E5A"></i>자주 #7A2E5A</button><button type="button" class="chip" data-for="accPick" data-val="진회색 #3A3A3A"><i class="sw" style="background:#3A3A3A"></i>진회색 #3A3A3A</button><br>
+    <label class="own"><b>직접 쓰기</b><input type="text" data-own="accPick" autocomplete="off" placeholder="예) #1A5276 또는 진한 남색"></label>색상 코드나 색 이름을 적으면 프롬프트에 들어갑니다.</div>
+  <div class="box mini"><span class="no">3</span><pre>넣은 데이터를 이 PC의 브라우저에 임시 저장해, 파일을 다시 열어도 남아 있게 할 것.
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  <p class="mininote">3번 임시 저장은 본인 PC에서만 쓰세요. 함께 쓰는 노트북이라면 끝날 때 [데이터 지우기]를 누릅니다.</p>
+  <details class="fold"><summary>더 바꿔 보기 · 글자 크기, 화면 전체 색, CSV 끌어다 놓기</summary>
+  <div class="box mini"><span class="no">4</span><pre>글자를 전체적으로 한 단계 키울 것.
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  <div class="box mini"><span class="no">5</span><pre>화면 전체의 바탕과 칸, 선 색을 아래 색 계열로 바꿀 것.
+바꿀 색: <span class="auto" id="bgPick">○○ (색상 코드나 색 이름)</span>
+글자는 읽기 쉽게 진하게 두고, 빨강(기준에 걸린 것)과 초록(좋은 것)은 그대로 둘 것.
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  <div class="mininote">아래 색을 누르면 프롬프트에 들어갑니다.<br>
+    <b>로고 색을 연하게</b><button type="button" class="chip" data-for="bgPick" data-val="연한 분홍 #FBEFF4"><i class="sw" style="background:#FBEFF4"></i>연한 분홍 #FBEFF4</button><button type="button" class="chip" data-for="bgPick" data-val="연한 보라 #F1EEF8"><i class="sw" style="background:#F1EEF8"></i>연한 보라 #F1EEF8</button><button type="button" class="chip" data-for="bgPick" data-val="연한 하늘 #EDF2FA"><i class="sw" style="background:#EDF2FA"></i>연한 하늘 #EDF2FA</button><button type="button" class="chip" data-for="bgPick" data-val="연한 민트 #E8F5F4"><i class="sw" style="background:#E8F5F4"></i>연한 민트 #E8F5F4</button><br>
+    <b>그 밖의 색</b><button type="button" class="chip" data-for="bgPick" data-val="연한 베이지 #F3EEE4"><i class="sw" style="background:#F3EEE4"></i>연한 베이지 #F3EEE4</button><button type="button" class="chip" data-for="bgPick" data-val="연한 회청 #E6EBF0"><i class="sw" style="background:#E6EBF0"></i>연한 회청 #E6EBF0</button><br>
+    <label class="own"><b>직접 쓰기</b><input type="text" data-own="bgPick" autocomplete="off" placeholder="예) #EEF3F7 또는 연한 하늘색"></label>지금은 연한 회색 바탕에 흰 칸입니다. 빔프로젝터에서 잘 보이게 연한 색을 고르세요.</div>
+  <div class="box mini"><span class="no">6</span><pre>[데이터 넣기] 창에 CSV 파일을 끌어다 놓아도 불러올 수 있게 할 것.
+엑셀이 저장한 CSV도 한글이 깨지지 않을 것.
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  </details>
+  <div class="note">내 말로 직접 써도 됩니다. 끝에 이 문장을 붙이세요.<br><b>"나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것."</b></div>
+
+  <h3>받은 파일 확인하기</h3>
+  <div class="steps">
+    <div>받은 파일을 열고, 맨 위 <b>[상품본부 데이터 복사]</b>로 데이터를 넣습니다.</div>
+    <div>고른 것이 바뀌었는지, 나머지는 그대로인지 봅니다.</div>
+  </div>
+  <p class="ask">안 되는 부분이 있다면 · 증상을 그대로 말합니다</p>
+  <div class="box mini"><pre><span class="auto">○○</span>은 되는데 <span class="auto">○○</span>은 안 된다. 확인하고 고쳐 줘.
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  <p class="mininote" style="margin-left:0"><b>○○</b>은 보내기 전에 바꿔 적습니다. 예) 그래프는 나오지만 표는 나오지 않는다. 확인하고 고쳐 줘</p>
+  <div class="note">ChatGPT가 데이터를 넣어 달라고 하면 이렇게 답합니다.<br><b>"데이터는 화면에서 직접 넣습니다. 파일만 고쳐 주세요"</b></div>
+  <div class="note"><b>7단계는 이 채팅에서 이어서</b> 합니다.</div>
+  <div class="pager"><a class="btn ghost" href="#start">← 시작</a><a class="btn" href="#p7">7 팀 살펴보기 →</a></div>
+</section>
+</div>
+
+<div class="page" id="p7">
+<section>
+  <h2><span class="badge">7</span>팀 살펴보기 넣기</h2>
+  <p class="sub"><b>6단계와 같은 채팅에서 이어서</b> · 말로 고친 대시보드에 그대로 넣습니다</p>
+  <div class="modal" id="teamModal" hidden>
+  <div class="sheet">
+  <div class="sheethead"><b>[배치] 예시</b><button type="button" class="closex" aria-label="닫기">닫기 ✕</button></div>
+  <div class="compare">
+    <div>
+      <p class="cmpttl">지금 (3일차 V1)</p>
+      <div class="wire">
+        <div class="col"><div class="k">칸 1</div><div class="ttl">꼭 볼 숫자</div><div class="ph"><i></i><i></i><i></i></div></div>
+        <div class="cols">
+          <div class="col"><div class="k">칸 2</div><div class="ttl">팀별 비교</div><div class="bars"><i style="width:85%"></i><i style="width:60%"></i><i style="width:72%"></i></div></div>
+          <div class="col"><div class="k">칸 3</div><div class="ttl">판단 도구</div><div class="ph"><i>S</i><i>A</i><i>B</i></div></div>
+        </div>
+        <div class="row"><div class="grow"><div class="ttl">데이터 표</div><div class="lines"><i></i><i></i></div></div></div>
+      </div>
+    </div>
+    <div class="ar">→</div>
+    <div>
+      <p class="cmpttl">바뀐 뒤 (7단계)</p>
+      <div class="wire">
+        <div class="col"><div class="k">칸 1</div><div class="ttl">꼭 볼 숫자</div><div class="ph"><i></i><i></i><i></i></div></div>
+        <div class="cols three">
+          <div class="col"><div class="k">칸 2</div><div class="ttl">팀별 비교</div><div class="bars"><i style="width:85%"></i><i style="width:60%"></i><i style="width:72%"></i></div></div>
+          <div class="col"><div class="k">칸 3</div><div class="ttl">판단 도구</div><div class="ph"><i>S</i><i>A</i><i>B</i></div></div>
+          <div class="col new"><div class="k">새 칸</div><div class="ttl">팀 살펴보기</div><div class="chk"><span>☐ 패션팀</span><span>☐ 문화팀</span><span>☐ …</span></div></div>
+        </div>
+        <div class="row"><div class="grow"><div class="ttl">데이터 표</div><div class="lines"><i></i><i></i></div></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="wirecap">아래 두 칸이 세 칸으로 나뉘고, 세 칸은 같은 폭·같은 높이로 조금 더 높아집니다.<br>새 칸 「팀 살펴보기」에서 팀을 보고 '회의에서 다룰 팀'을 체크합니다. 배치는 조금 다르게 나올 수 있습니다.</p>
+  </div>
+  </div>
+  <div class="box"><pre>지금 대시보드에 「팀 살펴보기」 칸을 추가합니다.
+칸 1·2·3의 내용과 기능은 그대로 둘 것. 단, 아래 [좁은 칸의 판단 도구]에 적은 것은 고칠 것.
+
+[배치]<button type="button" class="peek" data-open="teamModal">예시 보기</button>
+- 칸 2·3 오른쪽에 세 번째 칸으로 넣고, 아래 세 칸을 같은 폭, 같은 높이로 맞출 것
+- 세 칸의 높이는 칸 2 「팀별 비교」 내용 높이에 맞출 것. 칸 2에 빈 공간이 많이 남지 않게
+- 칸이 좁아져도 칸 3의 그래프는 칸의 폭과 남은 높이를 모두 채우게 다시 그릴 것
+- 팀 살펴보기 칸은 옆 칸과 높이를 맞추고, 목록이 넘치면 목록 부분만 칸 안에서 스크롤할 것. 전환 버튼은 위에 고정
+- 아래 세 칸은 지금보다 80px 높게 하고, 세 칸 높이는 같게 할 것. 늘어난 높이는 칸 안 내용이 고르게 나눠 쓸 것
+
+[좁은 칸의 판단 도구]
+- 지금 칸 3에 없는 도구나 버튼은 새로 만들지 말 것
+- 공헌이익 기준 그래프: 빨간 팀만 이름을 자기 점 바로 옆에 쓰고, 나머지는 회색 점만. 회색 점에 마우스를 올리면 이름이 뜨게 하고, 마우스 감지 범위만 점 둘레로 넓힐 것
+- 가로 눈금은 20% 단위, 세로축 제목은 가로로, 가로축 제목은 눈금 숫자와 한 줄 띄울 것. 오른쪽 끝 140%가 잘리지 않게
+- [표] [그래프] 버튼이 있으면 기준 입력 칸과 한 줄에 둘 것
+- 등급 구간: 입력은 항상 두 줄로 고정. 첫 줄 S ≥ [ ]%, A ≥ [ ]%, 둘째 줄 B ≥ [ ]%, C ≥ [ ]%, D: C 미만. [표] [그래프] 버튼은 첫 줄 오른쪽 끝. 등급 글자(S ≥ 등)는 13px 굵게, %와 'D: C 미만'은 12px, 입력 칸은 숫자 세 자리가 잘리지 않게 최소 52px
+- 전년 대비가 있으면: 팀 이름 12px, 증감률 숫자는 화살표 끝 바로 옆, '감소 기준' 이름표가 칸 밖으로 잘리지 않게
+- 범위를 벗어난 점의 이름표(예: 선물세트 공헌이익 52.0% ◀ · 판로지원액 134.9% ▲)가 칸 밖으로 잘리지 않게, 길면 두 줄로 나눌 것
+
+[팀 살펴보기]
+- 위쪽에 전환 버튼 5개: [점검 필요] [공헌이익 미달] [전년보다 감소] [우수] [전체]. 버튼마다 해당 팀 수 표시
+- 기준은 칸 3 「판단 도구」의 값을 그대로 쓸 것. 칸 3에서 기준을 바꾸면 목록도 바로 바뀔 것
+  · 점검 필요: 등급이 C 이하이거나, 공헌이익 기준에 못 미친 팀
+  · 공헌이익 미달: 공헌이익 기준에 못 미친 팀
+  · 전년보다 감소: 전년 대비 감소 기준 이상 줄어든 팀 (칸 3에 전년 대비가 없으면 5%)
+  · 우수: 등급이 S이고 공헌이익 기준을 지킨 팀
+  (칸 3에 등급 구간이 없으면 처음 값 S 100% 이상, C 85% 미만으로 계산할 것)
+- 표가 아니라 팀마다 목록 한 칸으로 보여 줄 것
+  · 첫 줄: 팀 이름, 해당 기준 색 표시(C 등급 이하 빨강, 공헌이익 미달 빨강, 전년 감소 주황, 우수 초록), 오른쪽 끝에 '회의에서 다룰 팀' 체크
+  · 둘째 줄: 작게 달성률 · 공헌이익 달성률 · 전년 대비, 비고가 있으면 그 아래
+  · 맨 아래: '확인할 것' 메모 칸(한 줄 입력칸)
+
+[데이터 표]
+- 맨 아래 데이터 표는 처음에는 접어 두고, [데이터 표 보기] 버튼으로 펼칠 수 있게 할 것
+
+[필수 조건]
+- 데이터를 넣기 전에는 "데이터를 넣으면 팀 목록이 나타납니다" 표시
+- 외부 라이브러리 없이, 인터넷 없이도 열릴 것
+- 기존 기능(데이터 넣기·지우기·저장 방식 포함)은 그대로 둘 것
+- 넣은 데이터와 메모는 밖으로 보내지 말 것
+- 수정한 전체 파일을 .html로 내려받을 수 있게 할 것</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+
+  <div class="wait">⏳ <b>기다리는 동안</b> 먼저 부를 팀 1곳과 이유를 적어 보세요. 다음 단계에서 이 팀에 맞는 상황을 고를 때 씁니다.</div>
+  <div class="note">예) 신선식품팀: 목표에 못 미쳤는데 공헌이익도 기준 아래이고, 이유를 아직 모른다<br>
+  예) 생활팀: 판로지원액·공헌이익 모두 목표를 넘겼다. 잘된 이유를 다른 팀과 나누고 싶다</div>
+  <textarea class="write" id="who" placeholder="팀 이름: 이유"></textarea>
+
+  <h3>만들어지면</h3>
+  <div class="steps">
+    <div>데이터를 넣고, 버튼 4개를 차례로 눌러 봅니다.</div>
+    <div>위에 적은 팀을 찾아 <b>'회의에서 다룰 팀'</b>에 체크합니다. 함께 다룰 팀이 있으면 더 체크합니다.</div>
+  </div>
+  <div class="pager"><a class="btn ghost" href="#p6">← 6 다시 열기</a><a class="btn" href="#p8">8 질문 준비하기 →</a></div>
+</section>
+</div>
+
+<div class="page" id="p8">
+<section>
+  <h2><span class="badge">8</span>회의 전에 물을 질문 준비하기</h2>
+  <div class="modal" id="docModal" hidden>
+  <div class="sheet">
+  <div class="sheethead"><b>회의 자료 한 장 예시</b><button type="button" class="closex" aria-label="닫기">닫기 ✕</button></div>
+  <div class="wire">
+    <div class="row"><span class="num">1</span><div class="grow"><div class="ttl">꼭 볼 숫자</div><div class="dim">칸 1 숫자 카드에서 자동으로</div></div></div>
+    <div class="row"><span class="num">2</span><div class="grow"><div class="ttl">우수 사례</div><div class="dim">팀 살펴보기의 우수 팀에서 자동으로</div></div></div>
+    <div class="row"><span class="num">3</span><div class="grow"><div class="ttl">회의에서 다룰 팀</div><div class="dim">7단계에서 체크한 팀</div></div></div>
+    <div class="row docnew"><span class="num">4</span><div class="grow"><div class="ttl">추가 확인사항</div><div class="dim">8단계에서 고른 질문 · 팀 살펴보기 '확인할 것' 칸에 적은 내용</div></div></div>
+    <div class="row"><span class="num">5</span><div class="grow"><div class="ttl">핵심 메시지</div><div class="dim">9단계에서 직접 쓰는 한 줄</div></div></div>
+  </div>
+  <p class="wirecap">고른 질문은 9단계에서 '확인할 것' 칸에 붙여 넣으면,<br>회의 자료 4번 칸에 들어갑니다.</p>
+  </div>
+  </div>
+  <p class="sub">팀 살펴보기에서 고른 팀에 대해, 회의 자료에 넣을 질문을 먼저 준비합니다.<button type="button" class="peek" data-open="docModal">예시 보기</button><br>ChatGPT 새 채팅 · 숫자는 넣지 않고 상황만 말로 넣습니다</p>
+
+  <p class="ask">7단계에서 '회의에서 다룰 팀'으로 체크한 팀에 맞는 상황을 고르세요</p>
+  <div class="note" id="whoShow" hidden>7단계에 적은 팀: <b id="whoText"></b></div>
+  <div class="picks" id="sits" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+  <p class="ask">알고 있는 사정이 있나요? <small style="font-weight:400;color:var(--dim);font-size:13.5px">선택 · 비고에 적힌 이유 등. 비워 두면 '알려진 이유는 없다'로 들어갑니다</small></p>
+  <textarea class="write" id="known" style="min-height:64px" placeholder="예) 비고에 '명절 선물세트 방송 추가'라고 적혀 있다"></textarea>
+  <p class="ask">이 상황에서 나는 어떻게 하려고 하나요? <small style="font-weight:400;color:var(--dim);font-size:13.5px">'무엇을 하겠다 + 왜'로 적으면 답이 날카로워집니다</small></p>
+  <div class="note" id="judgeEx">예) 목표 넘김 · 공헌이익 미달 팀이라면<br>
+  · 너그럽게: 목표를 넘겼고 방송 추가라는 이유도 있으니, 이번 공헌이익 미달은 인정하고 넘어가겠다.<br>
+  · 엄격하게: 많이 팔아도 남는 것이 적으면 의미가 줄어드니, 할인·방송비를 다시 따져 보라고 하겠다.<br>
+  · 조건 걸기: 방송 추가가 이번 한 번이면 인정하고, 다음 달에도 반복되면 판매 조건을 다시 짜겠다.</div>
+  <textarea class="write" id="myjudge" placeholder="예) 목표를 넘겼으니 이번에는 문제 삼지 않으려 한다"></textarea>
+  <div class="warn" id="sitWarn" hidden>상황을 고르고 내 판단을 적으면 아래 프롬프트가 완성됩니다.</div>
+  <div class="box"><pre>본부장의 관점에서 답할 것.
+
+[상황] <span class="auto" id="sitLine">(위에서 고른 상황이 여기에 들어갑니다)</span>
+[내 판단] <span class="auto" id="judgeLine">(위에 적은 내 판단이 여기에 들어갑니다)</span>
+
+[요청]
+1. 이 판단이 틀릴 수 있는 경우 2개
+2. 팀장에게 꼭 확인할 질문 3개
+
+[필수 조건]
+- 일반론 말고 이 상황에 맞춰 답할 것
+- 항목마다 한 문장으로 짧게
+- 알 수 없는 원인은 단정하지 말고 '확인 필요'로 표시</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+
+  <p class="ask">AI의 답에서 회의에 가져갈 질문 2~3개를 골라 적으세요</p>
+  <textarea class="write" id="pickq" placeholder="예) 공헌이익을 깎은 비용은 무엇이고, 다음에도 반복됩니까?"></textarea>
+  <div class="note">여기 적어 둔 질문은 9단계에서 새 파일의 <b>'확인할 것'</b> 칸에 붙여 넣습니다.</div>
+  <div class="pager"><a class="btn ghost" href="#p7">← 7 팀 살펴보기</a><a class="btn" href="#p9">9 회의 자료 →</a></div>
+</section>
+</div>
+
+<div class="page" id="p9">
+<section>
+  <h2><span class="badge">9</span>회의 자료 만들기</h2>
+  <p class="sub"><b>7단계와 같은 채팅에서 이어서</b> · 지금까지의 판단을 한 장으로 내보냅니다</p>
+  <div class="box"><pre>지금 대시보드에 [회의 자료 만들기] 버튼을 추가합니다.
+기존 화면과 기능은 그대로 둘 것.
+
+[회의 자료]
+- 버튼 위치: 맨 위 [데이터 넣기] 옆
+- 누르면 한 장짜리 회의 자료가 화면 위에 뜰 것. 창은 A4 한 장처럼 넓게 할 것
+- 담을 내용
+  1. 제목과 오늘 날짜
+  2. 꼭 볼 숫자: 칸 1의 카드 값
+  3. 우수 사례: 「팀 살펴보기」의 우수 팀 이름과 달성률, 공헌이익 달성률을 연한 초록 상자로. 없으면 "해당 없음"
+  4. 회의에서 다룰 팀: 「팀 살펴보기」에서 체크한 팀의 달성률, 공헌이익 달성률, 전년 대비, 비고만 표로. 기준에 걸린 값(달성률 95% 미만, 공헌이익 기준 미달, 전년 대비 감소 기준 이상)은 빨강
+  5. 추가 확인사항: 팀마다 적어 둔 '확인할 것' 메모
+  6. 핵심 메시지: 직접 적는 한 줄 칸
+- [인쇄 / PDF] 버튼. 인쇄할 때는 회의 자료만 나올 것
+- 체크한 팀이 없으면 "팀 살펴보기에서 회의에서 다룰 팀을 체크해 주세요" 표시
+
+[필수 조건]
+- 외부 라이브러리 없이, 인터넷 없이도 열릴 것
+- 기존 기능(데이터 넣기·지우기·저장 방식 포함)은 그대로 둘 것
+- 넣은 데이터와 메모는 밖으로 보내지 말 것
+- 수정한 전체 파일을 .html로 내려받을 수 있게 할 것</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+
+  <div class="wait">⏳ <b>기다리는 동안</b> 회의를 여는 핵심 메시지 한 줄을 적어 보세요.</div>
+  <textarea class="write" id="msg" placeholder="○○이 ○○입니다. 그래서 오늘 회의에서 ○○을 확인하겠습니다."></textarea>
+  <div class="note">예) 오늘은 생활팀 방식을 다른 팀에 옮길 수 있는지 보겠습니다.</div>
+
+  <h3>만들어지면</h3>
+  <div class="steps">
+    <div>데이터를 넣고, 「팀 살펴보기」에서 팀을 체크하고 '확인할 것'을 적습니다.</div>
+    <div><b>[회의 자료 만들기]</b>를 눌러, 위에 적은 핵심 메시지를 넣습니다.</div>
+    <div>[인쇄 / PDF]로 한 장이 나오는지 봅니다.</div>
+  </div>
+  <div id="pickShow" hidden>
+  <p class="ask">8단계에서 고른 질문 <small style="font-weight:400;color:var(--dim);font-size:13.5px">1번에서 '확인할 것' 칸에 붙여 넣습니다</small></p>
+  <div class="box mini"><pre id="pickText"></pre><button class="minicopy" type="button">📋 복사</button></div>
+  </div>
+  <div id="msgShow" hidden>
+  <p class="ask">적어 둔 핵심 메시지 <small style="font-weight:400;color:var(--dim);font-size:13.5px">2번에서 회의 자료 '핵심 메시지' 칸에 붙여 넣습니다</small></p>
+  <div class="box mini"><pre id="msgText"></pre><button class="minicopy" type="button">📋 복사</button></div>
+  </div>
+  <p class="ask">이 한 장에 더 넣을 항목은 어떤 게 있을까요?</p>
+
+  <h3>내 회의에 맞게 더 고치려면 <small>수업 뒤 같은 방식으로</small></h3>
+  <div class="box mini"><span class="no">1</span><pre>회의 자료 맨 아래에 '결정 사항' 칸을 추가할 것.
+내용·담당자·기한을 적을 수 있는 빈 줄 3개로 만들 것.
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  <div class="mininote">회의가 끝나고 남는 것, 누가 언제까지 무엇을 할지 적는 칸입니다.</div>
+  <div class="box mini"><span class="no">2</span><pre>회의 자료의 '회의에서 다룰 팀' 위에 팀별 달성률 막대 그래프를 작게 넣을 것.
+95% 기준선을 함께 표시하고, 기준 미만인 팀만 빨강으로 할 것.
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="minicopy" type="button">📋 복사</button></div>
+  <div class="mininote">받은 파일을 열면 데이터와 '확인할 것'이 비어 있습니다. 데이터를 다시 넣고, 위 상자에서 질문과 핵심 메시지를 다시 붙여 넣습니다.</div>
+
+  <div class="pager"><a class="btn ghost" href="#p8">← 8 질문 준비하기</a><a class="btn" href="#p10">10 우리 팀 관점 →</a></div>
+</section>
+</div>
+
+<div class="page" id="p10">
+<section>
+  <h2><span class="badge">10</span>우리 팀 관점으로 바꾸기</h2>
+  <p class="sub"><b>9단계와 같은 채팅에서 이어서</b> · 회의에서 본 팀 하나를 열고 들어갑니다</p>
+  <div class="eyes"><div><b>본부장의 눈</b><span>9단계 회의 자료</span></div><i>→</i><div><b>팀장의 눈</b><span>팀 안으로 들어가기</span></div><i>→</i><div><b>우리 조직의 눈</b><span>지표로 보고, 내 숫자로 채우기</span></div></div>
+
+  <h3>화면 넓히기 <small>프롬프트 하나로 한 번에</small></h3>
+  <div class="box"><pre>지금 대시보드에 [이름 변경] 버튼과 [지표 보기] 화면을 추가하고, 데이터 넣는 방법을 고칩니다. 아래에 적은 것 말고는 기존 화면과 기능을 그대로 둘 것.
+
+[1. 이름 변경]
+- 맨 위 버튼 줄에 [이름 변경] 버튼을 추가할 것
+- 누르면 작은 창이 열리고, '부서 이름'과 '팀 대신 쓸 이름' 두 칸과 [취소] [적용] 버튼을 둘 것
+- [적용]을 누르면 제목의 부서 이름과 화면의 '팀'이라는 말이 모두 바뀔 것 (예: 상품본부 → 가공식품팀, 팀 → 상품군)
+- 바뀌어야 할 곳: 맨 위 제목, 칸 제목, 전환 버튼, 표 머리글, 안내 문구, 회의 자료 제목과 표
+- 개수는 '2상품군'이 아니라 '2개'로 표시할 것
+- 이미 이름을 바꾸는 칸이나 버튼이 있으면 새로 만들지 말고, 이 버튼 하나로 합칠 것
+- 데이터의 첫 열 이름이 '팀'이 아니어도 받을 것
+- 넣은 데이터의 내용과 지표 이름은 바꾸지 말 것
+
+[2. 지표 보기]
+- 데이터 열 이름: 지표, 구분, 단위, 목표, 실적, 전년실적
+- [팀별 보기] [지표 보기] 전환 버튼은 맨 위 제목 바로 아래, 꼭 볼 숫자보다 위에 두고, 아래 내용과 간격을 충분히 둘 것. 지표 보기를 누르면 꼭 볼 숫자를 포함한 팀별 화면 전체가 숨겨지고 지표 화면만 보일 것
+- 지표 보기에는 [지표 데이터 넣기] 버튼을 따로 두고, 지표마다 카드 1장으로 보여 줄 것
+- 카드에는 지표 이름, 달성률(크게), 등급, 전년 대비(▲▼), 단위·목표·실적 한 줄(작게), 달성률 막대(얇게)
+- 막대의 100% 위치는 팀별 비교의 목표선처럼 검은 세로선으로, 이름은 '목표 100%'. 막대는 등급 C 이하만 빨강, 나머지는 진한 회색
+- 구분(성과·전략)별로 카드를 묶을 것. 카드는 작게, 한 줄에 3~5장
+- 지표마다 단위가 다르므로 달성률(%)로 비교할 것
+- 등급 구간이 있으면 그 값을 함께 쓸 것
+- 비율·비중(%) 지표의 전년 대비는 %p 차이로 표시할 것
+- 전년실적이 비어 있으면 전년 대비는 '-'로 표시할 것
+- 맨 아래 [지표 데이터 보기] 버튼으로 넣은 표를 펼쳐 볼 수 있게 할 것 (처음에는 접어 둘 것)
+
+[3. 데이터 넣기와 저장]
+- 팀별 데이터는 열 이름을 확인하지 말고 열 순서로 읽을 것. 첫 줄은 열 이름으로 보고, 무엇이라고 적혀 있든 받을 것
+- 순서: 1 이름, 2 목표, 3 실적, 4 전년실적, 5 공헌이익목표, 6 공헌이익실적, 7 비고
+- 열 이름을 연결하거나 고르는 화면은 만들지 말 것
+- 데이터 표의 머리글에는 넣은 열 이름을 그대로 보여 줄 것
+- 열이 7개가 아니거나 2~6번째 열에 숫자가 아닌 값이 있으면, 몇 번째 열인지 알려 줄 것. 빈칸은 괜찮음
+- 넣는 창의 안내 글도 '열 이름은 자유, 순서는 그대로'로 바꿀 것
+- 넣은 팀별 데이터와 지표 데이터, [이름 변경]에서 바꾼 이름은 이 PC의 브라우저에 임시 저장해, 새로고침하거나 파일을 다시 열어도 남아 있게 할 것
+- [데이터 지우기]를 누르면 팀별 데이터, 지표 데이터와 임시 저장된 것을 모두 지울 것
+
+[필수 조건]
+- 팀별 데이터와 지표 데이터는 따로 넣고, 하나를 넣어도 다른 하나가 지워지지 않을 것
+- [이름 변경]은 두 화면 모두에서 쓸 수 있을 것
+- 외부 라이브러리 없이, 인터넷 없이도 열릴 것
+- 넣은 데이터는 밖으로 보내지 말 것
+- 수정한 전체 파일을 .html로 내려받을 수 있게 할 것</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+  <details class="fold"><summary>한꺼번에 안 될 때 · 하나씩 넣기</summary>
+  <p class="ask">먼저 [이름 변경]</p>
+  <div class="box"><pre>맨 위 버튼 줄에 [이름 변경] 버튼을 추가합니다.
+- 누르면 작은 창이 열리고, '부서 이름'과 '팀 대신 쓸 이름' 두 칸과 [취소] [적용] 버튼을 둘 것
+- [적용]을 누르면 제목의 부서 이름과 화면의 '팀'이라는 말이 모두 바뀔 것 (예: 상품본부 → 가공식품팀, 팀 → 상품군)
+- 바뀌어야 할 곳: 맨 위 제목, 칸 제목, 전환 버튼, 표 머리글, 안내 문구, 회의 자료 제목과 표
+- 이미 이름을 바꾸는 칸이나 버튼이 있으면 새로 만들지 말고, 이 버튼 하나로 합칠 것
+- 데이터의 첫 열 이름이 '팀'이 아니어도 받을 것
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+  <p class="ask">다음 [지표 보기]</p>
+  <div class="box"><pre>지금 대시보드에 [지표 보기] 화면을 추가합니다. 기존 화면과 기능은 그대로 둘 것.
+
+[데이터 열 이름]
+지표, 구분, 단위, 목표, 실적, 전년실적
+
+[화면 구성]
+- [팀별 보기] [지표 보기] 전환 버튼은 맨 위 제목 바로 아래, 꼭 볼 숫자보다 위에 두고, 아래 내용과 간격을 충분히 둘 것. 지표 보기를 누르면 꼭 볼 숫자를 포함한 팀별 화면 전체가 숨겨지고 지표 화면만 보일 것
+- 지표 보기에는 [지표 데이터 넣기] 버튼을 따로 두고, 지표마다 카드 1장으로 보여 줄 것
+- 카드에는 지표 이름, 달성률(크게), 등급, 전년 대비(▲▼), 단위·목표·실적 한 줄(작게), 달성률 막대(얇게)
+- 막대의 100% 위치는 팀별 비교의 목표선처럼 검은 세로선으로, 이름은 '목표 100%'. 막대는 등급 C 이하만 빨강, 나머지는 진한 회색
+- 구분(성과·전략)별로 카드를 묶을 것. 카드는 작게, 한 줄에 3~5장
+- 지표마다 단위가 다르므로 달성률(%)로 비교할 것
+- 등급 구간이 있으면 그 값을 함께 쓸 것
+- 비율·비중(%) 지표의 전년 대비는 %p 차이로 표시할 것
+- 맨 아래 [지표 데이터 보기] 버튼으로 넣은 표를 펼쳐 볼 수 있게 할 것 (처음에는 접어 둘 것)
+
+[필수 조건]
+- 외부 라이브러리 없이, 인터넷 없이도 열릴 것
+- 기존 기능(데이터 넣기·지우기·저장 방식 포함)은 그대로 둘 것
+- 넣은 데이터는 밖으로 보내지 말 것
+- 수정한 전체 파일을 .html로 내려받을 수 있게 할 것</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+  <p class="ask">마지막 [데이터 넣기와 저장]</p>
+  <div class="box"><pre>데이터 넣는 방법과 저장을 아래처럼 고칩니다.
+- 팀별 데이터는 열 이름을 확인하지 말고 열 순서로 읽을 것. 첫 줄은 열 이름으로 보고, 무엇이라고 적혀 있든 받을 것
+- 순서: 1 이름, 2 목표, 3 실적, 4 전년실적, 5 공헌이익목표, 6 공헌이익실적, 7 비고
+- 열 이름을 연결하거나 고르는 화면은 만들지 말 것
+- 데이터 표의 머리글에는 넣은 열 이름을 그대로 보여 줄 것
+- 열이 7개가 아니거나 2~6번째 열에 숫자가 아닌 값이 있으면, 몇 번째 열인지 알려 줄 것. 빈칸은 괜찮음
+- 넣는 창의 안내 글도 '열 이름은 자유, 순서는 그대로'로 바꿀 것
+- 넣은 팀별 데이터와 지표 데이터, [이름 변경]에서 바꾼 이름은 이 PC의 브라우저에 임시 저장해, 새로고침하거나 파일을 다시 열어도 남아 있게 할 것
+- [데이터 지우기]를 누르면 팀별 데이터, 지표 데이터와 임시 저장된 것을 모두 지울 것
+- 계산 방법과 지표 데이터를 읽는 방법은 그대로 둘 것
+- 넣은 데이터는 밖으로 보내지 말 것
+나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+  </details>
+  <h3>만들어지는 동안 <small>넣고 싶은 표를 고쳐 둡니다</small></h3>
+  <div class="wait">⏳ <b>기다리는 동안</b> 아래에서 하나를 골라 우리 팀 것으로 고치세요. 실제 숫자 대신 <b>어림수</b>를 넣습니다.</div>
+  <div class="fillpick">
+    <button type="button" data-fill="fillTeam"><b>팀 데이터</b><span>상품군, 담당자처럼 나눠 볼 항목이 있을 때</span></button>
+    <button type="button" data-fill="fillKpi"><b>지표 데이터</b><span>평가받는 지표 목록이 있을 때</span></button>
+  </div>
+  <div class="fillbox" id="fillTeam" hidden>
+  <p class="ask">팀 데이터 고치기</p>
+  <div class="steps">
+    <div>항목 이름과 숫자를 우리 팀 것으로 고칩니다. 안 쓰는 줄은 <b>✕</b>로 지웁니다.</div>
+    <div>맨 윗줄 <b>열 이름</b>도 바꿀 수 있습니다. <b>열의 순서와 개수는 그대로</b> 둡니다.</div>
+  </div>
+  <div class="myscroll"><table class="mytable edit" id="myTable"></table></div>
+  <div class="rowtools"><button type="button" class="btn ghost" data-row="team" data-do="add">+ 줄 추가</button><button type="button" class="btn ghost" data-row="team" data-do="clear">모두 비우기</button><button type="button" class="btn ghost" data-row="team" data-do="back">예시로 되돌리기</button></div>
+  <div class="mybtns"><button class="bigcopy ghost" type="button" id="myCopy">📋 내 데이터 복사</button><button class="bigcopy ghost" type="button" id="myCsv">📥 내 CSV 내려받기</button></div>
+  <div class="note">열의 순서: 이름, 목표, 실적, 전년실적, 두 번째 목표, 두 번째 실적, 비고<br>
+  엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>
+  표의 숫자는 저장되지 않습니다. <b>이 페이지를 새로고침하면 지워집니다.</b></div>
+  </div>
+  <div class="fillbox" id="fillKpi" hidden>
+  <p class="ask">지표 데이터 고치기</p>
+  <div class="steps">
+    <div>지표 이름과 숫자를 우리 조직 것으로 고칩니다. <b>2~3개</b>면 충분합니다.</div>
+    <div>안 쓰는 예시 줄은 <b>✕</b>로 지웁니다. 맨 윗줄은 모두 같습니다.</div>
+  </div>
+  <div class="note" id="mineShow" hidden>적어 둔 지표: <b id="mineText"></b></div>
+  <div class="myscroll"><table class="mytable edit" id="kpiTable"></table></div>
+  <div class="rowtools"><button type="button" class="btn ghost" data-row="kpi" data-do="add">+ 줄 추가</button><button type="button" class="btn ghost" data-row="kpi" data-do="clear">모두 비우기</button><button type="button" class="btn ghost" data-row="kpi" data-do="back">예시로 되돌리기</button></div>
+  <div class="mybtns"><button class="bigcopy ghost" type="button" id="myKpiCopy">📋 내 지표 복사</button><button class="bigcopy ghost" type="button" id="myKpiCsv">📥 내 CSV 내려받기</button></div>
+  <div class="note">오늘은 <b>클수록 좋은 지표</b>만 넣으세요. 반품률처럼 작을수록 좋은 지표는 달성률이 거꾸로 나옵니다.<br>
+  지표 이름이 빈 줄과 숫자를 하나도 적지 않은 줄은 복사되지 않습니다.<br>
+  엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>
+  표의 숫자는 저장되지 않습니다. <b>이 페이지를 새로고침하면 지워집니다.</b></div>
+  </div>
+  <p class="ask">우리 팀이 평가받는 지표와 S 등급 기준 <small style="font-weight:400;color:var(--dim);font-size:13.5px">선택 · 내 기록에 남아 DAY 5에서 다시 봅니다</small></p>
+  <textarea class="write" id="mine" style="min-height:64px" placeholder="예) 기한 내 처리율: S 기준 95%"></textarea>
+
+  <h3>만들어지면 · 팀장의 눈 <small>기본 데이터로 먼저 확인</small></h3>
+  <p class="ask">106.5%로 목표를 넘긴 가공식품팀, 팀 안은 어떨까요?</p>
+  <div class="steps">
+    <div>받은 파일을 열고 맨 위 <b>[이름 변경]</b>에서 부서 이름을 <b>가공식품팀</b>, '팀'을 <b>상품군</b>으로 바꿉니다.</div>
+    <div>아래 <b>[📋 데이터 복사]</b>를 눌러 [데이터 넣기]에 붙여넣습니다.</div>
+    <div>팀 전체 숫자를 끌어올린 상품군과, 그 상품군의 공헌이익을 찾아봅니다.</div>
+  </div>
+  <div class="box" id="goTeam"><pre id="dataTeam">상품군,목표,실적,전년실적,공헌이익목표,공헌이익실적,비고
+간편식,420,398,400,30,29,
+반찬·김치,360,371,350,26,27,
+음료·차,250,231,245,18,15,신제품 출시 지연
+과자·간식,300,318,295,21,24,
+선물세트,350,472,320,25,13,명절 선물세트 방송 추가</pre><div class="mybtns three"><button class="bigcopy ghost" type="button" id="teamCopy">📋 데이터 복사</button><button class="bigcopy ghost" type="button" id="teamCsv">📥 CSV 내려받기</button><button class="bigcopy ghost" type="button" data-fill="fillTeam">✏️ 수정</button></div></div>
+
+  <h3>우리 조직의 눈 <small>지표로 보기</small></h3>
+  <p class="ask">조직은 실적 하나로만 평가받지 않습니다</p>
+  <table>
+    <tr><th>지표</th><th>구분</th><th>단위</th><th class="n">목표</th><th class="n">실적</th><th class="n">전년 실적</th></tr>
+    <tr><td>판로지원액</td><td>성과</td><td>백만 원</td><td class="n">84,000</td><td class="n">81,900</td><td class="n">79,500</td></tr>
+    <tr><td>공헌이익</td><td>성과</td><td>백만 원</td><td class="n">2,000</td><td class="n">1,720</td><td class="n">1,880</td></tr>
+    <tr><td>기획PGM 판로지원액</td><td>전략</td><td>백만 원</td><td class="n">4,000</td><td class="n">4,300</td><td class="n">3,500</td></tr>
+    <tr><td>eTV 전용상품 판로지원액</td><td>전략</td><td>백만 원</td><td class="n">12,000</td><td class="n">10,560</td><td class="n">11,200</td></tr>
+    <tr><td>소상공인 방송편성비중</td><td>전략</td><td>%</td><td class="n">35</td><td class="n">33.6</td><td class="n">31</td></tr>
+  </table>
+  <div class="note"><b>성과지표</b>는 전사 공통, <b>전략지표</b>는 조직별로 정합니다. (가상 상품본부 예시)</div>
+  <div class="steps">
+    <div>대시보드에서 <b>[지표 보기]</b>를 누릅니다.</div>
+    <div>아래 <b>[📋 데이터 복사]</b>를 눌러 <b>[지표 데이터 넣기]</b>에 붙여넣습니다.</div>
+  </div>
+  <div class="box" id="goKpi"><pre id="kpiData">지표,구분,단위,목표,실적,전년실적
+판로지원액,성과,백만 원,84000,81900,79500
+공헌이익,성과,백만 원,2000,1720,1880
+기획PGM 판로지원액,전략,백만 원,4000,4300,3500
+eTV 전용상품 판로지원액,전략,백만 원,12000,10560,11200
+소상공인 방송편성비중,전략,%,35,33.6,31</pre><div class="mybtns three"><button class="bigcopy ghost" type="button" id="kpiCopy">📋 데이터 복사</button><button class="bigcopy ghost" type="button" id="kpiCsv">📥 CSV 내려받기</button><button class="bigcopy ghost" type="button" data-fill="fillKpi">✏️ 수정</button></div></div>
+  <span class="save">4일차 완성본 저장 이름 <b>대시보드_V2.html</b></span>
+
+  <h3>내 데이터 넣기 <small>저장한 대시보드_V2에서</small></h3>
+  <div class="steps">
+    <div>고쳐 둔 표를 복사해 대시보드에 붙여넣습니다.<br>팀 데이터는 <b>[데이터 넣기]</b>, 지표는 <b>[지표 데이터 넣기]</b>입니다.</div>
+    <div><b>[이름 변경]</b>에서 부서 이름과 '팀 대신 쓸 이름'을 우리 것으로 바꿉니다.</div>
+    <div>대시보드를 <b>새로고침(F5)</b>해 보세요. 이번에는 데이터가 남아 있습니다.</div>
+    <div>화면을 캡처해(<b>Windows + Shift + S</b>) <a class="ext" style="margin-left:0" href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">패들렛 ↗</a>에 공유합니다.<br><b>어림수로 만든 화면만</b> 올립니다.</div>
+  </div>
+  <div class="mybtns"><button class="bigcopy ghost" type="button" id="myCopy2">📋 내 데이터 복사</button><button class="bigcopy ghost" type="button" id="myKpiCopy2">📋 내 지표 복사</button></div>
+  <div class="note">데이터는 이 PC의 브라우저에 남습니다. 함께 쓰는 노트북이라면 수업이 끝날 때 <b>[데이터 지우기]</b>를 누르세요.</div>
+
+  <h3>여기서 하나씩 바꾸려면 <small>화면 이름과 계산식</small></h3>
+  <p class="ask">내 데이터가 들어갔는데, 화면에서 어색한 곳이 있나요?</p>
+  <div class="note">'판로지원액', '공헌이익' 같은 이름과 계산식은 처음 그대로입니다.<br>데이터의 뜻이 달라졌다면 <b>화면 이름과 계산식도</b> 바꿔야 합니다.</div>
+  <details class="fold" id="nameFold"><summary>화면 이름과 계산식 바꾸기 · 계산식을 아는 분은 적어 보세요</summary>
+  <p class="sub" style="margin:10px 0">팀 데이터 표에서 바꾼 열 이름은 자동으로 들어갑니다. 바꿀 것만 적으세요.</p>
+  <div class="namegrid">
+    <label>판로지원액 →<input type="text" id="nmSales" autocomplete="off" placeholder="예) 민원 처리"></label>
+    <label>공헌이익 →<input type="text" id="nmProfit" autocomplete="off" placeholder="예) 재문의"></label>
+    <label>백만 원 →<input type="text" id="nmUnit" autocomplete="off" placeholder="예) 건"></label>
+  </div>
+  <p class="ask">계산식 <small style="font-weight:400;color:var(--dim);font-size:13.5px">선택 · 한 줄에 하나씩, 표의 열 이름으로 적습니다</small></p>
+  <textarea class="formula" id="nmCalc" autocomplete="off" aria-label="계산식" placeholder="예) 이익률 = 공헌이익실적 ÷ 실적 × 100"></textarea>
+  <p class="ask">빨강 기준 <small style="font-weight:400;color:var(--dim);font-size:13.5px">선택 · 계산식을 바꿨다면 기준도 함께 봅니다</small></p>
+  <textarea class="formula one" id="nmRed" autocomplete="off" aria-label="빨강 기준" placeholder="예) 이익률 5% 미만"></textarea>
+  <div class="note" id="nameHint">바꿀 이름이나 계산식을 적으면 프롬프트가 완성됩니다.</div>
+  <div class="box" id="nameBox" hidden><pre id="namePrompt"></pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+  <div class="note"><b>같은 채팅</b>에 보내고, 새로 받은 파일은 <b>대시보드_내업무.html</b>로 저장합니다.<br>데이터를 다시 넣고, <b>한 줄은 계산기로</b> 맞는지 확인하세요.<br>여기에 적은 이름과 계산식은 ChatGPT로 갑니다. 대외비는 적지 마세요.</div>
+  </details>
+  <div class="note">내일 <b>DAY 5 Action Plan</b>에서는 오늘 본 지표 가운데 우리 팀이 볼 하나를 고릅니다.</div>
+  <div class="pager"><a class="btn ghost" href="#p9">← 9 회의 자료</a><a class="btn" href="#apply">내 업무에 적용하기 →</a></div>
+</section>
+</div>
+
+<div class="page" id="apply">
+<style>
+  #apply{word-break:keep-all}
+  #apply .sub,#apply .note,#apply .steps div{text-wrap:pretty}
+  #kdata th:last-child{width:150px}
+  .views button{display:flex;flex-direction:column;justify-content:flex-start}
+  .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+  .ways button{display:flex;flex-direction:column;font:inherit;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;word-break:keep-all}
+  .ways button:hover{border-color:var(--accent2)}
+  .ways button.on{border-color:var(--accent);background:#f3f1fa}
+  .ways i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--accent2)}
+  .ways b{font-size:16px;color:var(--accent);line-height:1.45;margin:2px 0 6px}
+  .ways span{font-size:14px;line-height:1.55}
+  .ways em{font-style:normal;font-size:13px;color:var(--dim);margin-top:auto;padding-top:10px}
+  .way{border-top:1px solid var(--line);margin-top:14px}
+  .way[hidden]{display:none}
+  .makerlink{text-align:center;text-decoration:none}
+  @media(max-width:650px){.ways{grid-template-columns:1fr}}
+  #apply h3{margin-top:30px;font-size:17px}
+  #apply h3 .badge{background:var(--accent)}
+  .jobs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+  .kbar{display:flex;align-items:center;gap:12px;margin:4px 0 0}
+  .ktable{table-layout:fixed;min-width:700px;margin:0}
+  .ktable th{font-size:13px;padding:8px 9px;white-space:nowrap}
+  .ktable td{padding:0}
+  .ktable input,.ktable select{width:100%;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);padding:9px}
+  .ktable input:focus,.ktable select:focus{outline:2px solid var(--accent2);outline-offset:-2px;background:#fff}
+  .ktable input::placeholder{color:#b3b1bd}
+  .ktable .x{width:100%;border:0;background:transparent;color:var(--dim);font:inherit;font-size:14px;padding:9px 0;cursor:pointer}
+  .ktable .fix{padding:8px 9px;font-size:13.5px;background:#fbfbfd}
+  .ktable .num{text-align:right}
+  .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+  .views button{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;cursor:pointer;color:var(--ink);word-break:keep-all}
+  .views button.on{border-color:var(--accent);background:#f3f1fa}
+  .views b{display:block;font-size:15.5px;color:var(--accent)}
+  .views span{display:block;font-size:13.5px;color:var(--dim);line-height:1.55}
+  .opts{display:grid;gap:10px;border:1px solid var(--line);border-radius:9px;padding:14px;background:#fbfbfd;font-size:14.5px}
+  .opts .line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+  .opts .write{min-height:64px}
+  .optnote{font-size:13.5px;color:var(--dim)}
+  .opts .line>b{flex:none;width:118px;color:var(--accent)}
+  .opts input[type=text],.opts input[type=number],.opts select{font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:#fff;color:var(--ink)}
+  .opts input[type=text]{width:260px;max-width:100%}
+  .opts input[type=number]{width:74px;text-align:right}
+  .mock{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+  .mock .mt{font-weight:700;font-size:15px;margin-bottom:9px}
+  .mock .mc{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .mock .mc>div{border:1px solid #cfc9ea;background:#f3f1fa;border-radius:8px;padding:9px 11px;font-size:13px;color:var(--accent);font-weight:700}
+  .mock .mc small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+  .mock i{display:block;height:7px;border-radius:4px;background:#b9b5cc;margin-top:7px}
+  .mock i.r{background:var(--red)}
+  .mock svg{display:block;width:100%;height:34px;margin-top:5px}
+  .mock .mx{font-size:12.5px;color:var(--dim);margin-top:9px}
+  .kwarn{color:var(--red);font-size:14px;font-weight:700;margin:8px 0}
+  @media(max-width:650px){.views{grid-template-columns:1fr}}
+</style>
+<section>
+  <h2>내 업무에 적용하기</h2>
+  <p class="sub">돌아가서 우리 팀 대시보드를 만드는 세 가지 방법입니다. 하나만 골라도 됩니다</p>
+
+  <div class="ways" id="ways">
+    <button type="button" data-way="way1"><i>방법 1</i><b>AI가 먼저 묻게 하기</b><span>질문에 답하며<br>처음부터 만듭니다</span><em>무엇을 만들지 막연할 때</em></button>
+    <button type="button" data-way="way2"><i>방법 2</i><b>가이드로 프롬프트 만들기</b><span>칸을 채우면<br>프롬프트가 완성됩니다</span><em>볼 지표가 정해져 있을 때</em></button>
+    <button type="button" data-way="way3"><i>방법 3</i><b>대시보드 메이커 쓰기</b><span>표를 붙여넣으면<br>바로 화면이 나옵니다</span><em>표가 이미 있을 때</em></button>
+  </div>
+  <p class="wirecap" id="wayHint">카드를 누르면 방법이 아래에 펼쳐집니다.</p>
+
+  <div class="way" id="way1" hidden>
+  <h3>AI가 먼저 묻게 하기 <small>ChatGPT 새 채팅</small></h3>
+  <p class="ask">AI에게 만들라고 하기 전에, AI가 나에게 먼저 묻게 합니다</p>
+  <div class="steps">
+    <div>아래 프롬프트를 복사해 새 채팅에 붙여넣고, <b>괄호 안을 우리 팀 내용으로 바꿔</b> 보냅니다.<br>열 이름은 지금 쓰는 엑셀 표의 첫 줄만 적습니다. 숫자와 대외비는 적지 않습니다.</div>
+    <div>AI의 질문에 하나씩 답합니다. 모르면 <b>"추천해 줘"</b>라고 답해도 됩니다.</div>
+    <div>구성안을 읽고 고칠 것을 말한 뒤, 마음에 들면 <b>"좋아요"</b>라고 답합니다.</div>
+    <div>파일이 나오면 6단계처럼 <b>한 번에 하나씩</b> 말로 고칩니다.</div>
+  </div>
+  <div class="box"><pre>우리 팀이 쓸 대시보드를 HTML 파일 하나로 만들고 싶습니다.
+- 이 화면을 보고 결정할 것: (예: 이번 주에 먼저 챙길 민원 유형)
+- 지금 쓰는 표의 열 이름: (예: 접수일, 유형, 담당, 처리일, 상태)
+
+바로 만들지 말고, 필요한 것을 한 번에 하나씩, 5개까지 질문해 주세요.
+답을 다 들으면 화면 구성안을 짧게 보여 주고, 내가 '좋아요'라고 하면 만들어 주세요.
+숫자는 완성된 화면에 직접 넣겠습니다. 넣은 데이터는 밖으로 보내지 않게 해 주세요.</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
+  <div class="note">민원, 일정, 과제처럼 <b>목표와 실적이 없는 표</b>도 만들 수 있습니다.<br>질문과 답에 따라 사람마다 화면과 걸리는 시간이 다릅니다.</div>
+  </div>
+
+  <div class="way" id="way2" hidden>
+  <h3><span class="badge">1</span>우리 지표 적기 <small>1개부터 5개까지 · 빈 줄은 들어가지 않습니다</small></h3>
+  <div class="myscroll"><table class="ktable" id="ksel"></table></div>
+  <div class="kbar"><span class="count" id="kcount"></span><button type="button" class="btn ghost" id="kadd">+ 한 줄 추가</button><button type="button" class="btn ghost" id="ksample">예시로 채워 보기</button></div>
+  <div class="note"><b>고를 때 확인할 것</b><br>
+  · 이 숫자를 매달 받을 수 있습니까?<br>
+  · 클수록 좋은 숫자입니까, 작을수록 좋은 숫자입니까?<br>
+  · 기준에 못 미치면 내가 할 일이 있습니까?</div>
+
+  <h3><span class="badge">2</span>보는 방식 고르기</h3>
+  <div class="views" id="views">
+    <button type="button" data-v="kpi"><b>지표 한눈에</b><span>지표마다 목표와 실적을 카드로 봅니다</span></button>
+    <button type="button" data-v="cmp"><b>나눠서 비교</b><span>상품군, 채널, 지역처럼 나눠 봅니다<br>지표 3개까지</span></button>
+    <button type="button" data-v="mon"><b>월별 흐름</b><span>1월부터 12월까지 변화를 선으로 봅니다</span></button>
+  </div>
+  <div class="opts" id="oItemLine"><div class="line"><b>나눠 볼 항목</b><input type="text" id="oItem" autocomplete="off" placeholder="예) 상품군, 채널, 지역, 파트"></div></div>
+  <details class="fold"><summary>제목, 빨강 기준, 색 바꾸기 (그대로 두어도 됩니다)</summary>
+  <div class="opts">
+    <div class="line"><b>대시보드 제목</b><input type="text" id="oTitle" autocomplete="off" placeholder="예) 고객지원팀 KPI 대시보드"></div>
+    <div class="line"><b>빨강 기준</b><label>달성률 <input type="number" id="oRed" value="95" min="1" max="200"> % 미만</label></div>
+    <div class="line"><b>강조 색</b><select id="oColor"><option value="빨강 #b70928">기본 (빨강)</option><option>남색 #1F3A68</option><option>청록 #23807F</option><option>보라 #8A7CC0</option><option>진녹색 #2E6B4F</option></select></div>
+  </div>
+  </details>
+  <div class="opts">
+    <div class="line"><b>더 넣을 것</b><label><input type="checkbox" id="oGrade"> 등급 (S~D)</label><label><input type="checkbox" id="oMemo"> 확인할 것 메모</label><label><input type="checkbox" id="oDoc"> 회의 자료 한 장</label></div>
+    <div class="line"><b>직접 쓰기 (선택)</b><span>화면에 더 있으면 하는 것을 한두 줄로 적습니다.</span></div>
+    <textarea class="write" id="oMore" autocomplete="off" aria-label="직접 쓰기" placeholder="예) 기준 미달 지표만 보는 버튼을 넣어 줘"></textarea>
+    <span class="optnote">적은 내용은 ChatGPT로 갑니다. 회사 숫자와 대외비는 적지 마세요.</span>
+  </div>
+  <p class="ask">이런 화면이 나옵니다</p>
+  <div class="mock" id="mock"></div>
+
+  <h3><span class="badge">3</span>프롬프트 하나로 만들기 <small>ChatGPT 새 채팅</small></h3>
+  <div class="kwarn" id="kwarn"></div>
+  <div class="box"><pre id="kprompt"></pre><button class="bigcopy" type="button" id="kcopy">📋 프롬프트 복사</button></div>
+  <div class="note">프롬프트에는 1번과 2번에 적은 내용만 들어가고 <b>4번 표의 숫자는 들어가지 않습니다.</b><br>지표 이름이나 할 일이 대외비라면 '지표 A'처럼 바꿔 적으세요.</div>
+
+  <h3><span class="badge">4</span>내 숫자 넣기 <small>ChatGPT가 만드는 동안 적습니다</small></h3>
+  <div class="steps">
+    <div>기다리는 동안 아래 표에 숫자를 적습니다. 수업 중에는 <b>어림수</b>를 넣습니다.</div>
+    <div>받은 파일을 열고, <b>[📋 내 데이터 복사]</b>를 눌러 대시보드의 <b>[데이터 넣기]</b>에 붙여넣습니다.</div>
+    <div>먼저 화면만 확인하려면 <b>[예시 숫자 채우기]</b>를 누릅니다.</div>
+  </div>
+  <button type="button" class="btn ghost" id="kfill">예시 숫자 채우기</button>
+  <button type="button" class="btn ghost" id="kclear">숫자 지우기</button>
+  <div class="myscroll"><table class="ktable" id="kdata"></table></div>
+  <div class="mybtns"><button class="bigcopy ghost" type="button" id="kdcopy">📋 내 데이터 복사</button><button class="bigcopy ghost" type="button" id="kdcsv">📥 CSV 내려받기</button></div>
+  <div class="note">목표나 작년 실적이 없으면 비워 두세요. 그 계산만 '-'로 나옵니다.<br>엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>이 탭에 적은 내용은 저장되지 않습니다. 새로고침하면 지워집니다.</div>
+
+  </div>
+
+  <div class="way" id="way3" hidden>
+  <h3>대시보드 메이커 쓰기 <small>ChatGPT 없이</small></h3>
+  <p class="ask">프롬프트 없이, 표만 넣어 만들어 봅니다</p>
+  <a class="bigcopy makerlink" href="day4_maker.html" target="_blank" rel="noopener">대시보드 메이커 열기 ↗</a>
+  <div class="steps">
+    <div>메이커를 열고 <b>[예시 데이터]</b>를 눌러 어떤 화면이 나오는지 먼저 봅니다.</div>
+    <div>엑셀에서 <b>열 이름까지</b> 복사해 <b>[데이터 넣기]</b>에 붙여넣습니다. 수업 중에는 <b>어림수</b>를 넣습니다.</div>
+    <div><b>[화면 편집]</b>에서 제목과 그래프를 우리 팀에 맞게 바꿉니다.</div>
+    <div><b>[계산식 보기]</b>를 눌러 숫자가 어떻게 나왔는지 확인합니다.</div>
+  </div>
+  <div class="note">열 이름이 무엇이든 넣을 수 있습니다. <b>단위가 같은 숫자끼리</b> 넣으세요.<br>탭을 닫으면 넣은 내용이 지워집니다. 계속 쓰려면 <b>[표 내려받기 (엑셀용)]</b>로 저장합니다.</div>
+  </div>
+
+  <h3>어느 방법이든 · 사무실에서 계속 쓰기</h3>
+  <div class="steps">
+    <div>지표 이름, 단위, 계산 방법을 담당자와 맞춥니다.</div>
+    <div>쓰던 표를 엑셀 양식으로 저장해 두고, 매달 숫자만 고칩니다.</div>
+    <div>열 이름까지 복사해 대시보드의 데이터 넣는 칸에 붙여넣습니다.</div>
+    <div>ChatGPT로 만든 것은, 고칠 곳이 생기면 새 채팅에 대시보드 파일만 첨부하고 말로 고칩니다. 숫자가 든 파일은 첨부하지 않습니다.</div>
+  </div>
+  <div class="pager"><a class="btn ghost" href="#p10">← 10 우리 팀 관점</a><a class="btn" href="#log">내 기록 →</a></div>
+</section>
+</div>
+
+<pre id="dataMD" hidden>팀,목표,실적,전년실적,공헌이익목표,공헌이익실적,비고
+생활팀,960,1062,900,72,76,소형가전 판매 호조
+패션팀,1200,972,1130,96,75,주력 브랜드 방송 취소
+문화팀,1520,1410,1390,68,80,
+신선식품팀,1120,1052,1040,80,78,
+가공식품팀,1680,1790,1610,120,108,명절 선물세트 방송 추가
+건강뷰티팀,1040,1081,960,90,96,신규 브랜드 입점</pre>
+<div class="page" id="log">
+<section>
+  <h2>내 기록</h2>
+  <p class="sub">3·4일차에 적은 답이 아래에 모입니다. [기록 복사]로 한 번에 복사할 수 있고, 이 PC의 브라우저에만 임시로 남습니다.</p>
+  <div class="note"><b>DAY 5 Action Plan</b>에서는 3·4일차에 본 숫자 가운데 우리 팀이 볼 지표 하나를 고릅니다.<br>여러 사람이 함께 쓰는 PC라면 오늘 수업이 끝날 때 [기록 지우기]를 눌러 주세요.</div>
+  <button class="btn" id="copyLog">기록 복사</button>
+  <button class="btn ghost" id="clearLog">기록 지우기</button>
+  <div id="logList"></div>
+</section>
+</div>
+
+</div>
+<footer>AI 모닝클래스 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다<br><small>모든 팀 이름·지표·숫자는 교육용 가상 데이터입니다</small></footer>
+
+<script>
+const pages = [...document.querySelectorAll('.page')];
+function placeSub() {
+  const sub = document.getElementById('sub10'), tab = document.querySelector('#menu a[href="#p10"]'), menu = document.getElementById('menu');
+  if (sub.hidden) return;
+  sub.style.marginLeft = '0';
+  const left = tab.offsetLeft + tab.offsetWidth / 2 - sub.offsetWidth / 2 - menu.offsetLeft - 20;
+  const room = menu.clientWidth - 40 - sub.offsetWidth - menu.querySelector('.links').offsetWidth - 12;
+  sub.style.marginLeft = Math.max(0, Math.min(left, room)) + 'px';
+}
+window.addEventListener('resize', placeSub);
+window.addEventListener('load', placeSub);
+if (document.fonts) document.fonts.ready.then(placeSub);
+function show(id) {
+  if (!id) { try { id = location.hash.slice(1); } catch (e) {} }
+  const el = id && document.getElementById(id);
+  const target = el && el.classList.contains('page') ? id : 'start';
+  pages.forEach(p => p.classList.toggle('on', p.id === target));
+  document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + target));
+  try { history.replaceState(null, '', '#' + target); } catch (e) {}
+  document.getElementById('sub10').hidden = target !== 'p10';
+  placeSub();
+  if (target === 'log') { try { renderLog(); } catch (e) {} }
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  show(a.getAttribute('href').slice(1));
+});
+
+function copyText(text, btn) {
+  const done = () => { btn.textContent = '복사됨'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = btn.dataset.label || '복사'; btn.classList.remove('done'); }, 1500); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  function fallback() {
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); done(); } catch (e) { alert('복사하지 못했습니다. 직접 선택해 복사해 주세요.'); }
+    t.remove();
+  }
+}
+function promptText(pre) {
+  const c = pre.cloneNode(true);
+  c.querySelectorAll('.peek').forEach(x => x.remove());
+  return c.textContent;
+}
+document.querySelectorAll('.box > .bigcopy, .box > .minicopy').forEach(b => { b.dataset.label = b.textContent; b.addEventListener('click', () => copyText(promptText(b.parentElement.querySelector('pre')), b)); });
+
+function closeModals() { document.querySelectorAll('.modal').forEach(m => { m.hidden = true; }); }
+document.addEventListener('click', e => {
+  const opener = e.target.closest('[data-open]');
+  if (opener) { document.getElementById(opener.dataset.open).hidden = false; return; }
+  if (e.target.closest('.closex') || e.target.classList.contains('modal')) closeModals();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+const myTable = document.getElementById('myTable');
+const MY_COLS = ['목표', '실적', '전년실적', '공헌이익목표', '공헌이익실적', '비고'];
+const MY_EX = ['예) 간편식', '420', '398', '400', '30', '29', '선택'];
+const sample = id => document.getElementById(id).textContent.trim().split(/\r?\n/).slice(1).map(l => l.split(','));
+const myRow = (i, v = []) => '<tr>' + MY_EX.map((x, c) =>
+  `<td><input autocomplete="off" class="${c > 0 && c < 6 ? 'num' : ''}" aria-label="${i + 1}번째 줄 ${c ? MY_COLS[c - 1] : '항목 이름'}" value="${v[c] || ''}" placeholder="${i ? '' : x}"></td>`).join('') + '<td><button type="button" class="x" aria-label="줄 지우기">✕</button></td></tr>';
+myTable.innerHTML = '<thead><tr><th><input id="myHead" autocomplete="off" value="상품군" aria-label="첫 열 이름"></th>'
+  + MY_COLS.map(c => `<th><input class="colname" autocomplete="off" value="${c}" aria-label="${c} 열 이름"></th>`).join('') + '<th></th></tr></thead><tbody>' + sample('dataTeam').map((v, i) => myRow(i, v)).join('') + '</tbody>';
+const myBody = myTable.tBodies[0];
+const colInputs = [...myTable.querySelectorAll('.colname')];
+const colNames = () => colInputs.map((x, i) => x.value.trim().replace(/,/g, ' ') || MY_COLS[i]);
+const nm = id => document.getElementById(id).value.trim();
+function updateCols() {
+  const names = colNames().map((n, i) => n === MY_COLS[i] ? '' : `- ${MY_COLS[i]}(${i + 2}번째 열) → ${n}`).filter(Boolean);
+  [['판로지원액', 'nmSales'], ['공헌이익', 'nmProfit'], ['백만 원', 'nmUnit']].forEach(([from, id]) => { if (nm(id)) names.push(`- 화면의 '${from}' → ${nm(id)}`); });
+  const lines = id => nm(id).split(/\r?\n/).map(t => t.replace(/^[-\s]+/, '').trim()).filter(Boolean).map(t => `- ${t}`);
+  const calc = lines('nmCalc'), red = lines('nmRed');
+  const on = names.length + calc.length + red.length > 0;
+  document.getElementById('nameBox').hidden = !on;
+  document.getElementById('nameHint').hidden = on;
+  const out = ['화면에 쓰인 이름과 계산식을 아래처럼 바꿀 것.'];
+  if (names.length) out.push('', '[이름]', ...names, '- 적은 이름만 바꾸고, 같은 글자가 들어간 다른 이름은 어색하지 않게 맞출 것');
+  if (calc.length) out.push('', '[계산식]', ...calc, `- 팀별 데이터의 열 순서: ${[nm('myHead') || '팀', ...colNames()].map((n, i) => `${i + 1} ${n}`).join(', ')}`, '- 새 계산은 뜻이 가장 가까운 카드에 넣고, 어느 카드를 바꿨는지 알려 줄 것');
+  if (red.length) out.push('', '[빨강 기준]', ...red);
+  out.push('', '- 카드, 그래프, 판단 도구, 팀 살펴보기, 회의 자료에 모두 같게 적용할 것', '- 팀별 데이터는 지금처럼 열 순서로 읽고, 적지 않은 계산식과 기준은 그대로 둘 것', '나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.');
+  document.getElementById('namePrompt').textContent = out.join('\n');
+}
+['myHead', 'nmSales', 'nmProfit', 'nmUnit', 'nmCalc', 'nmRed'].forEach(id => document.getElementById(id).addEventListener('input', updateCols));
+colInputs.forEach(x => x.addEventListener('input', updateCols));
+updateCols();
+myBody.addEventListener('paste', e => {
+  const text = e.clipboardData.getData('text').replace(/[\r\n]+$/, '');
+  if (!/[\t\n]/.test(text)) return;
+  e.preventDefault();
+  const r0 = e.target.closest('tr').rowIndex - 1, c0 = e.target.closest('td').cellIndex;
+  text.split(/\r?\n/).forEach((line, r) => {
+    while (myBody.rows.length <= r0 + r) myBody.insertAdjacentHTML('beforeend', myRow(myBody.rows.length));
+    line.split('\t').forEach((v, c) => {
+      const cell = myBody.rows[r0 + r].cells[c0 + c];
+      if (cell && cell.firstChild.tagName === 'INPUT') cell.firstChild.value = v.trim();
+    });
+  });
+});
+const myCopy = document.getElementById('myCopy');
+const myCsv = document.getElementById('myCsv');
+[myCopy, myCsv].forEach(b => { b.dataset.label = b.textContent; });
+function myData(btn) {
+  const warn = msg => {
+    btn.textContent = msg;
+    setTimeout(() => { btn.textContent = btn.dataset.label; }, 2500);
+    return '';
+  };
+  const rows = [...myBody.rows].map(tr => [...tr.cells].slice(0, 7).map((td, c) => {
+    const v = td.firstChild.value.trim();
+    return c > 0 && c < 6 ? v.replace(/[,\s]/g, '') : v.replace(/,\s*/g, ' ');
+  })).filter(r => r.some(v => v));
+  const bad = rows.some(r => !r[0] || !r[1] || !r[2] || r.slice(1, 6).some(v => v && !Number.isFinite(Number(v))));
+  if (!rows.length) return warn('먼저 표를 채워 주세요');
+  if (bad) return warn('이름·목표·실적을 채우고, 숫자 칸에는 숫자만 넣어 주세요');
+  const head = document.getElementById('myHead').value.trim().replace(/,/g, ' ') || '팀';
+  const heads = [head, ...colNames()];
+  if (new Set(heads).size < heads.length) return warn('같은 열 이름이 두 개 있습니다. 서로 다르게 적어 주세요');
+  return [heads, ...rows].map(r => r.join(',')).join('\n');
+}
+myCopy.addEventListener('click', () => { const text = myData(myCopy); if (text) copyText(text, myCopy); });
+myCsv.addEventListener('click', () => saveCsv(myData(myCsv), '내_데이터.csv', myCsv));
+const myCopy2 = document.getElementById('myCopy2');
+myCopy2.dataset.label = myCopy2.textContent;
+myCopy2.addEventListener('click', () => { const text = myData(myCopy2); if (text) copyText(text, myCopy2); });
+function saveCsv(text, name, btn) {
+  if (!text) return;
+  const url = URL.createObjectURL(new Blob(['﻿' + text.replace(/\n/g, '\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  btn.textContent = '내려받음'; btn.classList.add('done');
+  setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove('done'); }, 1500);
+}
+const KPI_COLS = ['지표', '구분', '단위', '목표', '실적', '전년실적'];
+const KPI_EX = ['예) 모바일 판로지원액', '', '백만 원', '500', '470', '430'];
+const kpiTable = document.getElementById('kpiTable');
+const kpiRow = (v, i) => '<tr>' + KPI_COLS.map((c, k) => k === 1
+  ? `<td><select autocomplete="off" aria-label="${i + 1}번째 줄 구분"><option${v[1] === '성과' ? ' selected' : ''}>성과</option><option${v[1] === '전략' ? ' selected' : ''}>전략</option></select></td>`
+  : `<td><input autocomplete="off" class="${k > 2 ? 'num' : ''}" aria-label="${i + 1}번째 줄 ${c}" value="${v[k] || ''}" placeholder="${i ? '' : KPI_EX[k]}"></td>`).join('') + '<td><button type="button" class="x" aria-label="줄 지우기">✕</button></td></tr>';
+kpiTable.innerHTML = '<thead><tr>' + KPI_COLS.map(c => `<th>${c}</th>`).join('') + '<th></th></tr></thead><tbody>' + sample('kpiData').map(kpiRow).join('') + '</tbody>';
+const kpiBody = kpiTable.tBodies[0];
+kpiBody.addEventListener('paste', e => {
+  const text = e.clipboardData.getData('text').replace(/[\r\n]+$/, '');
+  if (!/[\t\n]/.test(text)) return;
+  e.preventDefault();
+  const r0 = e.target.closest('tr').rowIndex - 1, c0 = e.target.closest('td').cellIndex;
+  text.split(/\r?\n/).forEach((line, r) => {
+    while (kpiBody.rows.length <= r0 + r) kpiBody.insertAdjacentHTML('beforeend', kpiRow(['', '전략', ''], kpiBody.rows.length));
+    line.split('\t').forEach((v, c) => {
+      const cell = kpiBody.rows[r0 + r].cells[c0 + c];
+      if (!cell || cell.firstChild.tagName === 'BUTTON') return;
+      const el = cell.firstChild;
+      if (el.tagName === 'SELECT') { el.value = v.includes('성과') ? '성과' : '전략'; } else { el.value = v.trim(); }
+    });
+  });
+});
+function kpiText(btn) {
+  const warn = msg => {
+    btn.textContent = msg;
+    setTimeout(() => { btn.textContent = btn.dataset.label; }, 2500);
+    return '';
+  };
+  const rows = [...kpiBody.rows].map(tr => [...tr.cells].slice(0, 6).map((td, c) => {
+    const v = td.firstChild.value.trim();
+    return c > 2 ? v.replace(/[,\s]/g, '') : v.replace(/,\s*/g, ' ');
+  })).filter(r => r[0] && (r[3] || r[4] || r[5]));
+  if (!rows.length) return warn('먼저 지표와 숫자를 채워 주세요');
+  if (rows.some(r => !r[3] || !r[4] || r.slice(3).some(v => v && !Number.isFinite(Number(v))))) return warn('목표와 실적을 채우고, 숫자 칸에는 숫자만 넣어 주세요');
+  return [KPI_COLS, ...rows].map(r => r.join(',')).join('\n');
+}
+const [kpiCopy, kpiCsv, myKpiCopy, myKpiCsv] = ['kpiCopy', 'kpiCsv', 'myKpiCopy', 'myKpiCsv'].map(id => document.getElementById(id));
+[kpiCopy, kpiCsv, myKpiCopy, myKpiCsv].forEach(b => { b.dataset.label = b.textContent; });
+const kpiSample = () => document.getElementById('kpiData').textContent.trim();
+kpiCopy.addEventListener('click', () => copyText(kpiSample(), kpiCopy));
+kpiCsv.addEventListener('click', () => saveCsv(kpiSample(), '지표_예시.csv', kpiCsv));
+myKpiCopy.addEventListener('click', () => { const text = kpiText(myKpiCopy); if (text) copyText(text, myKpiCopy); });
+myKpiCsv.addEventListener('click', () => saveCsv(kpiText(myKpiCsv), '내_지표.csv', myKpiCsv));
+const myKpiCopy2 = document.getElementById('myKpiCopy2');
+myKpiCopy2.dataset.label = myKpiCopy2.textContent;
+myKpiCopy2.addEventListener('click', () => { const text = kpiText(myKpiCopy2); if (text) copyText(text, myKpiCopy2); });
+const teamCopy = document.getElementById('teamCopy'), teamCsv = document.getElementById('teamCsv');
+[teamCopy, teamCsv].forEach(b => { b.dataset.label = b.textContent; });
+const teamSample = () => document.getElementById('dataTeam').textContent.trim();
+teamCopy.addEventListener('click', () => copyText(teamSample(), teamCopy));
+teamCsv.addEventListener('click', () => saveCsv(teamSample(), '상품군_예시.csv', teamCsv));
+const EDIT = {
+  team: { body: myBody, row: i => myRow(i), back: () => sample('dataTeam').map((v, i) => myRow(i, v)) },
+  kpi: { body: kpiBody, row: i => kpiRow(['', '전략', ''], i), back: () => sample('kpiData').map(kpiRow) }
+};
+[myBody, kpiBody].forEach(b => b.addEventListener('click', e => {
+  if (!e.target.closest('.x')) return;
+  if (b.rows.length > 1) e.target.closest('tr').remove();
+  else b.querySelectorAll('input').forEach(x => { x.value = ''; });
+}));
+document.querySelectorAll('[data-row]').forEach(btn => btn.addEventListener('click', () => {
+  const t = EDIT[btn.dataset.row];
+  if (btn.dataset.do === 'add') {
+    t.body.insertAdjacentHTML('beforeend', t.row(t.body.rows.length));
+    t.body.lastElementChild.querySelector('input').focus();
+  }
+  if (btn.dataset.do === 'clear') t.body.innerHTML = [0, 1, 2].map(t.row).join('');
+  if (btn.dataset.do === 'back') {
+    t.body.innerHTML = t.back().join('');
+    if (t.body === myBody) { document.getElementById('myHead').value = '상품군'; colInputs.forEach((x, i) => { x.value = MY_COLS[i]; }); updateCols(); }
+  }
+}));
+const dataBtn = document.getElementById('copyData');
+dataBtn.dataset.label = dataBtn.textContent;
+dataBtn.addEventListener('click', () => copyText(document.getElementById('dataMD').innerText, dataBtn));
+
+document.getElementById('csvData').addEventListener('click', e => {
+  const text = document.getElementById('dataMD').textContent.trim().replace(/\r?\n/g, '\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = '상품본부_데이터.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const b = e.currentTarget; b.textContent = '내려받음'; b.classList.add('done');
+  setTimeout(() => { b.textContent = '상품본부 CSV 내려받기'; b.classList.remove('done'); }, 1500);
+});
+
+const CANDS = [
+  ['판로지원액 달성률', '계획대로 가고 있는가', '실적 합계 ÷ 목표 합계 × 100'],
+  ['전년 대비', '작년보다 나아졌는가', '(실적 합계 ÷ 전년실적 합계 − 1) × 100'],
+  ['공헌이익 달성률', '팔고 남긴 것도 지켰는가', '공헌이익실적 합계 ÷ 공헌이익목표 합계 × 100'],
+  ['목표 미달 팀 수', '누구와 이야기해야 하는가', '달성률(실적 ÷ 목표 × 100)이 95% 미만인 팀 수'],
+  ['공헌이익 미달 팀 수', '어디서 이익을 점검해야 하는가', '공헌이익 달성률(공헌이익실적 ÷ 공헌이익목표 × 100)이 100% 미만인 팀 수'],
+  ['가장 낮은 팀의 달성률', '가장 급한 곳은 어디인가', '팀별 달성률 중 가장 낮은 값과 그 팀 이름']
+];
+const ownInputs = [...document.querySelectorAll('[data-own]')];
+ownInputs.forEach(x => {
+  const out = document.getElementById(x.dataset.own), first = out.textContent;
+  x.addEventListener('input', () => {
+    out.textContent = x.value.trim() || first;
+    document.querySelectorAll(`.chip[data-for="${x.dataset.own}"]`).forEach(c => c.classList.remove('on'));
+  });
+});
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.getElementById(c.dataset.for).textContent = c.dataset.val;
+  ownInputs.filter(x => x.dataset.own === c.dataset.for).forEach(x => { x.value = ''; });
+  document.querySelectorAll(`.chip[data-for="${c.dataset.for}"]`).forEach(x => x.classList.toggle('on', x === c));
+}));
+const swapFrom = document.getElementById('swapFrom');
+const swapTo = document.getElementById('swapTo');
+function updateSwap() {
+  if (!swapFrom) return;
+  const a = CANDS[+swapFrom.value], b = CANDS[+swapTo.value];
+  document.getElementById('swapLine').textContent = swapFrom.value === swapTo.value
+    ? '(바꿀 카드와 새 숫자를 다르게 고르세요)'
+    : `칸 1 「꼭 볼 숫자」에서 '${a[0]}' 카드를 '${b[0]}' 카드로 바꿀 것.\n- ${b[0]}: ${b[2]}\n- 카드 모양과 다른 두 카드, 칸 2·3, 데이터 표는 그대로 둘 것\n- 비율은 소수 첫째 자리까지, 팀 수는 정수로 표시할 것\n- 카드에 계산에 쓴 숫자를 작게 함께 표시할 것\n나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.`;
+}
+if (swapFrom) {
+  const opts = CANDS.map(([n], i) => `<option value="${i}">${n}</option>`).join('');
+  swapFrom.innerHTML = opts; swapTo.innerHTML = opts;
+  swapFrom.value = '1'; swapTo.value = '4';
+  [swapFrom, swapTo].forEach(s => s.addEventListener('change', updateSwap));
+  updateSwap();
+}
+const picksBox = document.getElementById('picks');
+if (picksBox) picksBox.innerHTML = CANDS.map(([n, q, f], i) =>
+  `<label class="pick"><input type="checkbox" data-pick="${i}"><b>${n}</b><span class="q">${q}</span><span class="f">${f}</span></label>`).join('');
+const boxes = picksBox ? [...picksBox.querySelectorAll('input')] : [];
+function updatePicks() {
+  if (!picksBox) return;
+  const on = boxes.filter(b => b.checked);
+  boxes.forEach(b => { b.disabled = !b.checked && on.length >= 3; b.parentElement.classList.toggle('on', b.checked); b.parentElement.classList.toggle('off', b.disabled); });
+  document.getElementById('pickCount').textContent = on.length + ' / 3';
+  const lines = on.map(b => { const [n, , f] = CANDS[+b.dataset.pick]; return `- ${n}: ${f}`; });
+  document.getElementById('pickLines').textContent = lines.length ? lines.join('\n') : '(1단계에서 고른 숫자 3개가 여기에 들어갑니다)';
+  document.getElementById('pickWarn').hidden = on.length === 3;
+  renderReasons(on.map(b => +b.dataset.pick));
+}
+const reasonVals = {};
+function renderReasons(ids) {
+  const box = document.getElementById('reasons');
+  Object.keys(reasonVals).forEach(k => { if (!ids.includes(+k)) delete reasonVals[k]; });
+  if (!ids.length) { box.innerHTML = '<div class="empty">위에서 숫자를 고르면 이유를 적는 칸이 생깁니다.</div>'; return; }
+  box.innerHTML = ids.map((i, n) =>
+    `<div class="rrow"><span class="rname">${CANDS[i][0]}</span><input type="text" data-reason="${i}" placeholder="${n === 0 ? '예) 계획에서 벗어나면 어느 팀에서 빠졌는지 확인한다' : '목표에서 벗어나면 나는 무엇을 하는가?'}"></div>`).join('');
+  box.querySelectorAll('input').forEach(inp => {
+    inp.value = reasonVals[inp.dataset.reason] || '';
+    inp.addEventListener('input', () => { reasonVals[inp.dataset.reason] = inp.value; save(); });
+  });
+}
+const reasonText = () => Object.keys(reasonVals).filter(k => reasonVals[k].trim()).map(k => `${CANDS[k][0]}: ${reasonVals[k].trim()}`).join('\n');
+boxes.forEach(b => b.addEventListener('change', () => { updatePicks(); save(); }));
+
+const KEY = 'mc2612-day34';
+const IDS = ['judge1', 'judge2', 'who', 'known', 'myjudge', 'pickq', 'msg', 'mine'];
+const fields = () => IDS.map(id => document.getElementById(id)).filter(Boolean);
+function stored() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+}
+function save() {
+  const v = stored();
+  if (picksBox && boxes.some(b => b.checked)) {
+    v.picks = boxes.filter(b => b.checked).map(b => CANDS[+b.dataset.pick][0]);
+    v.reasons = reasonText();
+  }
+  fields().forEach(el => { v[el.id] = el.value; });
+  try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+}
+function load() {
+  const v = stored();
+  fields().forEach(el => { if (v[el.id] != null) el.value = v[el.id]; });
+}
+fields().forEach(el => el.addEventListener('input', save));
+load(); updatePicks(); show();
+
+const SITS = [
+  ['판로지원액 목표는 넘겼는데 공헌이익은 크게 못 미친 팀이 있다.', '잘한 팀인가, 남는 것 없이 판 실적인가', '예) 목표를 넘겼으니 이번에는 문제 삼지 않으려 한다'],
+  ['목표에 크게 못 미쳤고 작년보다도 줄어든 팀이 있다. 이유는 보고받았다.', '이유를 아는 것으로 충분한가', '예) 이유를 보고받았으니 다음 분기까지 지켜보려 한다'],
+  ['목표에 조금 못 미쳤는데 공헌이익도 기준 아래인 팀이 있다. 이유는 아직 모른다.', '눈에 덜 띄지만 놓치기 쉬운 팀', '예) 차이가 크지 않으니 이번 회의에서는 다루지 않으려 한다'],
+  ['전체 달성률은 목표에 가까운데, 팀 사이 차이가 크다.', '전체 숫자가 가리는 것은 무엇인가', '예) 본부 전체가 목표에 가까우니 큰 문제는 없다고 보려 한다'],
+  ['판로지원액과 공헌이익 모두 목표를 넘긴 팀이 있다.', '잘된 이유가 다음에도 이어지는가', '예) 잘했으니 칭찬하고 넘어가려 한다'],
+  ['목표에 조금 못 미쳤지만 공헌이익은 목표를 넘긴 팀이 있다.', '덜 팔았어도 많이 남겼으면 괜찮은가', '예) 남긴 것이 많으니 이번 미달은 문제 삼지 않으려 한다']
+];
+const JUDGE_EX = [
+  ['목표 넘김 · 공헌이익 미달 팀이라면', '목표를 넘겼고 방송 추가라는 이유도 있으니, 이번 공헌이익 미달은 인정하고 넘어가겠다.', '많이 팔아도 남는 것이 적으면 의미가 줄어드니, 할인·방송비를 다시 따져 보라고 하겠다.', '방송 추가가 이번 한 번이면 인정하고, 다음 달에도 반복되면 판매 조건을 다시 짜겠다.'],
+  ['크게 미달 · 작년보다 감소 팀이라면', '방송 취소라는 이유가 분명하니, 이번 달은 지켜보겠다.', '이유가 있어도 작년보다 줄었으니, 빠진 방송을 채울 계획을 받겠다.', '다음 달에 방송이 다시 잡히면 넘어가고, 아니면 대책을 받겠다.'],
+  ['조금 미달 · 공헌이익도 기준 아래 팀이라면', '차이가 크지 않으니 이번 회의에서는 다루지 않겠다.', '작아도 두 숫자가 다 기준 아래라, 이번 회의에서 원인을 묻겠다.', '이번엔 넘어가고, 다음 달에도 기준 아래면 회의에서 다루겠다.'],
+  ['전체는 괜찮은데 팀 사이 차이가 크다면', '본부 전체가 목표에 가까우니, 팀별 차이는 이번엔 넘어가겠다.', '전체 숫자에 뒤처진 팀이 가려지니, 아래쪽 팀을 따로 짚겠다.', '차이가 두 달 넘게 이어지면, 팀별 방송 배분을 다시 보겠다.'],
+  ['둘 다 넘긴 팀이라면', '잘했으니 칭찬하고 넘어가겠다.', '잘된 이유가 일시적인지 확인하고, 다음 목표를 올려 잡겠다.', '잘된 이유가 다른 팀에도 통하면, 회의에서 사례로 나누겠다.'],
+  ['조금 미달 · 공헌이익은 목표 넘김 팀이라면', '남긴 것이 많으니 이번 미달은 문제 삼지 않겠다.', '판로 지원이 목적이니, 덜 판 이유를 따로 묻겠다.', '남기려고 판매를 줄인 것이면 인정하고, 아니면 판매 계획을 받겠다.']
+];
+const sitsBox = document.getElementById('sits');
+if (sitsBox) sitsBox.innerHTML = SITS.map(([s, q], i) =>
+  `<label class="pick"><input type="radio" name="sit" value="${i}"><b>${s}</b><span class="q">${q}</span></label>`).join('');
+const sitRadios = sitsBox ? [...sitsBox.querySelectorAll('input')] : [];
+function updateSit() {
+  if (!sitsBox) return;
+  const on = sitRadios.find(r => r.checked);
+  const j = document.getElementById('myjudge').value.trim();
+  sitRadios.forEach(r => r.parentElement.classList.toggle('on', r.checked));
+  if (on) document.getElementById('myjudge').placeholder = SITS[+on.value][2];
+  const ex = JUDGE_EX[on ? +on.value : 0];
+  document.getElementById('judgeEx').innerHTML = `예) ${ex[0]}<br>· 너그럽게: ${ex[1]}<br>· 엄격하게: ${ex[2]}<br>· 조건 걸기: ${ex[3]}`;
+  const k = document.getElementById('known').value.trim().replace(/\s*\n\s*/g, ' ');
+  let sit = on ? SITS[+on.value][0] : '';
+  if (on) sit += k ? ` 알고 있는 사정: ${k.replace(/[.。]\s*$/, '')}.` : (sit.includes('이유') ? '' : ' 알려진 이유는 없다.');
+  document.getElementById('sitLine').textContent = on ? sit : '(위에서 고른 상황이 여기에 들어갑니다)';
+  document.getElementById('judgeLine').textContent = j || '(위에 적은 내 판단이 여기에 들어갑니다)';
+  document.getElementById('sitWarn').hidden = !!(on && j);
+}
+sitRadios.forEach(r => r.addEventListener('change', updateSit));
+['myjudge', 'known'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', updateSit); });
+updateSit();
+const whoEl = document.getElementById('who');
+function showWho() {
+  const w = whoEl ? whoEl.value.trim() : '';
+  document.getElementById('whoShow').hidden = !w;
+  document.getElementById('whoText').textContent = w;
+}
+if (whoEl) whoEl.addEventListener('input', showWho);
+showWho();
+const pickEl = document.getElementById('pickq');
+function showPick() {
+  const q = pickEl ? pickEl.value.trim() : '';
+  document.getElementById('pickShow').hidden = !q;
+  document.getElementById('pickText').textContent = q;
+}
+if (pickEl) pickEl.addEventListener('input', showPick);
+showPick();
+const msgEl = document.getElementById('msg');
+function showMsg() {
+  const m = msgEl ? msgEl.value.trim() : '';
+  document.getElementById('msgShow').hidden = !m;
+  document.getElementById('msgText').textContent = m;
+}
+if (msgEl) msgEl.addEventListener('input', showMsg);
+showMsg();
+const mineEl = document.getElementById('mine');
+function showMine() {
+  const m = mineEl.value.trim();
+  document.getElementById('mineShow').hidden = !m;
+  document.getElementById('mineText').textContent = m;
+}
+mineEl.addEventListener('input', showMine);
+showMine();
+const fillBtns = [...document.querySelectorAll('[data-fill]')];
+const goTo = el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - document.querySelector('nav').offsetHeight - 14, behavior: 'smooth' });
+fillBtns.forEach(b => b.addEventListener('click', () => {
+  const box = document.getElementById(b.dataset.fill);
+  box.hidden = b.closest('.fillpick') ? !box.hidden : false;
+  fillBtns.filter(x => x.closest('.fillpick') && x.dataset.fill === box.id).forEach(x => x.classList.toggle('on', !box.hidden));
+  if (!box.hidden) goTo(box);
+}));
+const wayBtns = [...document.querySelectorAll('[data-way]')];
+wayBtns.forEach(b => b.addEventListener('click', () => {
+  const open = document.getElementById(b.dataset.way).hidden;
+  wayBtns.forEach(x => { const on = open && x === b; x.classList.toggle('on', on); document.getElementById(x.dataset.way).hidden = !on; });
+  document.getElementById('wayHint').hidden = open;
+}));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => goTo(document.getElementById(b.dataset.go))));
+const yBox = document.getElementById('yesterdayBox');
+if (yBox) {
+  const yv = (stored().judge2 || '').trim();
+  if (yv) { document.getElementById('yesterday').textContent = yv; yBox.hidden = false; }
+}
+
+const LOG_LABELS = [['judge1', '먼저 부를 팀(처음)'], ['judge2', '먼저 부를 팀(다시)'], ['who', '먼저 부를 팀(4일차)'], ['known', '알고 있는 사정'], ['myjudge', '내 판단'], ['pickq', '고른 질문'], ['msg', '핵심 메시지'], ['mine', '우리 팀 지표']];
+function logItems() {
+  save();
+  const v = stored();
+  fields().forEach(el => { v[el.id] = el.value; });
+  if (picksBox && boxes.some(b => b.checked)) { v.picks = boxes.filter(b => b.checked).map(b => CANDS[+b.dataset.pick][0]); v.reasons = reasonText(); }
+  const items = [];
+  if (v.picks && v.picks.length) items.push(['고른 숫자', v.picks.join(', ')]);
+  if (v.reasons) items.push(['고른 이유', v.reasons]);
+  LOG_LABELS.forEach(([id, label]) => { const t = (v[id] || '').trim(); if (t) items.push([label, t]); });
+  return items;
+}
+function escLog(t) { return String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+function renderLog() {
+  const host = document.getElementById('logList'); if (!host) return;
+  const items = logItems();
+  host.innerHTML = items.length
+    ? items.map(([label, t]) => '<div class="rec"><h4>' + escLog(label) + '</h4><div>' + escLog(t) + '</div></div>').join('')
+    : '<p class="logempty">' + '아직 적은 답이 없습니다. 3·4일차 단계마다 적은 답이 여기에 모입니다.' + '</p>';
+}
+document.getElementById('copyLog').addEventListener('click', e => {
+  const s = '[3·4일차 내 기록]\n' + logItems().map(([label, t]) => `\n[${label}]\n${t}\n`).join('');
+  e.target.dataset.label = '기록 복사';
+  copyText(s, e.target);
+});
+if (document.getElementById('log').classList.contains('on')) renderLog();
+document.getElementById('clearLog').addEventListener('click', () => {
+  if (!confirm('3·4일차에 적어 둔 기록을 모두 지울까요? 4일차 끝에 지우는 것을 권합니다.')) return;
+  fields().forEach(el => { el.value = ''; });
+  boxes.forEach(b => { b.checked = false; });
+  Object.keys(reasonVals).forEach(k => delete reasonVals[k]);
+  updatePicks();
+  renderLog();
+  try { localStorage.removeItem(KEY); } catch (e) {}
+});
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const UP = '클수록 좋음', DOWN = '작을수록 좋음', TODO = '미달이면 할 일';
+  const SAMPLE = [['기한 내 처리율', '%', [95, 92, 90]], ['교육 이수율', '%', [100, 96, 94]]];
+  let view = 'kpi', seq = 0, vals = {};
+  const blank = () => ({ id: ++seq, src: '', name: '', unit: '', dir: UP, todo: '', ex: [100, 96, 92] });
+  const empty = s => !clean(s.name) && !clean(s.unit) && !clean(s.todo);
+  let rows = [blank(), blank(), blank()], sel = [];
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const clean = t => String(t || '').replace(/[,\t\r\n"]+/g, ' ').trim();
+  const MONTHS = Array.from({ length: 12 }, (_, i) => (i + 1) + '월');
+  const max = () => view === 'cmp' ? 3 : 5;
+  const itemName = () => clean($('oItem').value) || '항목';
+  const title = () => clean($('oTitle').value) || '우리 팀 KPI 대시보드';
+  const red = () => { const n = Number($('oRed').value); return n > 0 ? n : 95; };
+
+  function cards() {
+    $('kcount').textContent = `${sel.length} / ${max()}`;
+    $('kadd').disabled = rows.length >= 5;
+    $('kadd').style.opacity = rows.length >= 5 ? .45 : 1;
+  }
+  $('ksample').addEventListener('click', () => {
+    let full = false;
+    SAMPLE.filter(k => !rows.some(s => clean(s.name) === k[0])).forEach(([name, unit, ex]) => {
+      const one = { ...blank(), src: 'sample', name, unit, ex: [...ex] }, free = rows.findIndex(empty);
+      if (free >= 0) rows[free] = one; else if (rows.length < max()) rows.push(one); else full = true;
+    });
+    all(); if (full) flash();
+  });
+  function flash() { $('kcount').textContent = `${max()}개까지 고를 수 있습니다`; setTimeout(() => { $('kcount').textContent = `${sel.length} / ${max()}`; }, 1800); }
+  $('kadd').addEventListener('click', () => {
+    if (rows.length >= 5) return;
+    rows.push(blank());
+    all();
+    const r = $('ksel').tBodies[0].lastElementChild; if (r) r.querySelector('input').focus();
+  });
+
+  function table() {
+    $('ksel').innerHTML = `<thead><tr><th style="width:27%">지표 이름</th><th style="width:12%">단위</th><th style="width:17%">방향</th><th>${TODO} (선택)</th><th style="width:52px">빼기</th></tr></thead><tbody>` + rows.map((s, i) =>
+      `<tr data-id="${s.id}"><td><input data-f="name" aria-label="지표 이름" autocomplete="off" value="${esc(s.name)}" placeholder="${['예) 기한 내 처리율', '예) 평균 처리 기간'][i] || ''}"></td><td><input data-f="unit" aria-label="단위" autocomplete="off" value="${esc(s.unit)}" placeholder="${['%', '일'][i] || ''}"></td><td><select data-f="dir" aria-label="방향"><option${s.dir === UP ? ' selected' : ''}>${UP}</option><option${s.dir === DOWN ? ' selected' : ''}>${DOWN}</option></select></td><td><input data-f="todo" aria-label="${TODO}" autocomplete="off" value="${esc(s.todo)}" placeholder="${i ? '' : '예) 담당자와 원인 확인'}"></td><td><button type="button" class="x" aria-label="빼기">✕</button></td></tr>`).join('') + '</tbody>';
+  }
+  $('ksel').addEventListener('input', e => {
+    const s = rows.find(x => x.id === +e.target.closest('tr').dataset.id);
+    s[e.target.dataset.f] = e.target.value; if (e.target.dataset.f !== 'todo') s.src = ''; out(); cards();
+  });
+  $('ksel').addEventListener('click', e => { if (e.target.closest('.x')) { const id = +e.target.closest('tr').dataset.id; rows = rows.filter(s => s.id !== id); if (!rows.length) rows.push(blank()); all(); } });
+  $('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { view = b.dataset.v; all(); } });
+  ['oTitle', 'oItem', 'oRed', 'oColor', 'oGrade', 'oMemo', 'oDoc', 'oMore'].forEach(id => $(id).addEventListener('input', out));
+
+  function heads() {
+    if (view === 'kpi') return ['지표', '단위', '방향', '목표', '실적', '전년실적', TODO];
+    if (view === 'mon') return ['지표', '단위', '방향', '월목표', ...MONTHS, TODO];
+    return [itemName(), ...sel.flatMap(s => ['목표', '실적', '전년실적'].map(c => `${clean(s.name)} ${c}`)), '비고'];
+  }
+  function grid() {
+    if (view === 'cmp') return [0, 1, 2, 3, 4, 5].map(r => [{ k: `c${r}|name` }, ...sel.flatMap(s => [0, 1, 2].map(c => ({ k: `c${r}|${s.id}|${c}`, n: 1 }))), { k: `c${r}|memo` }]);
+    return sel.map(s => [{ t: clean(s.name) }, { t: clean(s.unit) }, { t: s.dir },
+      ...(view === 'kpi' ? [0, 1, 2] : [0, ...MONTHS.map((_, i) => i + 1)]).map(c => ({ k: `${view}${s.id}|${c}`, n: 1 })), { t: clean(s.todo) }]);
+  }
+  function data() {
+    const h = heads();
+    $('kdata').style.minWidth = view === 'kpi' ? '760px' : h.length * 92 + 'px';
+    $('kdata').innerHTML = sel.length ? `<thead><tr>${h.map(x => `<th style="white-space:normal">${esc(x)}</th>`).join('')}</tr></thead><tbody>` + grid().map(r => '<tr>' + r.map((c, i) => c.k
+      ? `<td><input autocomplete="off" aria-label="${esc(h[i])}" data-k="${c.k}" class="${c.n ? 'num' : ''}" value="${esc(vals[c.k] || '')}"></td>`
+      : `<td class="fix">${esc(c.t)}</td>`).join('') + '</tr>').join('') + '</tbody>' : '<tbody><tr><td class="fix">지표를 적으면 내 숫자를 넣는 표가 나타납니다.</td></tr></tbody>';
+  }
+  $('kdata').addEventListener('input', e => { vals[e.target.dataset.k] = e.target.value; });
+  $('kdata').addEventListener('paste', e => {
+    const text = e.clipboardData.getData('text').replace(/[\r\n]+$/, '');
+    if (!/[\t\n]/.test(text)) return;
+    e.preventDefault();
+    const b = $('kdata').tBodies[0], r0 = e.target.closest('tr').rowIndex - 1, c0 = e.target.closest('td').cellIndex;
+    text.split(/\r?\n/).forEach((line, r) => line.split('\t').forEach((v, c) => {
+      const cell = b.rows[r0 + r] && b.rows[r0 + r].cells[c0 + c], inp = cell && cell.querySelector('input');
+      if (inp) { inp.value = v.trim(); vals[inp.dataset.k] = inp.value; }
+    }));
+  });
+  const near = (s, v) => ['%', '점', '일'].includes(clean(s.unit)) || s.ex[0] < 5 && !['건', '회', '곳', '명'].includes(clean(s.unit)) ? Math.round(v * 10) / 10 : Math.round(v);
+  const cap = (s, v) => clean(s.unit) === '%' && s.ex[0] <= 100 ? Math.min(100, v) : v;
+  function exOf(s) {
+    const u = clean(s.unit).replace(/\s/g, ''), up = s.dir === UP;
+    const b = u === '%' ? (up ? 95 : 10) : u === '점' ? 90 : u === '일' ? 5 : u === '개월' ? 3 : u === '시간' ? 24 : u === '분' || u === '초' ? 30 : u === '원' ? 10000 : u === '백만원' ? 1000 : up ? 100 : 20;
+    s.ex = [b];
+    s.ex = [b, near(s, b * (up ? .96 : 1.06)), near(s, b * (up ? .92 : 1.12))];
+  }
+  $('kfill').addEventListener('click', () => {
+    sel.filter(s => !s.src).forEach(exOf);
+    const f = [1.06, .9, 1, 1.03], m = [.94, .97, .95, 1.01, 1.03, .98, 1, 1.04, 1.02, 1.05, 1.01];
+    sel.forEach(s => {
+      if (view === 'kpi') s.ex.forEach((v, c) => { vals[`kpi${s.id}|${c}`] = String(v); });
+      if (view === 'mon') { vals[`mon${s.id}|0`] = String(s.ex[0]); m.forEach((x, i) => { vals[`mon${s.id}|${i + 1}`] = String(cap(s, near(s, s.ex[1] * x))); }); }
+      if (view === 'cmp') f.forEach((x, r) => { vals[`c${r}|name`] = '항목 ' + 'ABCD'[r]; [s.ex[0], cap(s, near(s, s.ex[1] * x)), s.ex[2]].forEach((v, c) => { vals[`c${r}|${s.id}|${c}`] = String(v); }); });
+    });
+    data();
+  });
+  $('kclear').addEventListener('click', () => { vals = {}; data(); });
+
+  function problem() {
+    if (!sel.length) return '1번에 우리 지표를 먼저 적어 주세요.';
+    if (sel.some(s => !clean(s.name) || !clean(s.unit))) return '1번에서 지표 이름과 단위를 모두 적어 주세요.';
+    if (new Set(sel.map(s => clean(s.name))).size < sel.length) return '이름이 같은 지표가 있습니다. 서로 다르게 적어 주세요.';
+    if (sel.length > max()) return '나눠서 비교는 지표 3개까지입니다. 1번에서 몇 개를 빼 주세요.';
+    return '';
+  }
+  function prompt() {
+    const L = [], add = (...x) => L.push(...x);
+    add(`「${title()}」를 HTML 파일 하나로 만듭니다.`, '아래 KPI를 화면에서 보고 판단하려고 합니다. 숫자 데이터는 완성된 화면에 직접 넣겠습니다.', '', '[KPI]');
+    sel.forEach(s => add(`- ${clean(s.name)} (단위: ${clean(s.unit)}, ${s.dir})${clean(s.todo) ? ` / ${TODO}: ${clean(s.todo)}` : ''}`));
+    add('', '[데이터 열 이름]', heads().join(', '));
+    if (view === 'cmp') add(`- 한 줄에 ${itemName()} 하나씩`); else add('- 한 줄에 지표 하나씩. 단위와 방향은 데이터에 적힌 값을 쓸 것', '- 데이터에 새 지표 줄이 늘어나도 화면에 함께 나올 것');
+    add('', '[계산]',
+      `- 클수록 좋은 지표의 달성률 = 실적 ÷ ${view === 'mon' ? '월목표' : '목표'} × 100`,
+      `- 작을수록 좋은 지표의 달성률 = ${view === 'mon' ? '월목표' : '목표'} ÷ 실적 × 100. 실적이 0이면 100%`,
+      "- 목표가 0인 작을수록 좋은 지표: 실적이 0이면 100%, 0보다 크면 달성률 대신 '미달'로 표시하고 빨강",
+      "- 목표가 비어 있거나, 클수록 좋은 지표의 목표가 0이면 달성률은 '-'로 표시하고 빨강으로 표시하지 말 것",
+      '- 비어 있는 실적은 0으로 계산하지 말 것',
+      `- 달성률 ${red()}% 미만은 빨강. 달성률은 소수 첫째 자리까지`);
+    if (view === 'mon') add('- 전월 대비: 실적이 있는 가장 최근 달과 바로 앞 달을 비교. 단위가 %인 지표는 %p 차이로, 나머지는 증감률(%)로');
+    else add("- 전년 대비: 단위가 %인 지표는 %p 차이로, 나머지는 증감률(%)로. 전년실적이 비어 있거나 0이면 '-'");
+    add(`- ${view === 'mon' ? '전월' : '전년'} 대비는 좋아졌으면 초록, 나빠졌으면 빨강. 작을수록 좋은 지표는 줄어든 것이 좋아진 것`);
+    add('', '[화면 구성]', `1. 맨 위: 제목 "${title()}", 오른쪽에 [데이터 넣기] [데이터 지우기] 버튼`);
+    if (view === 'kpi') add('2. 제목 아래: 전체 지표 수, 기준 미달 지표 수를 한 줄로', '3. 지표마다 카드 1장: 지표 이름, 달성률(크게), 전년 대비, 단위·목표·실적 한 줄(작게), 방향, 달성률 막대와 100% 위치의 검은 세로선', `4. 기준 미달 카드는 앞쪽에 두고, '${TODO}'이 있으면 카드 아래에 표시`);
+    if (view === 'cmp') add('2. 제목 아래: KPI 선택 버튼. 누른 KPI로 아래 화면이 바뀔 것', `3. ${itemName()}별 달성률 가로 막대그래프. 100% 위치에 검은 세로선, 막대 옆에 실적과 전년 대비`, `4. 그래프 아래: 기준 미달인 ${itemName()} 목록과 비고. KPI에 '${TODO}'이 있으면 함께 표시`, '5. 합계와 평균은 만들지 말 것');
+    if (view === 'mon') add('2. 지표마다 카드 1장: 지표 이름, 가장 최근 달의 실적과 달성률(크게), 전월 대비', '3. 카드 안에 1월부터 12월까지 선그래프와 월목표 점선. 빈 달은 선을 그리지 말 것. 기준 미달인 달의 점은 빨강', '- 그래프 세로축: 눈금은 딱 떨어지는 숫자로 4~6개. 범위는 실적과 월목표가 모두 보이게 맞추고, 0부터 시작하지 않아도 됨. 변화가 잘 보이게 할 것', `4. 가장 최근 달이 기준 미달이면 '${TODO}'을 카드 아래에 표시`);
+    add('- 맨 아래: 넣은 데이터 표. 처음에는 접어 두고 [데이터 표 보기]로 펼칠 것. 데이터가 없으면 "데이터를 넣어 주세요" 표시');
+    const more = [];
+    if ($('oGrade').checked) more.push('- 등급: S 100% 이상, A 95% 이상, B 90% 이상, C 85% 이상, D 85% 미만. 달성률 바로 옆에 테두리 있는 배지로, 24px 굵은 글자로 눈에 띄게 표시할 것', '- 등급 기준값은 화면에서 바꿀 수 있게 하고, 바꾸면 적용 버튼 없이 모든 등급에 바로 반영할 것');
+    if ($('oMemo').checked) more.push(`- 메모: ${view === 'cmp' ? itemName() : '지표'}마다 '확인할 것' 한 줄 입력칸`);
+    if ($('oDoc').checked) more.push(`- 회의 자료: [회의 자료 보기]를 누르면 기준 미달인 ${view === 'cmp' ? itemName() : '지표'}의 목표·실적·달성률${$('oMemo').checked ? '·메모' : ''}를 A4 한 장으로 보여 주고 인쇄할 수 있게 할 것`);
+    $('oMore').value.split(/\r?\n/).map(t => t.replace(/^[-·\s]+/, '').trim()).filter(Boolean).forEach(t => more.push('- ' + t));
+    if (more.length) add('', '[더 넣을 것]', ...more);
+    add('', '[데이터 넣기]', '- 엑셀에서 열 이름까지 복사해 붙여넣거나 CSV 파일을 불러올 수 있게 할 것. 탭, 쉼표 모두 받을 것', '- 엑셀이 저장한 CSV도 한글이 깨지지 않을 것. 숫자에 쉼표가 있어도 숫자로 읽을 것', '- 열 이름이 맞지 않으면 빠진 열 이름을 알려 줄 것');
+    add('', '[모양]', '- 글자 크기: 가장 작은 글자 12px, 본문 14px, 제목 22px, 큰 숫자 28px. 글자가 칸 밖으로 나가지 않을 것', `- 기본은 검정과 회색. 주요 버튼과 선택된 버튼은 ${$('oColor').value}. 빨강 #b70928은 기준 미달과 나빠진 것에, 초록은 좋아진 것에만 쓸 것`);
+    add('', '[필수 조건]', '- 외부 라이브러리 없이, 인터넷 없이도 열릴 것', '- 넣은 데이터는 저장하거나 밖으로 보내지 말 것', '- 예시 숫자를 미리 넣지 말 것', '- 더 묻지 말고 바로 만들고, 완성된 .html 파일을 내려받을 수 있게 할 것');
+    return L.join('\n');
+  }
+  function mock() {
+    const names = sel.length ? sel.map(s => clean(s.name) || '지표 이름') : ['지표 1', '지표 2', '지표 3'], ti = `<div class="mt">${esc(title())}</div>`, w = [88, 70, 95, 80, 60];
+    const x = [$('oGrade').checked && '등급', $('oMemo').checked && '확인할 것 메모', $('oDoc').checked && '회의 자료 한 장', $('oMore').value.trim() && '직접 쓴 내용'].filter(Boolean);
+    const foot = `<div class="mx">${x.length ? '더 넣는 것: ' + x.join(', ') + '<br>' : ''}모양을 보여 주는 그림입니다. 실제 배치는 조금 다르게 나올 수 있습니다.</div>`;
+    if (view === 'cmp') $('mock').innerHTML = ti + `<div class="jobs">${names.map((n, i) => `<span class="chip${i ? '' : ' on'}">${esc(n)}</span>`).join('')}</div><div class="mc" style="grid-template-columns:1fr"><div>${esc(names[0])} <small>${esc(itemName())}별 달성률</small>${[90, 58, 78, 84].map(v => `<i class="${v < 60 ? 'r' : ''}" style="width:${v}%"></i>`).join('')}</div></div>` + foot;
+    else $('mock').innerHTML = ti + '<div class="mc">' + names.map((n, i) => `<div>${esc(n)}<small>${view === 'kpi' ? '달성률 · 전년 대비' : '최근 달 · 전월 대비'}</small>${view === 'kpi' ? `<i class="${i === 1 ? 'r' : ''}" style="width:${w[i]}%"></i>` : '<svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H120" stroke="#8a8798" stroke-dasharray="4 3" fill="none"/><path d="M0 26L20 20L40 23L60 13L80 17L100 8L120 10" stroke="#3b3577" stroke-width="2" fill="none"/></svg>'}</div>`).join('') + '</div>' + foot;
+  }
+  function out() {
+    sel = rows.filter(s => !empty(s));
+    const p = problem();
+    $('kwarn').textContent = p; $('kwarn').hidden = !p;
+    $('kprompt').textContent = p ? '(지표를 적으면 프롬프트가 여기에 완성됩니다)' : prompt();
+    $('kcopy').disabled = !!p; $('kcopy').style.opacity = p ? .45 : 1;
+    mock(); data();
+  }
+  function all() {
+    [...$('views').children].forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    $('oItemLine').hidden = view !== 'cmp'; $('oItemLine').style.display = view === 'cmp' ? '' : 'none';
+    table(); out(); cards();
+  }
+  const dc = $('kdcopy'), dv = $('kdcsv');
+  [$('kcopy'), dc, dv].forEach(b => { b.dataset.label = b.textContent; });
+  function text(btn, form) {
+    const warn = m => { btn.textContent = m; setTimeout(() => { btn.textContent = btn.dataset.label; }, 2600); return ''; };
+    if (problem()) return warn('1번 지표부터 적어 주세요');
+    const g = grid(), vs = g.map(r => r.map(c => c.k ? (c.n ? (vals[c.k] || '').replace(/[,\s%]/g, '') : clean(vals[c.k])) : c.t));
+    if (g.some((r, i) => r.some((c, j) => c.n && vs[i][j] && !Number.isFinite(Number(vs[i][j]))))) return warn('숫자 칸에는 숫자만 넣어 주세요');
+    const any = g.some((r, i) => r.some((c, j) => c.k && vs[i][j]));
+    if (!any && !form) return warn('먼저 표에 숫자를 넣어 주세요');
+    const keep = view === 'cmp' ? vs.filter((r, i) => r.some((v, j) => g[i][j].k && v)) : vs;
+    if (view === 'cmp' && keep.some(r => !r[0])) return warn('첫 칸에 이름을 적어 주세요');
+    const h = heads();
+    if (new Set(h).size < h.length) return warn('같은 열 이름이 두 개 있습니다');
+    return [h, ...keep].map(r => r.join(',')).join('\n');
+  }
+  $('kcopy').addEventListener('click', () => { if (!problem()) copyText($('kprompt').textContent, $('kcopy')); });
+  dc.addEventListener('click', () => { const t = text(dc); if (t) copyText(t, dc); });
+  dv.addEventListener('click', () => saveCsv(text(dv, true), '내_KPI_데이터.csv', dv));
+  all();
+})();
+</script>
+
 </body>
 </html>
