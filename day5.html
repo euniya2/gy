@@ -178,6 +178,7 @@
   nav .urlbar .links a{background:#fff;border:1px solid var(--accent2);color:var(--accent);font-weight:700;padding:5px 12px}
   nav .urlbar .links a:hover{background:var(--accent);color:#fff}
 
+.tnote button.mini.on{background:#3b3486;color:#fff;border-color:#3b3486}
 details.opt{margin:16px 0;border:1px dashed #c9c4d6;border-radius:10px;padding:10px 14px;background:#faf9fc}
 details.opt summary{cursor:pointer;font-weight:700;color:#4a4458}
 
@@ -420,9 +421,62 @@ function mdToHtml(text){
   flushT(); flushL(); return out.join('');
 }
 function saveWord(title, bodyHtml, fname){
-  const doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + mdEsc(title) + '</title>' +
-    '<style>body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:11pt;line-height:1.5} h1{font-size:16pt;margin:0 0 10pt} h2,h3{font-size:13pt;margin:12pt 0 4pt} h4{font-size:11.5pt;margin:12pt 0 4pt;color:#3b2f7a} table{border-collapse:collapse;margin:6pt 0} th,td{border:1px solid #999;padding:4pt 6pt;font-size:10pt;vertical-align:top} th{background:#eee} .k{font-weight:bold;margin-top:6pt} del{color:#888}</style></head><body>' + (/^\s*<h[1-3]/.test(bodyHtml) ? '' : '<h1>' + mdEsc(title) + '</h1>') + bodyHtml + '</body></html>';
-  const blob = new Blob(['﻿', doc], {type: 'application/msword'});
+  fname = String(fname || 'AI_기록.doc').replace(/\.doc$/i, '') + '.docx';
+  const X = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const BLOCK = /^(P|DIV|H1|H2|H3|H4|H5|H6|TABLE|UL|OL|LI|PRE|SECTION|DETAILS|SUMMARY|BLOCKQUOTE|HR)$/;
+  const SKIP = /^(BUTTON|SCRIPT|STYLE|INPUT|TEXTAREA|SELECT|SVG|IMG|NAV)$/;
+  const run = (t, f) => '<w:r><w:rPr>' + (f.b ? '<w:b/>' : '') + (f.color ? '<w:color w:val="' + f.color + '"/>' : '') + (f.sz ? '<w:sz w:val="' + f.sz + '"/><w:szCs w:val="' + f.sz + '"/>' : '') + '</w:rPr><w:t xml:space="preserve">' + X(t) + '</w:t></w:r>';
+  function runs(node, f){ let o = '';
+    node.childNodes.forEach(n => {
+      if (n.nodeType === 3) { const t = n.nodeValue.replace(/\s+/g, ' '); if (t.trim() || t === ' ') o += run(t, f); return; }
+      if (n.nodeType !== 1 || SKIP.test(n.tagName)) return;
+      if (n.tagName === 'BR') { o += '<w:r><w:br/></w:r>'; return; }
+      const g = Object.assign({}, f); if (/^(B|STRONG|TH)$/.test(n.tagName)) g.b = true; o += runs(n, g); });
+    return o; }
+  const para = (inner, opt) => { opt = opt || {}; return '<w:p><w:pPr>' + (opt.space ? '<w:spacing w:before="' + opt.space + '" w:after="80"/>' : '<w:spacing w:after="60"/>') + (opt.ind ? '<w:ind w:left="' + opt.ind + '"/>' : '') + '</w:pPr>' + inner + '</w:p>'; };
+  const hasBlock = el => Array.from(el.children).some(c => BLOCK.test(c.tagName));
+  function table(t){ const rows = Array.from(t.querySelectorAll('tr')); if (!rows.length) return '';
+    const n = Math.max.apply(null, rows.map(r => r.children.length)) || 1; const w = Math.floor(9000 / n);
+    let o = '<w:tbl><w:tblPr><w:tblW w:w="' + (w * n) + '" w:type="dxa"/><w:tblBorders>' + ['top','left','bottom','right','insideH','insideV'].map(k => '<w:' + k + ' w:val="single" w:sz="4" w:space="0" w:color="999999"/>').join('') + '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>';
+    for (let i = 0; i < n; i++) o += '<w:gridCol w:w="' + w + '"/>'; o += '</w:tblGrid>';
+    rows.forEach(r => { o += '<w:tr>'; const cells = Array.from(r.children);
+      for (let i = 0; i < n; i++) { const c = cells[i]; const isTh = c && c.tagName === 'TH';
+        o += '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (isTh ? '<w:shd w:val="clear" w:color="auto" w:fill="EEEBF7"/>' : '') + '</w:tcPr>' + para(c ? runs(c, {b: isTh}) : '') + '</w:tc>'; }
+      o += '</w:tr>'; });
+    return o + '</w:tbl>' + para(''); }
+  function blocks(el){ let o = '';
+    el.childNodes.forEach(n => {
+      if (n.nodeType === 3) { if (n.nodeValue.trim()) o += para(run(n.nodeValue.trim(), {})); return; }
+      if (n.nodeType !== 1 || SKIP.test(n.tagName)) return;
+      const tg = n.tagName;
+      if (/^H[1-6]$/.test(tg)) { const sz = {H1: 32, H2: 28, H3: 26}[tg] || 24; o += para(runs(n, {b: true, sz: sz, color: tg === 'H4' ? '3B2F7A' : ''}), {space: 200}); return; }
+      if (tg === 'TABLE') { o += table(n); return; }
+      if (tg === 'HR') { o += para(''); return; }
+      if (tg === 'PRE') { n.textContent.split('\n').forEach(l => { o += para(l ? run(l, {}) : ''); }); return; }
+      if (tg === 'UL' || tg === 'OL') { let k = 0; Array.from(n.children).forEach(li => { k++; o += para(run(tg === 'OL' ? k + '. ' : '• ', {}) + runs(li, {}), {ind: 360}); }); return; }
+      if (hasBlock(n)) { o += blocks(n); return; }
+      const r = runs(n, {}); if (r) o += para(r); });
+    return o; }
+  const box = document.createElement('div'); box.innerHTML = bodyHtml;
+  const body = para(run(title, {b: true, sz: 32})) + blocks(box);
+  const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' + body + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="851" w:footer="992" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="맑은 고딕" w:eastAsia="맑은 고딕" w:hAnsi="맑은 고딕" w:cs="맑은 고딕"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="ko-KR" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  const files = [
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', docXml], ['word/styles.xml', styles]];
+  const enc = new TextEncoder(); const CT = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc = d => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CT[(c ^ d[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const parts = [], cen = []; let off = 0;
+  const h = (n, b) => { const a = new Uint8Array(b); for (let i = 0; i < b; i++) a[i] = (n >>> (8 * i)) & 0xFF; return a; };
+  files.forEach(([name, text]) => { const nm = enc.encode(name), d = enc.encode(text), c = crc(d);
+    const loc = [h(0x04034b50, 4), h(20, 2), h(0, 2), h(0, 2), h(0, 2), h(0x21, 2), h(c, 4), h(d.length, 4), h(d.length, 4), h(nm.length, 2), h(0, 2), nm, d];
+    cen.push([h(0x02014b50, 4), h(20, 2), h(20, 2), h(0, 2), h(0, 2), h(0, 2), h(0x21, 2), h(c, 4), h(d.length, 4), h(d.length, 4), h(nm.length, 2), h(0, 2), h(0, 2), h(0, 2), h(0, 2), h(0, 4), h(off, 4), nm]);
+    loc.forEach(x => { parts.push(x); off += x.length; }); });
+  let csz = 0; cen.forEach(r => r.forEach(x => { parts.push(x); csz += x.length; }));
+  parts.push(h(0x06054b50, 4), h(0, 2), h(0, 2), h(files.length, 2), h(files.length, 2), h(csz, 4), h(off, 4), h(0, 2));
+  const blob = new Blob(parts, {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
@@ -613,6 +667,7 @@ function questions(){
 }
 function optionsOf(step, f){
   if (f.fromTasks) { let a = d1Tasks(); let gray = false; if (!a.length) { a = (TASKS[team()] || []).filter(x => !/평가/.test(x)); gray = false; }
+    if (INSTR && S.presetTask && (TASKS[team()] || []).includes(S.presetTask) && !a.includes(S.presetTask)) a = [S.presetTask].concat(a);
     if (!a.length) return [{v:'', label:'(DAY 1 분류표를 붙여넣거나 실습 1에서 직무를 고르면 업무가 나타납니다)', disabled:true}];
     return a.map(x => ({v:x, label:x})); }
   if (f.fromMetrics) { const tk = ((S.txt['p3.taskx'] || '').trim()) || (S.sel['p3.task'] || [])[0] || ''; const nk = s => String(s).replace(/[\s·.ㆍ]/g, ''); const key = Object.keys(TASK_METRICS).find(k => nk(k) === nk(tk));
@@ -651,7 +706,7 @@ function bindBoxCopy(){
     if (b.id === 'copy-role') { const t = rolePrompt(); if (!t) { alert('실습 1에서 직무를 먼저 고르세요.'); return; } copyText(t, e.currentTarget); return; }
     copyText(b.parentElement.querySelector('pre').innerText, e.currentTarget); }));
 }
-function extraInit(){ const dl = document.getElementById('d1load'); if (dl) dl.addEventListener('click', () => loadD1(false)); if (dl && !(S.pa.d1 || '').trim()) setTimeout(() => loadD1(true), 600); instrAuto(); bindBoxCopy(); bindPaste(); p3PresetInit(); planWordInit(); renderCard(); renderRecExtra(); window.addEventListener('hashchange', () => show()); }
+function extraInit(){ const dl = document.getElementById('d1load'); if (dl) dl.addEventListener('click', () => loadD1(false)); if (dl && !(S.pa.d1 || '').trim()) setTimeout(() => loadD1(true), 600); instrAuto(); bindBoxCopy(); bindPaste(); p3PresetInit(); p2DemoInit(); planWordInit(); renderCard(); renderRecExtra(); window.addEventListener('hashchange', () => show()); }
 
 function loadD1(quiet){
   const msg = document.getElementById('d1loadmsg');
@@ -695,18 +750,79 @@ function p3PresetInit(){
   const box = document.createElement('div'); box.className = 'tnote';
   box.innerHTML = '<b>강사 메모</b>시연용 예시 불러오기 (직무, 시범 업무, 볼 지표, 질문 2개, 원칙이 한 번에 채워집니다. 실습 1의 직무도 함께 바뀝니다. 결과 예는 새 채팅 기준입니다) ';
   const outBox = document.createElement('div'); outBox.className = 'box'; outBox.hidden = true;
-  outBox.innerHTML = '<div class="ptitle" style="font-weight:700;margin-bottom:6px">이 예시로 받게 되는 결과 예 (강사 참고. 실제 답은 조금씩 다릅니다)</div><pre></pre>';
+  outBox.innerHTML = '<div class="picked" style="background:#f3f0fb;border-radius:8px;padding:10px 12px;margin-bottom:10px;line-height:1.7"></div><div class="ptitle" style="font-weight:700;margin-bottom:6px">이 예시로 받게 되는 결과 예 (강사 참고. 실제 답은 조금씩 다릅니다)</div><pre></pre>';
   P3PRESETS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.style.margin = '4px'; b.textContent = p.name;
     b.addEventListener('click', () => {
-      S.sel['p1.team'] = [p.team]; S.sel['p3.task'] = []; S.sel['p3.metric'] = []; S.sel['p3.qs'] = p.qs.slice(); S.sel['p3.rule'] = [];
-      S.txt['p3.taskx'] = p.task; S.txt['p3.metricx'] = p.metric; S.txt['p3.qsx'] = ''; S.txt['p3.rulex'] = p.rule; S.edit['p3'] = null; save();
+      S.sel['p1.team'] = [p.team]; S.presetTask = p.task; S._lastTask = p.task;
+      S.sel['p3.task'] = [p.task]; S.sel['p3.metric'] = [p.metric]; S.sel['p3.qs'] = p.qs.slice(); S.sel['p3.rule'] = [p.rule];
+      S.txt['p3.taskx'] = ''; S.txt['p3.metricx'] = ''; S.txt['p3.qsx'] = ''; S.txt['p3.rulex'] = ''; S.edit['p3'] = null; save();
       const s1 = CFG.steps.find(x => x.id === 'p1'), s3 = CFG.steps.find(x => x.id === 'p3');
       try { renderFields(s1); renderPreview(s1); renderCard(); } catch (e) {}
       renderFields(s3); renderPreview(s3);
-      outBox.querySelector('pre').textContent = p.out; outBox.hidden = false; });
+      const picked = '<b>이 예시에서 고른 항목 (아래 선택 칸에 보라색으로 체크됩니다)</b><br>직무 (실습 1): ' + esc(p.team) + '<br>① 시범 업무: ' + esc(p.task) + '<br>② 볼 지표: ' + esc(p.metric) + '<br>③ 팀원에게 물을 질문: ' + p.qs.map(esc).join(' / ') + '<br>④ 우리 팀 원칙: ' + esc(p.rule);
+      outBox.querySelector('.picked').innerHTML = picked;
+      outBox.querySelector('pre').textContent = p.out; outBox.hidden = false;
+      box.querySelectorAll('button.mini').forEach(x => x.classList.toggle('on', x === b)); });
     box.appendChild(b); });
   box.appendChild(outBox);
   host.parentNode.insertBefore(box, host);
+}
+
+const P2DEMO = [
+ {team:'상품기획(MD)', tag:'추천', why:'DAY 3~4 대시보드 숫자와 바로 이어집니다',
+  follow:'그 과정에서 내가 도울 수 있었던 부분이 있었을까요?',
+  r1:'짧고 방어적인 답 (예: 협력사 쪽 사정이 있었습니다. 다음엔 신경 쓰겠습니다)',
+  r2:'사정 일부 (예: 협력사 설비 문제로 출시가 3주 늦었고 대체 상품을 제안했다)',
+  r3:'숨은 사정 (예: 대체 상품이 편성 회의에서 보류됐고 다시 꺼내기 어려웠다)'},
+ {team:'전사.본부 총괄', tag:'직책자 본인', why:'수강생이 본부장과 1:1 하는 입장이라 공감이 큽니다. 판로지원액과 공헌이익 이야기와 이어집니다',
+  follow:'그 판단을 할 때 미리 상의하기 어려웠던 점이 있었어요?',
+  r1:'짧고 방어적인 답 (예: 판매 목표를 맞추느라 그랬습니다)',
+  r2:'사정 일부 (예: 선물세트 방송을 늘리며 할인과 무료 배송을 함께 걸었다)',
+  r3:'숨은 사정 (예: 사전 보고 시점을 놓쳤고 먼저 말하기 부담스러웠다)'},
+ {team:'CS.CX', tag:'', why:'통화 시간 같은 숫자 뒤에 현장 사정이 있다는 걸 보여 주기 좋습니다',
+  follow:'안내가 서로 다르게 나가는 이유가 뭘까요? 제가 어디에 요청하면 될까요?',
+  r1:'짧고 방어적인 답 (예: 네, 챙겨 보겠습니다)',
+  r2:'사정 일부 (예: 새 배송 정책 안내를 상담원들이 헷갈려한다)',
+  r3:'숨은 사정 (예: 상담 스크립트에 아직 반영이 안 돼 상담원마다 다르게 안내한다)'},
+ {team:'방송기획.제작.공영라방', tag:'', why:'소상공인 협력사와의 관계처럼 말하기 어려운 사정을 보여 줍니다',
+  follow:'협력사에 말하기 어려운 점이 있어요? 제가 같이 할 수 있는 게 있을까요?',
+  r1:'짧고 방어적인 답 (예: 줄여 보겠습니다)',
+  r2:'사정 일부 (예: 협력사 샘플이 방송 전날 도착해서 리허설을 못 한다)',
+  r3:'숨은 사정 (예: 작은 협력사라 독촉하기가 미안하다)'},
+ {team:'경영기획.재무.전략', tag:'', why:'다른 팀 탓으로 들릴까 봐 말을 아끼는 상황입니다',
+  follow:'양식을 맞추려면 누구와 이야기해야 할까요? 제가 먼저 말해 볼까요?',
+  r1:'짧고 방어적인 답 (예: 다음 달부터는 지키겠습니다)',
+  r2:'사정 일부 (예: 팀마다 자료 양식이 달라 손으로 맞추고 있다)',
+  r3:'숨은 사정 (예: 다른 팀 탓처럼 들릴까 봐 말하지 않았다)'}
+];
+function p2DemoInit(){
+  if (!INSTR) return; const host = document.getElementById('p2demo'); if (!host) return;
+  const box = document.createElement('div'); box.className = 'tnote';
+  box.innerHTML = '<b>강사 메모 | AI 팀원 대화 시연 가이드</b>' +
+    '<div style="margin:6px 0">직무를 누르면 실습 1의 직무와 실습 2의 대화 목적(사정 듣기)이 함께 맞춰지고, 아래 [복사] 프롬프트도 그 직무로 바뀝니다. 처음이면 <b>상품기획(MD)</b>를 권합니다.</div>';
+  const btns = document.createElement('div'); const out = document.createElement('div'); out.hidden = true; out.style.marginTop = '8px';
+  P2DEMO.forEach(d => { const c = CARDS[d.team]; if (!c) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.style.margin = '4px';
+    b.textContent = d.team + (d.tag ? ' (' + d.tag + ')' : '');
+    b.addEventListener('click', () => {
+      S.sel['p1.team'] = [d.team]; S.sel['p2.goal'] = ['사정 듣기']; save();
+      const s1 = CFG.steps.find(x => x.id === 'p1'), s2 = CFG.steps.find(x => x.id === 'p2');
+      try { renderFields(s1); renderPreview(s1); } catch (e) {} try { renderFields(s2); renderPreview(s2); } catch (e) {} renderCard();
+      const line = (no, title, say, react, talk) => '<div style="background:#fff;border:1px solid #e6dcb8;border-radius:8px;padding:8px 10px;margin:6px 0">' +
+        '<b>' + no + ' ' + title + '</b>' + (say ? '<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><span style="flex:1;font-weight:700;color:#3b3486">' + esc(say) + '</span><button type="button" class="mini dcopy" data-t="' + esc(say) + '">복사</button></div>' : '') +
+        (react ? '<div>예상 반응: ' + esc(react) + '</div>' : '') + (talk ? '<div>말할 것: ' + talk + '</div>' : '') + '</div>';
+      out.innerHTML = '<div><b>' + esc(d.team) + '</b> | ' + esc(d.why) + '<br>상황: ' + esc(c[0]) + '<br>숨은 사정: ' + esc(c[1]) + '</div>' +
+        line('준비', '아래 [복사] → 강사 화면 ChatGPT 새 채팅에 붙여넣기', '', 'AI가 팀원으로 "부르셨어요?"처럼 짧게 시작합니다', '"지금부터 제가 직책자, AI가 팀원입니다. 숨은 사정은 AI만 알고 있습니다."') +
+        line('①', '막는 말 먼저 (일부러 잘못 묻기)', c[3], d.r1, '"결론부터 말하니 이렇게 닫힙니다. 사정이 하나도 안 나왔죠."') +
+        line('②', '여는 질문으로 다시 묻기', c[2], d.r2, '"상황을 물으니 조금 열립니다."') +
+        line('③', '한 번 더 이어서 묻기', d.follow, d.r3, '"도와주려는 질문에서 진짜 사정이 나옵니다. 숫자만 봐서는 알 수 없던 것입니다."') +
+        line('④', '피드백 받기', '피드백', 'AI가 사정이 나온 질문과 막은 말을 하나씩 짚어 줍니다', '"여러분도 실습 2에서 고른 질문 2개로 똑같이 해 보세요. 끝나면 피드백이라고 쓰시면 됩니다."') +
+        '<div style="margin-top:6px">대비: AI가 막는 말에도 사정을 말해 버리면 "이번엔 AI가 친절했네요. 실제 팀원은 더 짧게 답할 수 있습니다"라고 넘깁니다. 답이 길면 "짧게 답해"라고 입력합니다. 답은 매번 조금씩 다릅니다.</div>' +
+        '<div style="margin-top:4px">끝나고 수강생에게: "어느 질문에서 사정이 나왔나요?" 두세 명에게 묻고 패들렛에 한 문장씩 올리게 합니다.</div>';
+      out.querySelectorAll('.dcopy').forEach(x => x.addEventListener('click', ev => copyText(x.dataset.t, ev.currentTarget)));
+      out.hidden = false; btns.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+    btns.appendChild(b); });
+  box.appendChild(btns); box.appendChild(out); host.appendChild(box);
 }
 
 function planWordInit(){ const b = document.getElementById('plan-word'); if (!b) return;
