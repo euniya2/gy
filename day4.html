@@ -263,7 +263,6 @@
   <a href="#p9">9 회의 자료</a>
   <a href="#p10">10 우리 팀 관점</a>
   <a href="#apply">내 업무</a>
-  <a href="#log">내 기록</a>
 <div id="sub10" hidden><button type="button" data-go="goTeam">팀 데이터</button><button type="button" data-go="goKpi">지표 데이터</button></div><span class="links"><a href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">📌 패들렛</a><a href="https://chatgpt.com" target="_blank" rel="noopener">💬 ChatGPT 열기</a></span></div>
 </nav>
 
@@ -272,7 +271,7 @@
 <div class="page" id="start">
 <section>
   <h2>오늘 할 일</h2>
-  <p class="sub" style="margin:0">직책자 AI 모닝클래스 | 넷째 날</p>
+  <p class="sub" style="margin:0">직책자 AI-Driven 리더십 강화 교육 | 넷째 날</p>
   <p class="lead">대시보드는 만들 때보다, 내 업무에 쓸 때 쓸모가 생깁니다.</p>
   <div class="days">
     <div class="dcard"><b>DAY 1</b>우리 팀<br>AI 업무분류표</div>
@@ -681,7 +680,6 @@
     <div>안 쓰는 예시 줄은 <b>✕</b>로 지웁니다.</div>
     <div>맨 윗줄 <b>열 이름</b>도 바꿀 수 있습니다. <b>열의 순서와 개수는 그대로</b> 둡니다.</div>
   </div>
-  <div class="note" id="mineShow" hidden>적어 둔 지표: <b id="mineText"></b></div>
   <div class="myscroll"><table class="mytable edit" id="kpiTable"></table></div>
   <div class="rowtools"><button type="button" class="btn ghost" data-row="kpi" data-do="add">+ 줄 추가</button><button type="button" class="btn ghost" data-row="kpi" data-do="clear">모두 비우기</button><button type="button" class="btn ghost" data-row="kpi" data-do="back">예시로 되돌리기</button></div>
   <div class="mybtns"><button class="bigcopy ghost" type="button" id="myKpiCopy">📋 내 지표 복사</button><button class="bigcopy ghost" type="button" id="myKpiCsv">📥 내 CSV 내려받기</button></div>
@@ -691,8 +689,6 @@
   엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>
   표의 숫자는 저장되지 않습니다. <b>이 페이지를 새로고침하면 지워집니다.</b></div>
   </div>
-  <p class="ask">우리 팀이 평가받는 지표와 S 등급 기준 <small style="font-weight:400;color:var(--dim);font-size:13.5px">선택 · 내 기록에 남아 DAY 5에서 다시 봅니다</small></p>
-  <textarea class="write" id="mine" style="min-height:64px" placeholder="예) 기한 내 처리율: S 기준 95%"></textarea>
 
   <h3>만들어지면 · 팀장의 눈 <small>기본 데이터로 먼저 확인</small></h3>
   <p class="ask">106.5%로 목표를 넘긴 가공식품팀, 팀 안은 어떨까요?</p>
@@ -759,7 +755,6 @@ eTV 전용상품 판로지원액,전략,백만 원,12000,10560,11200
   <div class="box" id="nameBox" hidden><pre id="namePrompt"></pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
   <div class="note"><b>같은 채팅</b>에 보내고, 새로 받은 파일은 <b>대시보드_내업무.html</b>로 저장합니다.<br>데이터를 다시 넣고, <b>한 줄은 계산기로</b> 맞는지 확인하세요.<br>여기에 적은 이름과 계산식은 ChatGPT로 갑니다. 대외비는 적지 마세요.</div>
   </details>
-  <div class="note">내일 <b>DAY 5 Action Plan</b>에서는 오늘 본 지표 가운데 우리 팀이 볼 하나를 고릅니다.</div>
   <div class="pager"><a class="btn ghost" href="#p9">← 9 회의 자료</a><a class="btn" href="#apply">내 업무에 적용하기 →</a></div>
 </section>
 </div>
@@ -921,7 +916,7 @@ eTV 전용상품 판로지원액,전략,백만 원,12000,10560,11200
     <div>열 이름까지 복사해 대시보드의 데이터 넣는 칸에 붙여넣습니다.</div>
     <div>ChatGPT로 만든 것은, 고칠 곳이 생기면 새 채팅에 대시보드 파일만 첨부하고 말로 고칩니다. 숫자가 든 파일은 첨부하지 않습니다.</div>
   </div>
-  <div class="pager"><a class="btn ghost" href="#p10">← 10 우리 팀 관점</a><a class="btn" href="#log">내 기록 →</a></div>
+  <div class="pager"><a class="btn ghost" href="#p10">← 10 우리 팀 관점</a><span></span></div>
 </section>
 </div>
 
@@ -932,19 +927,9 @@ eTV 전용상품 판로지원액,전략,백만 원,12000,10560,11200
 신선식품팀,1120,1052,1040,80,78,
 가공식품팀,1680,1790,1610,120,108,명절 선물세트 방송 추가
 건강뷰티팀,1040,1081,960,90,96,신규 브랜드 입점</pre>
-<div class="page" id="log">
-<section>
-  <h2>내 기록</h2>
-  <p class="sub">3·4일차에 적은 답이 아래에 모입니다. [기록 복사]로 한 번에 복사할 수 있고, 이 PC의 브라우저에만 임시로 남습니다.</p>
-  <div class="note"><b>DAY 5 Action Plan</b>에서는 3·4일차에 본 숫자 가운데 우리 팀이 볼 지표 하나를 고릅니다.<br>여러 사람이 함께 쓰는 PC라면 오늘 수업이 끝날 때 [기록 지우기]를 눌러 주세요.</div>
-  <button class="btn" id="copyLog">기록 복사</button>
-  <button class="btn ghost" id="clearLog">기록 지우기</button>
-  <div id="logList"></div>
-</section>
-</div>
 
 </div>
-<footer>AI 모닝클래스 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다<br><small>모든 팀 이름·지표·숫자는 교육용 가상 데이터입니다</small></footer>
+<footer>직책자 AI-Driven 리더십 강화 교육 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다<br><small>모든 팀 이름·지표·숫자는 교육용 가상 데이터입니다</small></footer>
 
 <script>
 const pages = [...document.querySelectorAll('.page')];
@@ -1236,7 +1221,7 @@ const reasonText = () => Object.keys(reasonVals).filter(k => reasonVals[k].trim(
 boxes.forEach(b => b.addEventListener('change', () => { updatePicks(); save(); }));
 
 const KEY = 'mc2612-day34';
-const IDS = ['judge1', 'judge2', 'who', 'known', 'myjudge', 'pickq', 'msg', 'mine'];
+const IDS = ['judge1', 'judge2', 'who', 'known', 'myjudge', 'pickq', 'msg'];
 const fields = () => IDS.map(id => document.getElementById(id)).filter(Boolean);
 function stored() {
   try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
@@ -1319,14 +1304,6 @@ function showMsg() {
 }
 if (msgEl) msgEl.addEventListener('input', showMsg);
 showMsg();
-const mineEl = document.getElementById('mine');
-function showMine() {
-  const m = mineEl.value.trim();
-  document.getElementById('mineShow').hidden = !m;
-  document.getElementById('mineText').textContent = m;
-}
-mineEl.addEventListener('input', showMine);
-showMine();
 const fillBtns = [...document.querySelectorAll('[data-fill]')];
 const goTo = el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - document.querySelector('nav').offsetHeight - 14 });
 fillBtns.forEach(b => b.addEventListener('click', () => {
@@ -1350,7 +1327,7 @@ if (yBox) {
   if (yv) { document.getElementById('yesterday').textContent = yv; yBox.hidden = false; }
 }
 
-const LOG_LABELS = [['judge1', '먼저 부를 팀(처음)'], ['judge2', '먼저 부를 팀(다시)'], ['who', '먼저 부를 팀(4일차)'], ['known', '알고 있는 사정'], ['myjudge', '내 판단'], ['pickq', '고른 질문'], ['msg', '핵심 메시지'], ['mine', '우리 팀 지표']];
+const LOG_LABELS = [['judge1', '먼저 부를 팀(처음)'], ['judge2', '먼저 부를 팀(다시)'], ['who', '먼저 부를 팀(4일차)'], ['known', '알고 있는 사정'], ['myjudge', '내 판단'], ['pickq', '고른 질문'], ['msg', '핵심 메시지']];
 function logItems() {
   save();
   const v = stored();
@@ -1370,21 +1347,6 @@ function renderLog() {
     ? items.map(([label, t]) => '<div class="rec"><h4>' + escLog(label) + '</h4><div>' + escLog(t) + '</div></div>').join('')
     : '<p class="logempty">' + '아직 적은 답이 없습니다. 3·4일차 단계마다 적은 답이 여기에 모입니다.' + '</p>';
 }
-document.getElementById('copyLog').addEventListener('click', e => {
-  const s = '[3·4일차 내 기록]\n' + logItems().map(([label, t]) => `\n[${label}]\n${t}\n`).join('');
-  e.target.dataset.label = '기록 복사';
-  copyText(s, e.target);
-});
-if (document.getElementById('log').classList.contains('on')) renderLog();
-document.getElementById('clearLog').addEventListener('click', () => {
-  if (!confirm('3·4일차에 적어 둔 기록을 모두 지울까요? 4일차 끝에 지우는 것을 권합니다.')) return;
-  fields().forEach(el => { el.value = ''; });
-  boxes.forEach(b => { b.checked = false; });
-  Object.keys(reasonVals).forEach(k => delete reasonVals[k]);
-  updatePicks();
-  renderLog();
-  try { localStorage.removeItem(KEY); } catch (e) {}
-});
 </script>
 <script>
 (() => {
