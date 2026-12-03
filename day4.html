@@ -208,7 +208,6 @@
   .mytable input:focus{outline:2px solid var(--accent2);outline-offset:-2px;background:#fff}
   .mytable input.num{text-align:right}
   .mytable select{width:100%;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);padding:8px 6px}
-  #kpiTable th{padding:9px;font-size:13px}
   #kpiTable th:nth-child(n){width:14%}
   #kpiTable th:first-child{width:32%}
   #kpiTable th:nth-child(2),#kpiTable th:nth-child(3){width:12%}
@@ -581,7 +580,7 @@
 - 넣은 데이터의 내용과 지표 이름은 바꾸지 말 것
 
 [2. 지표 보기]
-- 데이터 열 이름: 지표, 구분, 단위, 목표, 실적, 전년실적
+- 지표 데이터의 처음 열 이름: 지표, 구분, 단위, 목표, 실적, 전년실적
 - [팀별 보기] [지표 보기] 전환 버튼은 맨 위 제목 바로 아래, 꼭 볼 숫자보다 위에 두고, 아래 내용과 간격을 충분히 둘 것. 지표 보기를 누르면 꼭 볼 숫자를 포함한 팀별 화면 전체가 숨겨지고 지표 화면만 보일 것
 - 지표 보기에는 [지표 데이터 넣기] 버튼을 따로 두고, 지표마다 카드 1장으로 보여 줄 것
 - 카드에는 지표 이름, 달성률(크게), 등급, 전년 대비(▲▼), 단위·목표·실적 한 줄(작게), 달성률 막대(얇게)
@@ -594,12 +593,13 @@
 - 맨 아래 [지표 데이터 보기] 버튼으로 넣은 표를 펼쳐 볼 수 있게 할 것 (처음에는 접어 둘 것)
 
 [3. 데이터 넣기와 저장]
-- 팀별 데이터는 열 이름을 확인하지 말고 열 순서로 읽을 것. 첫 줄은 열 이름으로 보고, 무엇이라고 적혀 있든 받을 것
-- 순서: 1 이름, 2 목표, 3 실적, 4 전년실적, 5 공헌이익목표, 6 공헌이익실적, 7 비고
+- 팀별 데이터와 지표 데이터는 모두 열 이름을 확인하지 말고 열 순서로 읽을 것. 첫 줄은 열 이름으로 보고, 무엇이라고 적혀 있든 받을 것
+- 팀별 데이터 순서: 1 이름, 2 목표, 3 실적, 4 전년실적, 5 공헌이익목표, 6 공헌이익실적, 7 비고
+- 지표 데이터 순서: 1 지표, 2 구분, 3 단위, 4 목표, 5 실적, 6 전년실적
 - 열 이름을 연결하거나 고르는 화면은 만들지 말 것
-- 데이터 표의 머리글에는 넣은 열 이름을 그대로 보여 줄 것
-- 열이 7개가 아니거나 2~6번째 열에 숫자가 아닌 값이 있으면, 몇 번째 열인지 알려 줄 것. 빈칸은 괜찮음
-- 넣는 창의 안내 글도 '열 이름은 자유, 순서는 그대로'로 바꿀 것
+- 두 데이터 표의 머리글에는 넣은 열 이름을 그대로 보여 줄 것
+- 팀별 데이터는 열 7개에 2~6번째가 숫자, 지표 데이터는 열 6개에 4~6번째가 숫자여야 함. 맞지 않으면 몇 번째 열인지 알려 줄 것. 빈칸은 괜찮음
+- 두 넣는 창의 안내 글도 '열 이름은 자유, 순서는 그대로'로 바꿀 것
 - 넣은 팀별 데이터와 지표 데이터, [이름 변경]에서 바꾼 이름은 이 PC의 브라우저에 임시 저장해, 새로고침하거나 파일을 다시 열어도 남아 있게 할 것
 - [데이터 지우기]를 누르면 팀별 데이터, 지표 데이터와 임시 저장된 것을 모두 지울 것
 
@@ -621,7 +621,7 @@
   <p class="ask">다음 [지표 보기]</p>
   <div class="box"><pre>지금 대시보드에 [지표 보기] 화면을 추가합니다. 기존 화면과 기능은 그대로 둘 것.
 
-[데이터 열 이름]
+[지표 데이터의 처음 열 이름]
 지표, 구분, 단위, 목표, 실적, 전년실적
 
 [화면 구성]
@@ -642,15 +642,16 @@
 - 수정한 전체 파일을 .html로 내려받을 수 있게 할 것</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
   <p class="ask">마지막 [데이터 넣기와 저장]</p>
   <div class="box"><pre>데이터 넣는 방법과 저장을 아래처럼 고칩니다.
-- 팀별 데이터는 열 이름을 확인하지 말고 열 순서로 읽을 것. 첫 줄은 열 이름으로 보고, 무엇이라고 적혀 있든 받을 것
-- 순서: 1 이름, 2 목표, 3 실적, 4 전년실적, 5 공헌이익목표, 6 공헌이익실적, 7 비고
+- 팀별 데이터와 지표 데이터는 모두 열 이름을 확인하지 말고 열 순서로 읽을 것. 첫 줄은 열 이름으로 보고, 무엇이라고 적혀 있든 받을 것
+- 팀별 데이터 순서: 1 이름, 2 목표, 3 실적, 4 전년실적, 5 공헌이익목표, 6 공헌이익실적, 7 비고
+- 지표 데이터 순서: 1 지표, 2 구분, 3 단위, 4 목표, 5 실적, 6 전년실적
 - 열 이름을 연결하거나 고르는 화면은 만들지 말 것
-- 데이터 표의 머리글에는 넣은 열 이름을 그대로 보여 줄 것
-- 열이 7개가 아니거나 2~6번째 열에 숫자가 아닌 값이 있으면, 몇 번째 열인지 알려 줄 것. 빈칸은 괜찮음
-- 넣는 창의 안내 글도 '열 이름은 자유, 순서는 그대로'로 바꿀 것
+- 두 데이터 표의 머리글에는 넣은 열 이름을 그대로 보여 줄 것
+- 팀별 데이터는 열 7개에 2~6번째가 숫자, 지표 데이터는 열 6개에 4~6번째가 숫자여야 함. 맞지 않으면 몇 번째 열인지 알려 줄 것. 빈칸은 괜찮음
+- 두 넣는 창의 안내 글도 '열 이름은 자유, 순서는 그대로'로 바꿀 것
 - 넣은 팀별 데이터와 지표 데이터, [이름 변경]에서 바꾼 이름은 이 PC의 브라우저에 임시 저장해, 새로고침하거나 파일을 다시 열어도 남아 있게 할 것
 - [데이터 지우기]를 누르면 팀별 데이터, 지표 데이터와 임시 저장된 것을 모두 지울 것
-- 계산 방법과 지표 데이터를 읽는 방법은 그대로 둘 것
+- 계산 방법은 그대로 둘 것
 - 넣은 데이터는 밖으로 보내지 말 것
 나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.</pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div>
   </details>
@@ -668,7 +669,6 @@
   </div>
   <div class="myscroll"><table class="mytable edit" id="myTable"></table></div>
   <div class="rowtools"><button type="button" class="btn ghost" data-row="team" data-do="add">+ 줄 추가</button><button type="button" class="btn ghost" data-row="team" data-do="clear">모두 비우기</button><button type="button" class="btn ghost" data-row="team" data-do="back">예시로 되돌리기</button></div>
-  <div id="colBox" hidden><p class="ask">화면 이름도 바꾸는 프롬프트 <small style="font-weight:400;color:var(--dim);font-size:13.5px">바꾼 열 이름으로 만들었습니다</small></p><div class="box"><pre id="colPrompt"></pre><button class="bigcopy" type="button">📋 프롬프트 복사</button></div><div class="note">대시보드가 다 만들어진 뒤 <b>같은 채팅</b>에 보냅니다. 열 이름도 ChatGPT로 가니 대외비는 적지 마세요.<br>새로 받은 파일은 <b>대시보드_내업무.html</b>로 저장하고, 데이터를 다시 넣습니다.</div></div>
   <div class="mybtns"><button class="bigcopy ghost" type="button" id="myCopy">📋 내 데이터 복사</button><button class="bigcopy ghost" type="button" id="myCsv">📥 내 CSV 내려받기</button></div>
   <div class="note">열의 순서: 이름, 목표, 실적, 전년실적, 두 번째 목표, 두 번째 실적, 비고<br>
   엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>
@@ -678,13 +678,15 @@
   <p class="ask">지표 데이터 고치기</p>
   <div class="steps">
     <div>지표 이름과 숫자를 우리 조직 것으로 고칩니다. <b>2~3개</b>면 충분합니다.</div>
-    <div>안 쓰는 예시 줄은 <b>✕</b>로 지웁니다. 맨 윗줄은 모두 같습니다.</div>
+    <div>안 쓰는 예시 줄은 <b>✕</b>로 지웁니다.</div>
+    <div>맨 윗줄 <b>열 이름</b>도 바꿀 수 있습니다. <b>열의 순서와 개수는 그대로</b> 둡니다.</div>
   </div>
   <div class="note" id="mineShow" hidden>적어 둔 지표: <b id="mineText"></b></div>
   <div class="myscroll"><table class="mytable edit" id="kpiTable"></table></div>
   <div class="rowtools"><button type="button" class="btn ghost" data-row="kpi" data-do="add">+ 줄 추가</button><button type="button" class="btn ghost" data-row="kpi" data-do="clear">모두 비우기</button><button type="button" class="btn ghost" data-row="kpi" data-do="back">예시로 되돌리기</button></div>
   <div class="mybtns"><button class="bigcopy ghost" type="button" id="myKpiCopy">📋 내 지표 복사</button><button class="bigcopy ghost" type="button" id="myKpiCsv">📥 내 CSV 내려받기</button></div>
-  <div class="note">오늘은 <b>클수록 좋은 지표</b>만 넣으세요. 반품률처럼 작을수록 좋은 지표는 달성률이 거꾸로 나옵니다.<br>
+  <div class="note">열의 순서: 지표, 구분, 단위, 목표, 실적, 전년실적<br>
+  오늘은 <b>클수록 좋은 지표</b>만 넣으세요. 반품률처럼 작을수록 좋은 지표는 달성률이 거꾸로 나옵니다.<br>
   지표 이름이 빈 줄과 숫자를 하나도 적지 않은 줄은 복사되지 않습니다.<br>
   엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>
   표의 숫자는 저장되지 않습니다. <b>이 페이지를 새로고침하면 지워집니다.</b></div>
@@ -902,14 +904,14 @@ eTV 전용상품 판로지원액,전략,백만 원,12000,10560,11200
   <div class="way" id="way3" hidden>
   <h3>대시보드 메이커 쓰기 <small>ChatGPT 없이</small></h3>
   <p class="ask">프롬프트 없이, 표만 넣어 만들어 봅니다</p>
-  <a class="bigcopy makerlink" href="day4_maker.html" target="_blank" rel="noopener">대시보드 메이커 열기 ↗</a>
+  <div class="mybtns"><a class="bigcopy makerlink" href="day4_maker.html" target="_blank" rel="noopener">대시보드 메이커 열기 ↗</a><a class="bigcopy ghost makerlink" href="day4_maker.html" download="대시보드_메이커.html">📥 내려받기</a></div>
   <div class="steps">
     <div>메이커를 열고 <b>[예시 데이터]</b>를 눌러 어떤 화면이 나오는지 먼저 봅니다.</div>
     <div>엑셀에서 <b>열 이름까지</b> 복사해 <b>[데이터 넣기]</b>에 붙여넣습니다. 수업 중에는 <b>어림수</b>를 넣습니다.</div>
     <div><b>[화면 편집]</b>에서 제목과 그래프를 우리 팀에 맞게 바꿉니다.</div>
     <div><b>[계산식 보기]</b>를 눌러 숫자가 어떻게 나왔는지 확인합니다.</div>
   </div>
-  <div class="note">열 이름이 무엇이든 넣을 수 있습니다. <b>단위가 같은 숫자끼리</b> 넣으세요.<br>탭을 닫으면 넣은 내용이 지워집니다. 계속 쓰려면 <b>[표 내려받기 (엑셀용)]</b>로 저장합니다.</div>
+  <div class="note">열 이름이 무엇이든 넣을 수 있습니다. <b>단위가 같은 숫자끼리</b> 넣으세요.<br>탭을 닫으면 넣은 내용이 지워집니다. 계속 쓰려면 <b>[표 내려받기 (엑셀용)]</b>로 저장합니다.<br><b>[📥 내려받기]</b>로 받은 파일은 더블클릭하면 인터넷 없이도 열립니다.</div>
   </div>
 
   <h3>어느 방법이든 · 사무실에서 계속 쓰기</h3>
@@ -1014,9 +1016,6 @@ const colNames = () => colInputs.map((x, i) => x.value.trim().replace(/,/g, ' ')
 const nm = id => document.getElementById(id).value.trim();
 function updateCols() {
   const names = colNames().map((n, i) => n === MY_COLS[i] ? '' : `- ${MY_COLS[i]}(${i + 2}번째 열) → ${n}`).filter(Boolean);
-  const head = nm('myHead');
-  if (head && head !== '상품군') names.unshift(`- [이름 변경]의 '팀 대신 쓸 이름' → ${head}`);
-  document.getElementById('colBox').hidden = !names.length;
   [['판로지원액', 'nmSales'], ['공헌이익', 'nmProfit'], ['백만 원', 'nmUnit']].forEach(([from, id]) => { if (nm(id)) names.push(`- 화면의 '${from}' → ${nm(id)}`); });
   const lines = id => nm(id).split(/\r?\n/).map(t => t.replace(/^[-\s]+/, '').trim()).filter(Boolean).map(t => `- ${t}`);
   const calc = lines('nmCalc'), red = lines('nmRed');
@@ -1028,7 +1027,7 @@ function updateCols() {
   if (calc.length) out.push('', '[계산식]', ...calc, `- 팀별 데이터의 열 순서: ${[nm('myHead') || '팀', ...colNames()].map((n, i) => `${i + 1} ${n}`).join(', ')}`, '- 새 계산은 뜻이 가장 가까운 카드에 넣고, 어느 카드를 바꿨는지 알려 줄 것');
   if (red.length) out.push('', '[빨강 기준]', ...red);
   out.push('', '- 카드, 그래프, 판단 도구, 팀 살펴보기, 회의 자료에 모두 같게 적용할 것', '- 팀별 데이터는 지금처럼 열 순서로 읽고, 적지 않은 계산식과 기준은 그대로 둘 것', '나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.');
-  document.getElementById('colPrompt').textContent = document.getElementById('namePrompt').textContent = out.join('\n');
+  document.getElementById('namePrompt').textContent = out.join('\n');
 }
 ['myHead', 'nmSales', 'nmProfit', 'nmUnit', 'nmCalc', 'nmRed'].forEach(id => document.getElementById(id).addEventListener('input', updateCols));
 colInputs.forEach(x => x.addEventListener('input', updateCols));
@@ -1086,8 +1085,9 @@ const kpiTable = document.getElementById('kpiTable');
 const kpiRow = (v, i) => '<tr>' + KPI_COLS.map((c, k) => k === 1
   ? `<td><select autocomplete="off" aria-label="${i + 1}번째 줄 구분"><option${v[1] === '성과' ? ' selected' : ''}>성과</option><option${v[1] === '전략' ? ' selected' : ''}>전략</option></select></td>`
   : `<td><input autocomplete="off" class="${k > 2 ? 'num' : ''}" aria-label="${i + 1}번째 줄 ${c}" value="${v[k] || ''}" placeholder="${i ? '' : KPI_EX[k]}"></td>`).join('') + '<td><button type="button" class="x" aria-label="줄 지우기">✕</button></td></tr>';
-kpiTable.innerHTML = '<thead><tr>' + KPI_COLS.map(c => `<th>${c}</th>`).join('') + '<th></th></tr></thead><tbody>' + sample('kpiData').map(kpiRow).join('') + '</tbody>';
+kpiTable.innerHTML = '<thead><tr>' + KPI_COLS.map(c => `<th><input class="kpiname" autocomplete="off" value="${c}" aria-label="지표 표 ${c} 열 이름"></th>`).join('') + '<th></th></tr></thead><tbody>' + sample('kpiData').map(kpiRow).join('') + '</tbody>';
 const kpiBody = kpiTable.tBodies[0];
+const kpiHeads = [...kpiTable.querySelectorAll('.kpiname')];
 kpiBody.addEventListener('paste', e => {
   const text = e.clipboardData.getData('text').replace(/[\r\n]+$/, '');
   if (!/[\t\n]/.test(text)) return;
@@ -1115,7 +1115,9 @@ function kpiText(btn) {
   })).filter(r => r[0] && (r[3] || r[4] || r[5]));
   if (!rows.length) return warn('먼저 지표와 숫자를 채워 주세요');
   if (rows.some(r => !r[3] || !r[4] || r.slice(3).some(v => v && !Number.isFinite(Number(v))))) return warn('목표와 실적을 채우고, 숫자 칸에는 숫자만 넣어 주세요');
-  return [KPI_COLS, ...rows].map(r => r.join(',')).join('\n');
+  const heads = kpiHeads.map((x, i) => x.value.trim().replace(/,/g, ' ') || KPI_COLS[i]);
+  if (new Set(heads).size < heads.length) return warn('같은 열 이름이 두 개 있습니다. 서로 다르게 적어 주세요');
+  return [heads, ...rows].map(r => r.join(',')).join('\n');
 }
 const [kpiCopy, kpiCsv, myKpiCopy, myKpiCsv] = ['kpiCopy', 'kpiCsv', 'myKpiCopy', 'myKpiCsv'].map(id => document.getElementById(id));
 [kpiCopy, kpiCsv, myKpiCopy, myKpiCsv].forEach(b => { b.dataset.label = b.textContent; });
@@ -1151,6 +1153,7 @@ document.querySelectorAll('[data-row]').forEach(btn => btn.addEventListener('cli
   if (btn.dataset.do === 'back') {
     t.body.innerHTML = t.back().join('');
     if (t.body === myBody) { document.getElementById('myHead').value = '상품군'; colInputs.forEach((x, i) => { x.value = MY_COLS[i]; }); updateCols(); }
+    else kpiHeads.forEach((x, i) => { x.value = KPI_COLS[i]; });
   }
 }));
 const dataBtn = document.getElementById('copyData');
