@@ -272,7 +272,7 @@
 <div class="pager"><a class="btn ghost" href="#p4">← 실습 4</a><a class="btn" href="#record">내 기록 →</a></div></section></div><div class="page" id="record"><section><h2>내 기록</h2>
   <p class="sub">오늘 만든 분류표, ChatGPT 최종 결과, 고른 것과 직접 쓴 것, 최종 프롬프트가 남습니다. 이 컴퓨터의 이 브라우저에만 저장됩니다.</p>
   <div class="warn">여러 사람이 함께 쓰는 PC라면 수업이 끝날 때 <b>[기록 지우기]</b>를 눌러 주세요. 보관하려면 먼저 <b>[기록 인쇄]</b>를 누릅니다.</div>
-  <div class="tools"><button class="mini" id="rec-print" type="button">🖨 기록 인쇄</button><button class="mini" id="rec-copy" type="button">기록 전체 복사</button><button class="mini" id="rec-clear" type="button">기록 지우기</button></div>
+  <div class="tools"><button class="mini" id="rec-print" type="button">🖨 기록 인쇄</button><button class="mini" id="rec-word" type="button">📄 워드로 저장</button><button class="mini" id="rec-copy" type="button">기록 전체 복사</button><button class="mini" id="rec-clear" type="button">기록 지우기</button></div>
   <div id="rec-list"></div>
   <div class="note">📌 결과물은 <a href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">DAY 1 결과물 패들렛 ↗</a>에 올립니다.</div>
   <div class="pager"><a class="btn ghost" href="#start">← 처음으로</a><span></span></div></section></div>
@@ -313,6 +313,8 @@ function renderFields(step){
       box.appendChild(inp);
     } else {
       const wrap = document.createElement('div'); wrap.className = 'chips';
+      const valid = optionsOf(step, f).filter(o => !o.disabled && o.v).map(o => o.v);
+      if (S.sel[id] && valid.length) { const kept = S.sel[id].filter(v => valid.includes(v)); if (kept.length !== S.sel[id].length) { S.sel[id] = kept; save(); } }
       const cur = S.sel[id] || (f.default ? [].concat(f.default) : []);
       if (!S.sel[id] && f.default) S.sel[id] = cur;
       optionsOf(step, f).forEach(o => {
@@ -321,7 +323,7 @@ function renderFields(step){
         b.innerHTML = esc(o.label) + (o.desc ? '<span class="d">' + esc(o.desc) + '</span>' : '');
         if (o.gray) { b.style.opacity = .5; b.style.background = '#f1f1f1'; } if (o.disabled) { b.disabled = true; b.style.opacity = .6; }
         b.addEventListener('click', () => {
-          let arr = S.sel[id] || [];
+          let arr = (S.sel[id] || []).filter(v => !valid.length || valid.includes(v));
           if (f.type === 'radio') arr = arr.includes(o.v) ? [] : [o.v];
           else if (arr.includes(o.v)) arr = arr.filter(x => x !== o.v);
           else { if (f.max && arr.length >= f.max) { alert('최대 ' + f.max + '개까지 고를 수 있습니다.'); return; } arr = arr.concat(o.v); }
@@ -426,6 +428,30 @@ function renderRecord(){
       '<div class="k" style="margin-top:6px">최종 프롬프트</div><pre>' + esc(r.final) + '</pre></div>'; }).join('');
 }
 
+function mdEsc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function mdInline(s){ return mdEsc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '$1'); }
+function mdToHtml(text){
+  const lines = String(text || '').replace(/\r/g, '').split('\n'); let out = [], tbl = null, list = null;
+  const flushT = () => { if (tbl) { out.push('<table border="1" cellpadding="5" cellspacing="0">' + tbl.map((r, i) => '<tr>' + r.map(c => (i === 0 ? '<th>' : '<td>') + mdInline(c) + (i === 0 ? '</th>' : '</td>')).join('') + '</tr>').join('') + '</table>'); tbl = null; } };
+  const flushL = () => { if (list) { out.push('<ul>' + list.map(x => '<li>' + mdInline(x) + '</li>').join('') + '</ul>'); list = null; } };
+  lines.forEach(raw => { const l = raw.trim();
+    const cells = l.includes('|') ? l.replace(/^\||\|$/g, '').split('|').map(x => x.trim()) : (l.includes('\t') ? l.split('\t').map(x => x.trim()) : null);
+    if (cells && cells.length >= 2) { flushL(); if (cells.every(x => /^:?-{2,}:?$/.test(x) || x === '')) return; (tbl = tbl || []).push(cells); return; }
+    flushT();
+    if (!l) { flushL(); return; }
+    if (/^-{3,}$/.test(l)) { flushL(); return; }
+    const h = l.match(/^(#{1,6})\s+(.*)$/); if (h) { flushL(); const n = Math.min(4, h[1].length + 1); out.push('<h' + n + '>' + mdInline(h[2]) + '</h' + n + '>'); return; }
+    const li = l.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/); if (li && !/^\d+\)\s/.test(l)) { (list = list || []).push(li[1]); return; }
+    flushL(); out.push('<p>' + mdInline(l) + '</p>'); });
+  flushT(); flushL(); return out.join('');
+}
+function saveWord(title, bodyHtml, fname){
+  const doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + mdEsc(title) + '</title>' +
+    '<style>body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:11pt;line-height:1.5} h1{font-size:16pt;margin:0 0 10pt} h2,h3{font-size:13pt;margin:12pt 0 4pt} h4{font-size:11.5pt;margin:12pt 0 4pt;color:#3b2f7a} table{border-collapse:collapse;margin:6pt 0} th,td{border:1px solid #999;padding:4pt 6pt;font-size:10pt;vertical-align:top} th{background:#eee} .k{font-weight:bold;margin-top:6pt} del{color:#888}</style></head><body>' + (/^\s*<h[1-3]/.test(bodyHtml) ? '' : '<h1>' + mdEsc(title) + '</h1>') + bodyHtml + '</body></html>';
+  const blob = new Blob(['﻿', doc], {type: 'application/msword'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
 function copyText(text, btn){
   const label = btn.textContent;
   const done = () => { btn.textContent = '복사됨! ChatGPT 입력창에 붙여넣으세요 (Ctrl + V)'; btn.classList.add('done');
@@ -467,6 +493,13 @@ function init(){
   renderSort(); renderRecord();
   const rp = document.getElementById('rec-print'); if (rp) rp.addEventListener('click', () => window.print());
   const rc = document.getElementById('rec-copy'); if (rc) rc.addEventListener('click', e => copyText(document.getElementById('rec-list').innerText, e.currentTarget));
+  const rw = document.getElementById('rec-word'); if (rw) rw.addEventListener('click', () => {
+    const src = document.getElementById('rec-list'); if (!src) return;
+    const c = src.cloneNode(true); const ex = document.getElementById('rec-extra'); if (ex && !src.contains(ex)) c.appendChild(ex.cloneNode(true)); c.querySelectorAll('button, input, textarea, script, p.empty').forEach(x => x.remove());
+    if (!c.textContent.trim()) { alert('아직 저장할 기록이 없습니다. 실습에서 [프롬프트 복사]를 누르거나 답을 붙여넣으면 기록이 생깁니다.'); return; }
+    c.querySelectorAll('pre, .gptfinal').forEach(pr => { const d = document.createElement('div'); d.innerHTML = mdToHtml(pr.textContent); pr.replaceWith(d); });
+    saveWord(document.title.replace(/\s*\(강사용\)/, '') + ' | 내 기록', c.innerHTML, (document.title.split('|')[0].trim().replace(/\s+/g, '') || 'AI') + '_내기록.doc');
+  });
   const rx = document.getElementById('rec-clear'); if (rx) rx.addEventListener('click', () => { if (confirm('이 페이지에서 고른 것과 기록을 모두 지울까요?')) { S = {sel:{}, txt:{}, edit:{}, rec:{}, ws:{rows:[], raw:{}}}; save(); location.reload(); } });
 }
 

@@ -177,6 +177,9 @@
   .urlbar .links{margin-left:auto;display:flex;gap:6px;align-self:center}
   nav .urlbar .links a{background:#fff;border:1px solid var(--accent2);color:var(--accent);font-weight:700;padding:5px 12px}
   nav .urlbar .links a:hover{background:var(--accent);color:#fff}
+
+  .d1load{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .d1load a.mini{text-decoration:none;display:inline-flex;align-items:center}
 </style></head><body>
 <div class="topline"></div><header><div class="wrap"><h1>DAY 5 | 우리 팀 AI 활용 30일 Action Plan</h1></div></header>
 <nav><div class="urlbar"><span class="label">실습 페이지</span><span class="addr">bit.ly/aiday05</span><span class="links"><a href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">📌 패들렛</a><a href="https://chatgpt.com" target="_blank" rel="noopener">💬 ChatGPT 열기</a></span></div><div class="wrap" id="menu"><a href="#start">시작</a><a href="#p1">1 사실과 해석</a><a href="#p2">2 코칭 질문</a><a href="#p3">3 30일 Action Plan</a><a href="#record">내 기록</a></div></nav>
@@ -188,7 +191,7 @@
 <div class="cardbox"><b>오늘의 결과물</b>우리 팀 AI 활용 30일 Action Plan (워드 파일)</div>
 </div>
 <h3>오늘의 순서</h3>
-<div class="steps"><div>문장 6개를 사실과 해석으로 나누고, 우리 직무 상황 카드로 AI에게 '모르는 것'을 묻습니다</div><div>같은 채팅에서 1:1 대화 질문을 준비하고 짝과 대화합니다</div><div>시범 업무, 볼 지표, 대화 질문을 골라 30일 Action Plan을 만들고 워드로 저장합니다</div></div>
+<div class="steps"><div>문장 6개를 사실과 해석으로 나누고, 우리 직무 상황 카드로 AI에게 '모르는 것'을 묻습니다</div><div>같은 채팅에서 1:1 대화 질문을 준비하고 짝과 대화합니다</div><div>새 채팅에서 시범 업무, 볼 지표, 팀원에게 물을 질문을 골라 30일 Action Plan을 만들고 워드로 저장합니다</div></div>
 <h3>화면을 반으로 나누면 편합니다</h3>
 <div class="split"><div>이 실습 페이지<br><b>Windows 키 + ←</b></div><div>ChatGPT<br><b>Windows 키 + →</b></div></div>
 <div class="warn">팀원 실명, 평가 점수, 면담 기록, 내부 숫자는 AI에 넣지 않습니다. 상황 카드는 모두 교육용 가상 상황입니다.</div>
@@ -205,7 +208,7 @@
     <button class="bigcopy" type="button">📋 프롬프트 복사</button>
   </div><div class="pastebox"><h4>📥 AI 답 붙여넣기 (선택)</h4><p class="sub" style="margin:0 0 6px">붙여넣으면 [내 기록]에 남습니다. '확인할 질문' 하나를 골라 두세요.</p>
 <textarea class="paste" id="paste-p1" placeholder="ChatGPT 답변 아래 복사 아이콘을 누른 뒤 여기에 Ctrl + V"></textarea>
-<div id="pastemsg-p1"></div></div><div class="note">AI에게 판단을 맡기지 않고 <b>무엇을 모르는지</b> 정리하게 합니다.</div><div class="pager"><a class="btn ghost" href="#start">← 시작</a><a class="btn" href="#p2">실습 2 코칭 질문 →</a></div></section></div><div class="page" id="p2"><section><h2><span class="badge">2</span>AI로 코칭 질문 준비하기</h2><p class="sub"><b>실습 1 채팅에서 이어서</b> 합니다</p><div class="steps"><div>대화 목적을 고릅니다</div><div>[프롬프트 복사]를 누르고 실습 1 채팅에 <b>이어서</b> 붙여넣습니다</div><div>답을 아래에 붙여넣으면 실습 3에서 질문 2개를 고를 수 있습니다</div></div><div id="fields-p2"></div>
+<div id="pastemsg-p1"></div></div><div class="note">AI에게 판단을 맡기지 않고 <b>무엇을 모르는지</b> 정리하게 합니다.</div><div class="pager"><a class="btn ghost" href="#start">← 시작</a><a class="btn" href="#p2">실습 2 코칭 질문 →</a></div></section></div><div class="page" id="p2"><section><h2><span class="badge">2</span>AI로 코칭 질문 준비하기</h2><p class="sub"><b>실습 1 채팅에서 이어서</b> 합니다</p><div class="steps"><div>대화 목적을 고릅니다</div><div>[프롬프트 복사]를 누르고 실습 1 채팅에 <b>이어서</b> 붙여넣습니다</div><div>AI가 준 질문 가운데 짝 대화에서 쓸 2개를 고릅니다</div></div><div id="fields-p2"></div>
   <div class="preview" id="pv-p2">
     <div class="ptitle">최종 프롬프트 미리보기 (고르거나 쓴 내용이 바로 들어갑니다)</div>
     <pre></pre>
@@ -214,7 +217,7 @@
     <textarea class="edit" style="display:none"></textarea>
     <div class="diff" style="display:none"></div>
     <button class="bigcopy" type="button">📋 프롬프트 복사</button>
-  </div><div class="pastebox"><h4>📥 AI 질문 붙여넣기</h4><p class="sub" style="margin:0 0 6px">붙여넣으면 실습 3에 질문이 나타납니다.</p>
+  </div><div class="pastebox"><h4>📥 AI 질문 붙여넣기 (선택)</h4><p class="sub" style="margin:0 0 6px">붙여넣으면 [내 기록]에 남습니다.</p>
 <textarea class="paste" id="paste-p2" placeholder="ChatGPT 답변 아래 복사 아이콘을 누른 뒤 여기에 Ctrl + V"></textarea>
 <div id="pastemsg-p2"></div></div>
 <h3>👥 짝 대화 | 질문 두 개로 사정 듣기</h3><div class="steps"><div>역할을 정합니다. 팀원 역할은 강사가 나눠 준 <b>숨은 사정 카드</b>만 읽습니다</div><div>직책자 역할은 AI가 준 질문 가운데 2개로 대화합니다</div><div>팀원 역할이 어떤 질문에서 사정이 나왔는지 말해 줍니다</div></div>
@@ -222,9 +225,9 @@
 <h3>🤖 짝이 없을 때 | AI에게 팀원 역할 맡기기</h3>
 <p class="sub">ChatGPT <b>새 채팅</b>에 붙여넣습니다. 숨은 사정은 화면에 보이지 않고 복사할 때만 들어갑니다.</p>
 <div class="box"><button class="copy" type="button" id="copy-role">복사</button><pre id="rolepv">(실습 1에서 직무를 고르면 여기에 AI 팀원 역할 프롬프트가 나타납니다)</pre></div>
-<div class="note">대화를 마치면 <b>피드백</b>이라고 쓰세요. AI가 내 질문 문장을 짚어 줍니다.</div><div class="pager"><a class="btn ghost" href="#p1">← 실습 1 사실과 해석</a><a class="btn" href="#p3">실습 3 30일 Action Plan →</a></div></section></div><div class="page" id="p3"><section><h2><span class="badge">3</span>우리 팀 AI 활용 30일 Action Plan</h2><p class="sub">같은 채팅에서 이어서 합니다</p><div class="steps"><div>DAY 1 업무분류표가 있으면 아래에 붙여넣습니다. 없으면 우리 팀 업무 카드에서 DAY 1에 ① 또는 ②로 분류한 업무를 고릅니다</div><div>시범 업무, 볼 지표, 대화 질문 2개를 고릅니다</div><div>[프롬프트 복사] → 같은 채팅에 붙여넣고, 결과를 워드로 저장합니다</div></div><div class="pastebox"><h4>📥 DAY 1 우리 팀 AI 업무분류표 붙여넣기 (선택)</h4><p class="sub" style="margin:0 0 6px">붙여넣으면 ① ② 업무가 시범 업무 후보로 나타납니다. 없으면 실습 1에서 고른 직무의 업무 카드가 나옵니다.</p>
+<div class="note">대화를 마치면 <b>피드백</b>이라고 쓰세요. AI가 내 질문 문장을 짚어 줍니다.</div><div class="pager"><a class="btn ghost" href="#p1">← 실습 1 사실과 해석</a><a class="btn" href="#p3">실습 3 30일 Action Plan →</a></div></section></div><div class="page" id="p3"><section><h2><span class="badge">3</span>우리 팀 AI 활용 30일 Action Plan</h2><p class="sub">ChatGPT <b>새 채팅</b>에서 합니다. 앞의 상황 카드는 연습이었고, 이제 우리 팀 진짜 업무로 계획을 세웁니다</p><div class="steps"><div>DAY 1 업무분류표가 있으면 아래에 붙여넣습니다. 없으면 우리 팀 업무 카드에서 DAY 1에 ① 또는 ②로 분류한 업무를 고릅니다</div><div>시범 업무, 볼 지표, 팀원에게 물을 질문 2개를 고릅니다</div><div>[프롬프트 복사] → ChatGPT <b>새 채팅</b>에 붙여넣고, 결과를 워드로 저장합니다</div></div><div class="pastebox"><h4>📥 DAY 1 우리 팀 AI 업무분류표 붙여넣기 (선택)</h4><p class="sub" style="margin:0 0 6px">붙여넣으면 ① ② 업무가 시범 업무 후보로 나타납니다. 없으면 실습 1에서 고른 직무의 업무 카드가 나옵니다.</p>
 <textarea class="paste" id="paste-d1" placeholder="ChatGPT 답변 아래 복사 아이콘을 누른 뒤 여기에 Ctrl + V"></textarea>
-<div id="pastemsg-d1"></div></div><div id="fields-p3"></div>
+<div class="d1load"><button class="mini" type="button" id="d1load">📂 1일차 기록 불러오기</button><a class="mini" href="day1.html#record" target="_blank" rel="noopener">1일차 내 기록 열기 ↗</a><a class="mini" href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">📌 패들렛 열기 ↗</a></div><div id="d1loadmsg"></div><div class="note" style="margin-top:6px"><b>1일차 기록 가져오기</b> (되는 것 하나만 하면 됩니다)<br>① 같은 PC에서 1일차를 했다면 자동으로 들어옵니다. 안 들어오면 <b>[1일차 기록 불러오기]</b>를 누릅니다<br>② <b>[1일차 내 기록 열기]</b> → <b>[기록 전체 복사]</b> → 위 칸에 붙여넣기<br>③ <b>[패들렛 열기]</b> → 1일차에 올린 내 워드나 PDF 열기 → <b>Ctrl + A</b>, <b>Ctrl + C</b> → 위 칸에 붙여넣기<br>④ 아무것도 없으면 그냥 넘어갑니다. 아래 업무 카드와 원칙 보기에서 고르면 됩니다</div><div id="pastemsg-d1"></div></div><div id="fields-p3"></div>
   <div class="preview" id="pv-p3">
     <div class="ptitle">최종 프롬프트 미리보기 (고르거나 쓴 내용이 바로 들어갑니다)</div>
     <pre></pre>
@@ -234,21 +237,21 @@
     <div class="diff" style="display:none"></div>
     <button class="bigcopy" type="button">📋 프롬프트 복사</button>
   </div>
-<h3>⭐ 워드 파일로 저장하기</h3>
-<div class="box"><button class="copy" type="button">복사</button><pre>위 30일 Action Plan을 워드 파일(.docx)로 내려받을 수 있게 바로 만들어줘.
-- 문서 창에서 내가 고친 부분이 있으면 고친 그대로, 고치지 않았으면 지금 내용 그대로 쓴다
-- 다시 묻지 말고 바로 파일을 만든다
-- 내용은 바꾸지 않는다
-- A4 한 장</pre></div><div class="pastebox"><h4>📥 30일 Action Plan 붙여넣기 (선택)</h4><p class="sub" style="margin:0 0 6px">붙여넣으면 [내 기록]에 남습니다.</p>
+<h3>💾 내 Action Plan 워드로 저장하기</h3><div class="steps"><div>ChatGPT 답 아래 <b>복사 아이콘</b>을 누릅니다</div><div>아래 칸에 붙여넣습니다 (Ctrl + V)</div><div><b>[📄 워드로 저장]</b>을 누르면 워드 파일이 내려받아집니다. 팀원과 공유하고 패들렛에도 올립니다</div></div><div class="pastebox"><h4>📥 30일 Action Plan 붙여넣기</h4><p class="sub" style="margin:0 0 6px">붙여넣은 내용이 워드 파일과 [내 기록]에 들어갑니다.</p>
 <textarea class="paste" id="paste-p3" placeholder="ChatGPT 답변 아래 복사 아이콘을 누른 뒤 여기에 Ctrl + V"></textarea>
-<div id="pastemsg-p3"></div></div><div class="note">AI는 계획을 정리하고, <b>무엇을 할지는 내가</b> 고릅니다. 30일 뒤에 이 계획을 다시 열어 보세요.</div><div class="pager"><a class="btn ghost" href="#p2">← 실습 2 코칭 질문</a><a class="btn" href="#record">내 기록 →</a></div></section></div><div class="page" id="record"><section><h2>내 기록</h2>
+<div class="d1load"><button class="mini" type="button" id="plan-word">📄 워드로 저장</button><a class="mini" href="https://padlet.com/qkdtjdus/_ai_driven-s025x6jkymcsp4bl17jg" target="_blank" rel="noopener">📌 패들렛 열기 ↗</a></div><div id="pastemsg-p3"></div></div>
+<details class="more"><summary>ChatGPT에게 워드 파일을 바로 만들게 하려면</summary>
+<div class="box"><button class="copy" type="button">복사</button><pre>위 30일 Action Plan을 워드 파일(.docx)로 내려받을 수 있게 바로 만들어줘.
+- 내용은 바꾸지 않는다
+- 다시 묻지 말고 바로 파일을 만든다
+- A4 한 장</pre></div></details><div class="note">AI는 계획을 정리하고, <b>무엇을 할지는 내가</b> 고릅니다. 30일 뒤에 이 계획을 다시 열어 보세요.</div><div class="pager"><a class="btn ghost" href="#p2">← 실습 2 코칭 질문</a><a class="btn" href="#record">내 기록 →</a></div></section></div><div class="page" id="record"><section><h2>내 기록</h2>
   <p class="sub">30일 Action Plan, AI가 준 질문, 단계별 프롬프트가 남습니다. 이 컴퓨터의 이 브라우저에만 저장됩니다.</p>
   <div class="warn">여러 사람이 함께 쓰는 PC라면 수업이 끝날 때 <b>[기록 지우기]</b>를 눌러 주세요. 보관하려면 먼저 <b>[기록 인쇄]</b>를 누릅니다.</div>
-  <div class="tools"><button class="mini" id="rec-print" type="button">🖨 기록 인쇄</button><button class="mini" id="rec-copy" type="button">기록 전체 복사</button><button class="mini" id="rec-clear" type="button">기록 지우기</button></div>
+  <div class="tools"><button class="mini" id="rec-print" type="button">🖨 기록 인쇄</button><button class="mini" id="rec-word" type="button">📄 워드로 저장</button><button class="mini" id="rec-copy" type="button">기록 전체 복사</button><button class="mini" id="rec-clear" type="button">기록 지우기</button></div>
   <div id="rec-list"></div><div class="pager"><a class="btn ghost" href="#start">← 처음으로</a><span></span></div></section></div></div>
 <footer>직책자 AI-Driven 리더십 강화 교육 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다</footer>
 <script>
-const CFG = {"day": "d5v1", "steps": [{"id": "p1", "name": "1 사실과 해석", "fields": [{"key": "team", "type": "radio", "label": "② 우리 직무 고르기", "hint": "직무를 고르면 상황 카드가 나옵니다", "options": [{"v": "상품기획(MD)", "label": "상품기획(MD)", "desc": "상품총괄팀, 생활팀, 패션팀, 문화팀, 신선식품팀, 가공식품팀, 건강뷰티팀"}, {"v": "모바일상품.모바일운영", "label": "모바일상품.모바일운영", "desc": "모바일상품팀, 모바일운영팀"}, {"v": "방송기획.제작.공영라방", "label": "방송기획.제작.공영라방", "desc": "방송기획팀, 편성팀, 방송제작1팀, 방송제작2팀, 방송제작3팀, 방송기술팀, 공영라방팀"}, {"v": "CS.CX", "label": "CS.CX", "desc": "고객만족팀, CX팀"}, {"v": "경영기획.재무.전략", "label": "경영기획.재무.전략", "desc": "기획조정팀, 채널전략팀, 성과관리팀, 법무팀, 경영관리팀"}, {"v": "마케팅.홍보.브랜드", "label": "마케팅.홍보.브랜드", "desc": "마케팅팀, 홍보브랜드팀"}, {"v": "방송심의", "label": "방송심의", "desc": "방송심의팀"}, {"v": "IT.AX", "label": "IT.AX", "desc": "AX추진단, 정보전략팀, 정보운영팀, 정보보안팀"}, {"v": "디자인.영상", "label": "디자인.영상", "desc": "영상아트팀, 영상제작팀"}, {"v": "ESG.정책.대외협력", "label": "ESG.정책.대외협력", "desc": "정책개발팀, ESG경영팀, 대외협력팀"}, {"v": "인사.교육.총무안전", "label": "인사.교육.총무안전", "desc": "인재육성팀, 총무안전팀"}, {"v": "품질.물류", "label": "품질.물류", "desc": "품질혁신팀, 물류혁신팀"}, {"v": "전사.본부 총괄", "label": "전사.본부 총괄", "desc": "대표이사, 본부장, 실장 (여러 팀 총괄)"}, {"v": "그 밖의 부서", "label": "그 밖의 부서", "desc": "목록에 없으면 부서 이름을 직접 씁니다"}], "empty": "[직무 선택 전]"}, {"key": "card", "type": "calc", "fn": "cardText", "empty": "[상황 카드 선택 전]"}], "template": "나는 공영홈쇼핑 {p1.team} 직책자다. 아래는 팀원 한 명의 상황을 대시보드와 보고에서 본 것이다. (교육용 가상 상황. 실명과 평가 정보는 없다)\n상황: {card}\n\n아래 세 가지로 나눠 정리해줘.\n1. 이 정보로 알 수 있는 사실\n2. 이 정보만으로는 알 수 없는 것\n3. 팀원에게 확인할 질문 3개 (상황을 여는 질문. 추궁하거나 원인을 단정하지 않는 말투)\n\n[필수 조건]\n- 팀원을 평가하거나 원인을 단정하지 않는다\n- 표 없이 항목마다 한 줄로 짧게"}, {"id": "p2", "name": "2 코칭 질문", "fields": [{"key": "goal", "type": "radio", "label": "① 대화 목적", "empty": "[목적 선택 전]", "wide": true, "options": [{"v": "사정 듣기", "label": "사정 듣기 (무슨 일이 있었는지)", "value": "사정 듣기. 무슨 일이 있었는지 팀원이 편하게 말하게 하는 것"}, {"v": "지원 찾기", "label": "지원 찾기 (내가 도울 일)", "value": "지원 찾기. 직책자인 내가 무엇을 도우면 되는지 찾는 것"}, {"v": "다음 행동 합의", "label": "다음 행동 합의 (언제 무엇을)", "value": "다음 행동 합의. 다음 2주 동안 무엇을 할지 함께 정하는 것"}]}, {"key": "worry", "type": "text", "label": "② 내가 걱정하는 점 한 줄", "hint": "선택. 이름과 평가 내용은 쓰지 않습니다", "placeholder": "예: 내가 질책하는 것처럼 들릴까 걱정된다"}], "template": "같은 상황으로 팀원과 1:1 대화를 준비한다.\n대화 목적: {goal}[[\n내가 걱정하는 점: {worry}]]\n\n아래를 만들어줘.\n1. 열린 질문 5개 (상황을 묻고 결론을 깔지 않는 질문. 한 문장씩, 물음표로 끝나게)\n2. 피드백 문장 2개 (화면의 사실과 내 해석을 나눠서 말하는 문장)\n3. 피하면 좋은 말 2개와 그 이유\n\n[필수 조건]\n- 팀원을 평가하지 말고 질문과 문장만 만든다\n- 직책자가 실제로 말할 수 있는 짧은 말투로"}, {"id": "p3", "name": "3 30일 Action Plan", "fields": [{"key": "task", "type": "radio", "label": "① 시범 업무 1개", "hint": "DAY 1에서 ① 또는 ②로 분류한 업무 중에서 고릅니다. ③ 업무는 고르지 않습니다", "wide": true, "fromTasks": true, "orText": "p3.taskx", "empty": "[시범 업무 선택 전]"}, {"key": "taskx", "type": "text", "label": "시범 업무 직접 쓰기", "hint": "선택. 쓰면 위 선택 대신 들어갑니다", "placeholder": "예: 주간 실적 보고 초안 만들기"}, {"key": "metric", "type": "radio", "label": "② 볼 지표 1개", "fromMetrics": true, "wide": true, "hint": "시범 업무의 변화를 직접 볼 수 있는 지표를 먼저 고릅니다 (앞의 2개). 부서 성과 지표는 AI 말고도 다른 요인이 움직입니다", "orText": "p3.metricx", "empty": "[지표 선택 전]"}, {"key": "metricx", "type": "text", "label": "지표 직접 쓰기", "hint": "선택", "placeholder": "예: 방송 후 재주문율"}, {"key": "qs", "type": "check", "label": "③ 1:1 대화에서 쓸 질문 2개", "hint": "2단계 결과를 붙여넣으면 질문이 나타납니다", "max": 2, "wide": true, "fromQs": true, "orText": "p3.qsx", "join": " / ", "empty": "[질문 선택 전]"}, {"key": "qsx", "type": "text", "label": "질문 직접 쓰기", "hint": "선택. 쓰면 위 선택 대신 들어갑니다", "placeholder": "예: 요즘 일하면서 제일 시간이 드는 부분이 어디예요?"}, {"key": "rule", "type": "radio", "label": "④ DAY 1에서 정한 우리 팀 원칙 1개", "hint": "DAY 1 결과를 붙여넣으면 그 원칙이 맨 위에 나옵니다", "wide": true, "fromRules": true, "orText": "p3.rulex"}, {"key": "rulex", "type": "text", "label": "원칙 직접 쓰기", "hint": "선택. 쓰면 위 선택 대신 들어갑니다", "placeholder": "예: 고객정보와 내부 숫자는 AI에 넣지 않는다"}], "template": "우리 팀 AI 활용 30일 Action Plan을 만들어줘.\n우리 팀: {p1.team}\n시범 업무: {task}\n볼 지표: {metric} (숫자는 넣지 않았다)\n1:1 대화에서 쓸 질문: {qs}[[\nDAY 1에서 정한 우리 팀 원칙: {rule}]]\n\n형식:\n1) 30일 목표 한 줄\n2) 4주 계획 표 (주 | 할 일 | 확인할 것). 한 주에 한 가지만\n3) 팀원에게 알릴 말 3줄\n4) 30일 뒤 돌아볼 질문 3개\n\n[필수 조건]\n- 실명과 내부 숫자는 쓰지 않는다\n- A4 한 장 분량"}], "sort": {"fact": [{"t": "eTV 전용상품 판로지원액은 목표의 88%다", "a": "사실", "why": "화면의 숫자 그대로입니다 (10,560 ÷ 12,000)."}, {"t": "eTV 전용상품 판로지원액이 전년보다 5.7% 줄었다", "a": "사실", "why": "전년 실적과 비교해 계산한 값입니다. (10,560 ÷ 11,200 − 1) × 100 = -5.7%"}, {"t": "eTV 전용상품의 경쟁력이 떨어졌다", "a": "해석", "why": "숫자에는 이유가 없습니다. 이유는 물어봐야 압니다."}, {"t": "음료·차 상품군 비고에 '신제품 출시 지연'이 적혀 있다", "a": "사실", "why": "적혀 있다는 것까지가 사실입니다."}, {"t": "음료·차 실적이 낮은 건 신제품 출시 지연 때문이다", "a": "해석", "why": "원인 중 하나일 수 있지만 전부인지는 모릅니다."}, {"t": "선물세트 담당 파트는 할인을 과하게 했다", "a": "해석", "why": "판로지원액 134.9%와 공헌이익 52%는 사실입니다. 할인 때문인지는 방송 추가 과정을 들어 봐야 압니다. 할인율, 배송비, 상품 구성 등 공헌이익에 영향을 준 요인은 확인이 필요합니다."}]}};
+const CFG = {"day": "d5v2", "steps": [{"id": "p1", "name": "1 사실과 해석", "fields": [{"key": "team", "type": "radio", "label": "② 우리 직무 고르기", "hint": "직무를 고르면 상황 카드가 나옵니다", "options": [{"v": "상품기획(MD)", "label": "상품기획(MD)", "desc": "상품총괄팀, 생활팀, 패션팀, 문화팀, 신선식품팀, 가공식품팀, 건강뷰티팀"}, {"v": "모바일상품.모바일운영", "label": "모바일상품.모바일운영", "desc": "모바일상품팀, 모바일운영팀"}, {"v": "방송기획.제작.공영라방", "label": "방송기획.제작.공영라방", "desc": "방송기획팀, 편성팀, 방송제작1팀, 방송제작2팀, 방송제작3팀, 방송기술팀, 공영라방팀"}, {"v": "CS.CX", "label": "CS.CX", "desc": "고객만족팀, CX팀"}, {"v": "경영기획.재무.전략", "label": "경영기획.재무.전략", "desc": "기획조정팀, 채널전략팀, 성과관리팀, 법무팀, 경영관리팀"}, {"v": "마케팅.홍보.브랜드", "label": "마케팅.홍보.브랜드", "desc": "마케팅팀, 홍보브랜드팀"}, {"v": "방송심의", "label": "방송심의", "desc": "방송심의팀"}, {"v": "IT.AX", "label": "IT.AX", "desc": "AX추진단, 정보전략팀, 정보운영팀, 정보보안팀"}, {"v": "디자인.영상", "label": "디자인.영상", "desc": "영상아트팀, 영상제작팀"}, {"v": "ESG.정책.대외협력", "label": "ESG.정책.대외협력", "desc": "정책개발팀, ESG경영팀, 대외협력팀"}, {"v": "인사.교육.총무안전", "label": "인사.교육.총무안전", "desc": "인재육성팀, 총무안전팀"}, {"v": "품질.물류", "label": "품질.물류", "desc": "품질혁신팀, 물류혁신팀"}, {"v": "전사.본부 총괄", "label": "전사.본부 총괄", "desc": "대표이사, 본부장, 실장 (여러 팀 총괄)"}, {"v": "그 밖의 부서", "label": "그 밖의 부서", "desc": "목록에 없으면 부서 이름을 직접 씁니다"}], "empty": "[직무 선택 전]"}, {"key": "card", "type": "calc", "fn": "cardText", "empty": "[상황 카드 선택 전]"}], "template": "나는 공영홈쇼핑 {p1.team} 직책자다. 아래는 팀원 한 명의 상황을 대시보드와 보고에서 본 것이다. (교육용 가상 상황. 실명과 평가 정보는 없다)\n상황: {card}\n\n아래 세 가지로 나눠 정리해줘.\n1. 이 정보로 알 수 있는 사실\n2. 이 정보만으로는 알 수 없는 것\n3. 팀원에게 확인할 질문 3개 (상황을 여는 질문. 추궁하거나 원인을 단정하지 않는 말투)\n\n[필수 조건]\n- 팀원을 평가하거나 원인을 단정하지 않는다\n- 표 없이 항목마다 한 줄로 짧게"}, {"id": "p2", "name": "2 코칭 질문", "fields": [{"key": "goal", "type": "radio", "label": "① 대화 목적", "empty": "[목적 선택 전]", "wide": true, "options": [{"v": "사정 듣기", "label": "사정 듣기 (무슨 일이 있었는지)", "value": "사정 듣기. 무슨 일이 있었는지 팀원이 편하게 말하게 하는 것"}, {"v": "지원 찾기", "label": "지원 찾기 (내가 도울 일)", "value": "지원 찾기. 직책자인 내가 무엇을 도우면 되는지 찾는 것"}, {"v": "다음 행동 합의", "label": "다음 행동 합의 (언제 무엇을)", "value": "다음 행동 합의. 다음 2주 동안 무엇을 할지 함께 정하는 것"}]}, {"key": "worry", "type": "text", "label": "② 내가 걱정하는 점 한 줄", "hint": "선택. 이름과 평가 내용은 쓰지 않습니다", "placeholder": "예: 내가 질책하는 것처럼 들릴까 걱정된다"}], "template": "같은 상황으로 팀원과 1:1 대화를 준비한다.\n대화 목적: {goal}[[\n내가 걱정하는 점: {worry}]]\n\n아래를 만들어줘.\n1. 열린 질문 5개 (상황을 묻고 결론을 깔지 않는 질문. 한 문장씩, 물음표로 끝나게)\n2. 피드백 문장 2개 (화면의 사실과 내 해석을 나눠서 말하는 문장)\n3. 피하면 좋은 말 2개와 그 이유\n\n[필수 조건]\n- 팀원을 평가하지 말고 질문과 문장만 만든다\n- 직책자가 실제로 말할 수 있는 짧은 말투로"}, {"id": "p3", "name": "3 30일 Action Plan", "fields": [{"key": "task", "type": "radio", "label": "① 시범 업무 1개", "hint": "DAY 1에서 ① 또는 ②로 분류한 업무 중에서 고릅니다. ③ 업무는 고르지 않습니다", "wide": true, "fromTasks": true, "orText": "p3.taskx", "empty": "[시범 업무 선택 전]"}, {"key": "taskx", "type": "text", "label": "시범 업무 직접 쓰기", "hint": "선택. 쓰면 위 선택 대신 들어갑니다", "placeholder": "예: 주간 실적 보고 초안 만들기"}, {"key": "metric", "type": "radio", "label": "② 볼 지표 1개", "fromMetrics": true, "wide": true, "hint": "시범 업무의 변화를 직접 볼 수 있는 지표를 먼저 고릅니다 (앞의 2개). 부서 성과 지표는 AI 말고도 다른 요인이 움직입니다", "orText": "p3.metricx", "empty": "[지표 선택 전]"}, {"key": "metricx", "type": "text", "label": "지표 직접 쓰기", "hint": "선택", "placeholder": "예: 방송 후 재주문율"}, {"key": "qs", "type": "check", "label": "③ 시범 운영 중 팀원에게 물을 질문 2개", "hint": "실습 2에서 연습한 열린 질문입니다. 30일 동안 1:1에서 씁니다", "max": 2, "wide": true, "options": [{"v": "써 보니 어디서 시간이 줄고 어디서 늘었어요?", "label": "써 보니 어디서 시간이 줄고 어디서 늘었어요?"}, {"v": "AI 초안에서 다시 확인하거나 고친 부분이 있었어요?", "label": "AI 초안에서 다시 확인하거나 고친 부분이 있었어요?"}, {"v": "쓰면서 불편하거나 걱정되는 점이 있었어요?", "label": "쓰면서 불편하거나 걱정되는 점이 있었어요?"}, {"v": "이 업무에 AI를 계속 쓰려면 무엇이 바뀌면 좋을까요?", "label": "이 업무에 AI를 계속 쓰려면 무엇이 바뀌면 좋을까요?"}, {"v": "내가 도와줄 일이 있다면 무엇일까요?", "label": "내가 도와줄 일이 있다면 무엇일까요?"}], "orText": "p3.qsx", "join": " / ", "empty": "[질문 선택 전]"}, {"key": "qsx", "type": "text", "label": "질문 직접 쓰기", "hint": "선택. 쓰면 위 선택 대신 들어갑니다", "placeholder": "예: 요즘 일하면서 제일 시간이 드는 부분이 어디예요?"}, {"key": "rule", "type": "radio", "label": "④ DAY 1에서 정한 우리 팀 원칙 1개", "hint": "DAY 1 결과를 붙여넣으면 그 원칙이 맨 위에 나옵니다", "wide": true, "fromRules": true, "orText": "p3.rulex"}, {"key": "rulex", "type": "text", "label": "원칙 직접 쓰기", "hint": "선택. 쓰면 위 선택 대신 들어갑니다", "placeholder": "예: 고객정보와 내부 숫자는 AI에 넣지 않는다"}], "template": "우리 팀 AI 활용 30일 Action Plan을 만들어줘.\n우리 팀: {p1.team}\n시범 업무: {task}\n볼 지표: {metric} (숫자는 넣지 않았다)\n시범 운영 중 팀원에게 물을 질문: {qs}[[\nDAY 1에서 정한 우리 팀 원칙: {rule}]]\n\n형식:\n1) 30일 목표 한 줄\n2) 4주 계획 표 (주 | 할 일 | 확인할 것). 한 주에 한 가지만\n3) 팀원에게 알릴 말 3줄\n4) 30일 뒤 돌아볼 질문 3개\n\n[필수 조건]\n- 4주 중 한 주는 위 질문으로 팀원과 1:1을 하는 주로 잡는다\n- 실명과 내부 숫자는 쓰지 않는다\n- A4 한 장 분량"}], "sort": {"fact": [{"t": "eTV 전용상품 판로지원액은 목표의 88%다", "a": "사실", "why": "화면의 숫자 그대로입니다 (10,560 ÷ 12,000)."}, {"t": "eTV 전용상품 판로지원액이 전년보다 5.7% 줄었다", "a": "사실", "why": "전년 실적과 비교해 계산한 값입니다. (10,560 ÷ 11,200 − 1) × 100 = -5.7%"}, {"t": "eTV 전용상품의 경쟁력이 떨어졌다", "a": "해석", "why": "숫자에는 이유가 없습니다. 이유는 물어봐야 압니다."}, {"t": "음료·차 상품군 비고에 '신제품 출시 지연'이 적혀 있다", "a": "사실", "why": "적혀 있다는 것까지가 사실입니다."}, {"t": "음료·차 실적이 낮은 건 신제품 출시 지연 때문이다", "a": "해석", "why": "원인 중 하나일 수 있지만 전부인지는 모릅니다."}, {"t": "선물세트 담당 파트는 할인을 과하게 했다", "a": "해석", "why": "판로지원액 134.9%와 공헌이익 52%는 사실입니다. 할인 때문인지는 방송 추가 과정을 들어 봐야 압니다. 할인율, 배송비, 상품 구성 등 공헌이익에 영향을 준 요인은 확인이 필요합니다."}]}};
 const KEY = 'aiclass_leader_' + CFG.day;
 let S = {sel:{}, txt:{}, edit:{}, rec:{}};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
@@ -282,6 +285,8 @@ function renderFields(step){
       box.appendChild(inp);
     } else {
       const wrap = document.createElement('div'); wrap.className = 'chips';
+      const valid = optionsOf(step, f).filter(o => !o.disabled && o.v).map(o => o.v);
+      if (S.sel[id] && valid.length) { const kept = S.sel[id].filter(v => valid.includes(v)); if (kept.length !== S.sel[id].length) { S.sel[id] = kept; save(); } }
       const cur = S.sel[id] || (f.default ? [].concat(f.default) : []);
       if (!S.sel[id] && f.default) S.sel[id] = cur;
       optionsOf(step, f).forEach(o => {
@@ -290,7 +295,7 @@ function renderFields(step){
         b.innerHTML = esc(o.label) + (o.desc ? '<span class="d">' + esc(o.desc) + '</span>' : '');
         if (o.gray) { b.style.opacity = .5; } if (o.disabled) { b.disabled = true; b.style.opacity = .6; }
         b.addEventListener('click', () => {
-          let arr = S.sel[id] || [];
+          let arr = (S.sel[id] || []).filter(v => !valid.length || valid.includes(v));
           if (f.type === 'radio') arr = arr.includes(o.v) ? [] : [o.v];
           else if (arr.includes(o.v)) arr = arr.filter(x => x !== o.v);
           else { if (f.max && arr.length >= f.max) { alert('최대 ' + f.max + '개까지 고를 수 있습니다.'); return; } arr = arr.concat(o.v); }
@@ -395,6 +400,30 @@ function renderRecord(){
       '<div class="k" style="margin-top:6px">최종 프롬프트</div><pre>' + esc(r.final) + '</pre></div>'; }).join('');
 }
 
+function mdEsc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function mdInline(s){ return mdEsc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '$1'); }
+function mdToHtml(text){
+  const lines = String(text || '').replace(/\r/g, '').split('\n'); let out = [], tbl = null, list = null;
+  const flushT = () => { if (tbl) { out.push('<table border="1" cellpadding="5" cellspacing="0">' + tbl.map((r, i) => '<tr>' + r.map(c => (i === 0 ? '<th>' : '<td>') + mdInline(c) + (i === 0 ? '</th>' : '</td>')).join('') + '</tr>').join('') + '</table>'); tbl = null; } };
+  const flushL = () => { if (list) { out.push('<ul>' + list.map(x => '<li>' + mdInline(x) + '</li>').join('') + '</ul>'); list = null; } };
+  lines.forEach(raw => { const l = raw.trim();
+    const cells = l.includes('|') ? l.replace(/^\||\|$/g, '').split('|').map(x => x.trim()) : (l.includes('\t') ? l.split('\t').map(x => x.trim()) : null);
+    if (cells && cells.length >= 2) { flushL(); if (cells.every(x => /^:?-{2,}:?$/.test(x) || x === '')) return; (tbl = tbl || []).push(cells); return; }
+    flushT();
+    if (!l) { flushL(); return; }
+    if (/^-{3,}$/.test(l)) { flushL(); return; }
+    const h = l.match(/^(#{1,6})\s+(.*)$/); if (h) { flushL(); const n = Math.min(4, h[1].length + 1); out.push('<h' + n + '>' + mdInline(h[2]) + '</h' + n + '>'); return; }
+    const li = l.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/); if (li && !/^\d+\)\s/.test(l)) { (list = list || []).push(li[1]); return; }
+    flushL(); out.push('<p>' + mdInline(l) + '</p>'); });
+  flushT(); flushL(); return out.join('');
+}
+function saveWord(title, bodyHtml, fname){
+  const doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + mdEsc(title) + '</title>' +
+    '<style>body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:11pt;line-height:1.5} h1{font-size:16pt;margin:0 0 10pt} h2,h3{font-size:13pt;margin:12pt 0 4pt} h4{font-size:11.5pt;margin:12pt 0 4pt;color:#3b2f7a} table{border-collapse:collapse;margin:6pt 0} th,td{border:1px solid #999;padding:4pt 6pt;font-size:10pt;vertical-align:top} th{background:#eee} .k{font-weight:bold;margin-top:6pt} del{color:#888}</style></head><body>' + (/^\s*<h[1-3]/.test(bodyHtml) ? '' : '<h1>' + mdEsc(title) + '</h1>') + bodyHtml + '</body></html>';
+  const blob = new Blob(['﻿', doc], {type: 'application/msword'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
 function copyText(text, btn){
   const label = btn.textContent;
   const done = () => { btn.textContent = '복사됨! ChatGPT 입력창에 붙여넣으세요 (Ctrl + V)'; btn.classList.add('done');
@@ -436,6 +465,13 @@ function init(){
   renderSort(); renderRecord();
   const rp = document.getElementById('rec-print'); if (rp) rp.addEventListener('click', () => window.print());
   const rc = document.getElementById('rec-copy'); if (rc) rc.addEventListener('click', e => copyText(document.getElementById('rec-list').innerText, e.currentTarget));
+  const rw = document.getElementById('rec-word'); if (rw) rw.addEventListener('click', () => {
+    const src = document.getElementById('rec-list'); if (!src) return;
+    const c = src.cloneNode(true); const ex = document.getElementById('rec-extra'); if (ex && !src.contains(ex)) c.appendChild(ex.cloneNode(true)); c.querySelectorAll('button, input, textarea, script, p.empty').forEach(x => x.remove());
+    if (!c.textContent.trim()) { alert('아직 저장할 기록이 없습니다. 실습에서 [프롬프트 복사]를 누르거나 답을 붙여넣으면 기록이 생깁니다.'); return; }
+    c.querySelectorAll('pre, .gptfinal').forEach(pr => { const d = document.createElement('div'); d.innerHTML = mdToHtml(pr.textContent); pr.replaceWith(d); });
+    saveWord(document.title.replace(/\s*\(강사용\)/, '') + ' | 내 기록', c.innerHTML, (document.title.split('|')[0].trim().replace(/\s+/g, '') || 'AI') + '_내기록.doc');
+  });
   const rx = document.getElementById('rec-clear'); if (rx) rx.addEventListener('click', () => { if (confirm('이 페이지에서 고른 것과 기록을 모두 지울까요?')) { S = {sel:{}, txt:{}, edit:{}, rec:{}, pa:{}}; save(); location.reload(); } });
 }
 
@@ -494,33 +530,74 @@ function d1Tasks(){
   const cands = [];
   parseTables(S.pa.d1).forEach(t => { if (t.length < 2) return; const h = t[0];
     const ti = h.findIndex(x => /업무/.test(x) && !/분류/.test(x));
-    let ci = h.findIndex(x => /최종/.test(x) && /분류/.test(x)); const fin = ci >= 0; if (ci < 0) ci = h.findIndex(x => /분류/.test(x));
+    let ci = h.findIndex(x => /최종/.test(x) && /분류/.test(x)); if (ci < 0) ci = h.findIndex(x => /^내 최종$/.test(x)); const fin = ci >= 0; if (ci < 0) ci = h.findIndex(x => /분류/.test(x));
     if (ti < 0 || ci < 0) return;
     const rows = t.slice(1).filter(r => r[ti] && !(/업무/.test(r[ti]) && /분류/.test(r[ci]||'')) && !CLS.test(r[ti]));
     if (rows.length) cands.push({fin, rows, ti, ci}); });
   if (cands.length) { const c = cands.filter(x => x.fin).pop() || cands[cands.length - 1];
     found = c.rows.filter(r => keep(r[c.ci]||'')).map(r => r[c.ti]); }
-  // 2) 줄: "- 업무: ② ..." (DAY 1 기록, 실습 4 프롬프트)
-  if (!found.length) unesc(S.pa.d1).split(/\r?\n/).forEach(l => {
+  // 2) 구역: '① 업무', '② 업무' 제목 아래의 표와 목록 (ChatGPT 결과, 워드에서 복사한 글)
+  const tableFound = found.length > 0;
+  if (!tableFound) found = d1BySection();
+  // 3) 줄: "- 업무: ② ..." (DAY 1 기록, 실습 4 프롬프트)
+  if (!tableFound) unesc(S.pa.d1).split(/\r?\n/).forEach(l => {
     const m = l.replace(/\*\*/g,'').match(/^\s*(?:[-*•]\s*)?([^:：|]{2,60}?)\s*[:：]\s*(①|②|③)/);
     if (m && /①|②/.test(m[2])) found.push(m[1].trim()); });
-  return found.map(x => x.replace(/^\d+[.)]\s*/, '').trim()).filter((x, i, a) => x && a.indexOf(x) === i);
+  return found.map(x => x.replace(/^\d+[.)]\s*/, '').trim()).filter(x => x.length >= 4 && /[가-힣]/.test(x) && !/^\d/.test(x)).filter((x, i, a) => a.indexOf(x) === i);
+}
+function d1BySection(){
+  const out = []; let sec = null, hdr = null;
+  unesc(S.pa.d1).replace(/<br\s*\/?>/gi, ' / ').split(/\r?\n/).forEach(raw => {
+    const l = raw.trim().replace(/\*\*/g, '').replace(/^#{1,6}\s*/, '').trim(); if (!l) return;
+    let cells = null;
+    if (l.includes('|')) { cells = l.split('|').map(x => x.trim()); if (cells[0] === '') cells.shift(); if (cells[cells.length-1] === '') cells.pop(); }
+    else if (l.includes('\t')) cells = l.split('\t').map(x => x.trim());
+    if (cells && cells.length >= 2) {
+      if (cells.every(x => /^:?-{2,}:?$/.test(x) || x === '')) return;
+      if (!hdr) { hdr = cells; return; }
+      if (sec !== '①' && sec !== '②') return;
+      const ti = hdr.findIndex(x => /^업무/.test(x)); const ci = hdr.findIndex(x => /분류/.test(x));
+      if (ci >= 0 && /③|주의/.test(cells[ci] || '')) return;
+      const v = (ti >= 0 ? cells[ti] : cells[0]) || '';
+      if (v && v.length <= 40 && v !== '업무') out.push(v);
+      return;
+    }
+    hdr = null;
+    const s = l.replace(/^(\d+[.)]|[-*•])\s*/, '');
+    if (/^[①②③]/.test(s) && s.length < 80) { sec = s[0]; return; }
+    if (s.length < 45 && /원칙|추가 확인|입력 점검 기준|전하는 말|팀원에게/.test(s)) { sec = null; return; }
+    if (sec !== '①' && sec !== '②') return;
+    const b = l.match(/^(?:[-*•]|\d+[.)])\s*(.+)$/);
+    const c = b ? b[1].replace(/[.。]$/, '').trim() : '';
+    if (c && c.length <= 30 && !/[다요]$/.test(c) && !/[:：]/.test(c)) out.push(c);
+    const q = l.match(/^[‘'"“]([^’'"”]{2,30})[’'"”]\s*(은|는|의)/); if (q) out.push(q[1]);
+  });
+  return out;
 }
 function d1Rules(){
   const secs = []; let cur = null;
   unesc(S.pa.d1).split(/\r?\n/).forEach(raw => { const r = raw.trim(); const l = r.replace(/\*\*/g,'').trim(); if (!l) return;
     const head = /^#{1,6}\s/.test(r) || /^-{3,}$/.test(l) || (/^\*\*[^*]+\*\*[:：]?$/.test(r)) || /^[①②③]\s*(AI 활용 가능|AI를 쓰되|AI 활용 주의|활용 가능|사람 판단|활용 주의)/.test(l.replace(/^(\d+[.)]|[-*•])\s*/, ''))
       || (/^\d+\.\s/.test(l) && l.length < 30 && /원칙|기준|방법|업무별|분류별|전하는|정리/.test(l)) || (/[:：]$/.test(l) && l.length < 30)
-      || /^(전하는|팀원에게)/.test(l) || /^[^-*•\d\s][^:：]{1,12}[:：]/.test(l);
+      || /^(전하는|팀원에게)/.test(l) || /^[^-*•\d\s][^:：]{1,12}[:：]/.test(l)
+      || (/^[①②③]\s*(업무\s*[:：]|AI 활용|AI를 쓰되)/.test(l.replace(/^(\d+[.)]|[-*•])\s*/, '')) && l.length < 80 && !/^[-*•]/.test(l))
+      || (/원칙/.test(l) && l.length < 45 && !/^[-*•]/.test(r) && !/^원칙\s*\d/.test(l) && (!/[다요][.。]?$/.test(l) || /원칙입니다[.。]?$/.test(l)));
     if (head) { cur = (/원칙/.test(l) && !/입력\s*원칙/.test(l)) ? {h: l, items: []} : null; if (cur) secs.push(cur); return; }
     if (!cur) return;
-    let t = l.replace(/^(\d+[.)]|[-*•])\s*/, '').replace(/[.。]\s*$/, '').trim();
-    if (/^[✓△✗]/.test(t) || /^[①②③]\s*(AI 활용 가능|AI를 쓰되|AI 활용 주의)/.test(t) || /^[^:：]{1,12}[:：]/.test(t) || t.length < 6 || t.length > 90 || /\[확인 필요\]|해당 업무 없음/.test(t)) return;
+    if (/\t|\|/.test(raw)) return;
+    const isItem = /^(\d+[.)]|[-*•✓]|원칙\s*\d)/.test(l);
+    const lastI = cur.items.length - 1;
+    if (!isItem && lastI >= 0 && !/[다요오.)”"]$/.test(cur.items[lastI])) { cur.items[lastI] = (cur.items[lastI] + ' ' + l.replace(/[.。]\s*$/, '')).trim(); return; }
+    let t = l.replace(/^(\d+[.)]|[-*•])\s*/, '').replace(/^✓\s+(?=\S.{6,})/, '').replace(/^원칙\s*\d+\s*[.)]?\s*/, '').replace(/[.。]\s*$/, '').trim();
+    if (/^[✓△✗]/.test(t) || /^[①②③]\s*(AI 활용 가능|AI를 쓰되|AI 활용 주의)/.test(t) || /^[^:：]{1,12}[:：]/.test(t) || t.length < 6 || t.length > 90 || /\[확인 필요\][^가-힣]*$|해당 업무 없음/.test(t)) return;
     t = t.replace(/직책자에게 먼저 묻는다/, '나에게 먼저 묻는다');
     if (!cur.items.includes(t)) cur.items.push(t); });
   const good = secs.filter(x => x.items.length);
-  const pick = good.filter(x => /공통|필수|팀/.test(x.h)).pop() || good.pop();
-  return pick ? pick.items.slice(0, 8) : [];
+  const pick = good.filter(x => /공통|필수/.test(x.h)).pop() || good.filter(x => /팀/.test(x.h)).pop() || good.sort((a, b) => b.items.length - a.items.length)[0];
+  if (!pick) return [];
+  return pick.items.map(x => x.replace(/`/g, '').split(/(?<=[다요])\.\s+/)[0].replace(/[.。]\s*$/, '').trim())
+    .filter(x => /(다|요|오)$/.test(x) && !/[①②✓△✗]/.test(x) && !/^(현재|아래|해당 업무|위 )/.test(x) && !/\[확인 필요\]\s*(입니다|이다)$/.test(x))
+    .filter((x, i, a) => a.indexOf(x) === i).slice(0, 8);
 }
 function questions(){
   const lines = unesc(S.pa.p2).split(/\r?\n/);
@@ -536,10 +613,11 @@ function optionsOf(step, f){
   if (f.fromTasks) { let a = d1Tasks(); let gray = false; if (!a.length) { a = (TASKS[team()] || []).filter(x => !/평가/.test(x)); gray = false; }
     if (!a.length) return [{v:'', label:'(DAY 1 분류표를 붙여넣거나 실습 1에서 직무를 고르면 업무가 나타납니다)', disabled:true}];
     return a.map(x => ({v:x, label:x})); }
-  if (f.fromMetrics) { const tk = (S.sel['p3.task'] || [])[0]; const tm = TASK_METRICS[tk] || [];
+  if (f.fromMetrics) { const tk = ((S.txt['p3.taskx'] || '').trim()) || (S.sel['p3.task'] || [])[0] || ''; const nk = s => String(s).replace(/[\s·.ㆍ]/g, ''); const key = Object.keys(TASK_METRICS).find(k => nk(k) === nk(tk));
+    const tm = key ? TASK_METRICS[key] : (tk ? [tk + ' 초안까지 걸린 시간', tk + ' 결과물을 다시 고친 횟수'] : []);
     const dm = DEPT_METRICS[team()] || ['우리 팀 달성률'];
     return tm.map(x => ({v:x, label:'시범 업무 | ' + x, value:x})).concat(dm.filter(x => !tm.includes(x)).map(x => ({v:x, label:'우리 부서 | ' + x, value:x}))); }
-  if (f.fromRules) { const a = d1Rules(); const rest = D1RULES.filter(x => !a.includes(x));
+  if (f.fromRules) { const a = d1Rules(); const rk = s => String(s).replace(/[\s.]/g, '').slice(0, 12); const rest = D1RULES.filter(x => !a.some(y => rk(y) === rk(x)));
     return a.map(x => ({v:x, label:'DAY 1 결과 | ' + x, value:x})).concat(rest.map(x => ({v:x, label:x}))); }
   if (f.fromQs) { const q = questions(); if (!q.length) return [{v:'', label:'(2단계 AI 답을 붙여넣으면 질문이 여기에 나타납니다)', disabled:true}]; return q.map(x => ({v:x, label:x})); }
   return f.options || [];
@@ -548,8 +626,8 @@ function bindPaste(){
   [['p1','p1'],['p2','p2'],['d1','d1'],['p3','p3r']].forEach(([id, k]) => { const ta = document.getElementById('paste-' + id); if (!ta) return;
     ta.value = S.pa[k] || '';
     ta.addEventListener('input', () => { S.pa[k] = ta.value; save(); const m = document.getElementById('pastemsg-' + id);
-      if (id === 'p2') { const n = questions().length; if (m) m.innerHTML = n ? '<div class="note">질문 ' + n + '개를 찾았습니다. 실습 3에서 2개를 고르세요.</div>' : ''; }
-      if (id === 'd1') { const n = d1Tasks().length; if (m) m.innerHTML = n ? '<div class="note">① ② 업무 ' + n + '개를 찾았습니다. 아래에서 시범 업무를 고르세요.</div>' : '<div class="warn">업무 표를 찾지 못했습니다. 아래 업무 카드에서 DAY 1에 ① 또는 ②로 분류한 업무를 고르세요.</div>'; }
+      if (id === 'p2') { const n = questions().length; if (m) m.innerHTML = ta.value.trim() ? '<div class="note">[내 기록]에 남았습니다.</div>' : ''; }
+      if (id === 'd1') { const n = d1Tasks().length; const nr = d1Rules().length; if (m) m.innerHTML = n ? '<div class="note">① ② 업무 ' + n + '개' + (nr ? ', 우리 팀 원칙 ' + nr + '개' : '') + '를 찾았습니다. 아래에서 시범 업무와 원칙을 고르세요.</div>' : '<div class="warn">붙여넣은 글에서 업무를 찾지 못했습니다. 아래 업무 카드에서 1일차에 ① 또는 ②로 나눈 업무와 비슷한 것을 고르거나 직접 쓰세요.' + (nr ? ' 원칙 ' + nr + '개는 찾았습니다.' : '') + '</div>'; }
       if (id === 'p1' || id === 'p3') { if (m) m.innerHTML = ta.value.trim() ? '<div class="note">[내 기록]에 남았습니다.</div>' : ''; }
       instrAuto(); const s3 = CFG.steps.find(s => s.id === 'p3'); renderFields(s3); renderPreview(s3); renderRecExtra(); }); });
 }
@@ -571,7 +649,71 @@ function bindBoxCopy(){
     if (b.id === 'copy-role') { const t = rolePrompt(); if (!t) { alert('실습 1에서 직무를 먼저 고르세요.'); return; } copyText(t, e.currentTarget); return; }
     copyText(b.parentElement.querySelector('pre').innerText, e.currentTarget); }));
 }
-function extraInit(){ instrAuto(); bindBoxCopy(); bindPaste(); renderCard(); renderRecExtra(); window.addEventListener('hashchange', () => show()); }
+function extraInit(){ const dl = document.getElementById('d1load'); if (dl) dl.addEventListener('click', () => loadD1(false)); if (dl && !(S.pa.d1 || '').trim()) setTimeout(() => loadD1(true), 600); instrAuto(); bindBoxCopy(); bindPaste(); p3PresetInit(); planWordInit(); renderCard(); renderRecExtra(); window.addEventListener('hashchange', () => show()); }
+
+function loadD1(quiet){
+  const msg = document.getElementById('d1loadmsg');
+  if (!quiet) msg.innerHTML = '<div class="note">1일차 기록을 찾는 중입니다…</div>';
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;left:-10000px;top:0;width:1200px;height:900px;border:0';
+  f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  let done = false;
+  const fail = t => { if (done) return; done = true; if (!quiet) msg.innerHTML = '<div class="warn">' + t + '</div>'; f.remove(); };
+  const timer = setTimeout(() => fail('1일차 페이지를 열지 못했습니다. [1일차 내 기록 열기]에서 [기록 전체 복사]를 눌러 붙여넣어 주세요.'), 8000);
+  f.onload = () => { clearTimeout(timer); setTimeout(() => {
+    try {
+      const w = f.contentWindow, d = f.contentDocument;
+      if (w.show) w.show('record');
+      const r = d.getElementById('rec-list'); const txt = r ? r.innerText.trim() : '';
+      if (!txt || /아직 기록이 없습니다/.test(txt)) return fail('이 PC에는 1일차 기록이 남아 있지 않습니다. 저장해 둔 워드 파일 내용을 붙여넣거나, 아래 업무 카드에서 고르세요.');
+      const ta = document.getElementById('paste-d1'); ta.value = txt; ta.dispatchEvent(new Event('input', {bubbles: true}));
+      done = true; msg.innerHTML = '<div class="note">' + (quiet ? '이 PC에 남아 있던 1일차 기록을 자동으로 불러왔습니다.' : '1일차 기록을 불러왔습니다.') + '</div>'; f.remove();
+    } catch (e) { fail('1일차 기록을 읽지 못했습니다. [1일차 내 기록 열기]에서 [기록 전체 복사]를 눌러 붙여넣어 주세요.'); }
+  }, 400); };
+  f.src = 'day1.html#record';
+  document.body.appendChild(f);
+}
+
+const P3PRESETS = [
+ {name:'MD | 주간 실적 보고', team:'상품기획(MD)', task:'주간 실적 보고 검토', metric:'보고서 검토에 걸린 시간',
+  qs:['써 보니 어디서 시간이 줄고 어디서 늘었어요?','AI 초안에서 다시 확인하거나 고친 부분이 있었어요?'], rule:'숫자와 출처는 원문과 대조한 뒤 쓴다',
+  out:'1) 30일 목표\n주간 실적 보고 검토에 AI 초안을 써서 검토 시간을 줄이고, 숫자 확인은 끝까지 사람이 맡는다.\n\n2) 4주 계획\n1주 | 지금 방식으로 검토하며 걸린 시간 적어 두기 | 평소 검토 시간\n2주 | 내부 숫자를 뺀 빈 양식으로 AI에게 검토 항목 초안 받기 | 쓸 만한 항목이 몇 개인지\n3주 | AI 초안으로 검토하고 숫자는 원문과 대조 | 다시 확인한 숫자가 몇 개였는지\n4주 | 1:1로 팀원 소감 듣고 계속할지 정하기 | 검토 시간이 줄었는지, 부담이 늘지 않았는지\n\n3) 팀원에게 알릴 말\n다음 한 달 동안 주간 실적 보고 검토에 AI를 시범으로 써 봅니다.\nAI는 검토 항목 초안만 만들고, 숫자 확인과 해석은 우리가 합니다.\n써 보면서 불편한 점은 1:1 때 편하게 말해 주세요.\n\n4) 30일 뒤 돌아볼 질문\n검토 시간이 실제로 줄었나?\nAI 초안 때문에 놓치거나 다시 본 숫자는 없었나?\n계속하려면 무엇을 바꿔야 하나?'},
+ {name:'CS | 사내 공지 작성', team:'CS.CX', task:'사내 공지.안내문 작성', metric:'공지 뒤 들어온 같은 문의 수',
+  qs:['AI 초안에서 다시 확인하거나 고친 부분이 있었어요?','이 업무에 AI를 계속 쓰려면 무엇이 바뀌면 좋을까요?'], rule:'AI 결과물에는 [확인 필요] 표시를 지우지 않고 올린다',
+  out:'1) 30일 목표\n상담원 안내 공지를 AI 초안으로 빠르게 만들고, 공지 뒤 같은 문의가 줄었는지 본다.\n\n2) 4주 계획\n1주 | 최근 공지 2건을 골라 뒤에 들어온 같은 문의 세어 두기 | 지금의 같은 문의 수\n2주 | 확정된 안내 사항만 넣어 AI로 공지 초안 만들기 | [확인 필요] 표시가 남은 곳\n3주 | 담당자가 대상, 일시, 문의처 확인 뒤 공지 | 공지 뒤 같은 문의 수\n4주 | 1:1로 상담원 반응 듣고 공지 양식 정하기 | 문의가 줄었는지, 표현이 어색하지 않았는지\n\n3) 팀원에게 알릴 말\n이번 달 상담 안내 공지는 AI 초안으로 먼저 만들어 봅니다.\n고객정보는 넣지 않고, 확정된 안내 사항만 씁니다.\n[확인 필요] 표시는 지우지 말고 그대로 올려 주세요.\n\n4) 30일 뒤 돌아볼 질문\n공지 뒤 같은 문의가 줄었나?\n공지 만드는 시간은 어땠나?\n상담원이 안내하기 쉬워졌나?'},
+ {name:'방송 | 편성안 검토', team:'방송기획.제작.공영라방', task:'편성안.방송 계획 검토', metric:'방송 직전 수정 요청 횟수',
+  qs:['쓰면서 불편하거나 걱정되는 점이 있었어요?','내가 도와줄 일이 있다면 무엇일까요?'], rule:'③ 업무는 AI를 쓰기 전에 나에게 먼저 묻는다',
+  out:'1) 30일 목표\n공개 자료로 만든 AI 점검표로 편성안을 미리 살펴, 방송 직전 수정 요청을 줄인다.\n\n2) 4주 계획\n1주 | 최근 방송 직전 수정 요청이 어디서 생겼는지 적어 두기 | 지금의 수정 요청 횟수\n2주 | 미공개 편성은 빼고 AI로 편성 점검표 초안 만들기 | 점검표에 빠진 항목\n3주 | 점검표로 편성안을 미리 보고 담당자가 판단 | 방송 직전 수정 요청 횟수\n4주 | 1:1로 PD 의견 듣고 점검표 다듬기 | 수정이 줄었는지, 일이 늘지 않았는지\n\n3) 팀원에게 알릴 말\n한 달 동안 편성안 점검에 AI로 만든 점검표를 써 봅니다.\n미공개 편성과 내부 매출 목표는 넣지 않습니다.\n판단이 애매한 건 AI 전에 저에게 먼저 물어 주세요.\n\n4) 30일 뒤 돌아볼 질문\n방송 직전 수정 요청이 줄었나?\n점검표에서 실제로 쓴 항목은 무엇인가?\n점검표가 오히려 일을 늘리지는 않았나?'},
+ {name:'경영기획 | 경영진 보고', team:'경영기획.재무.전략', task:'경영진 보고 자료 만들기', metric:'보고 전 고친 횟수',
+  qs:['써 보니 어디서 시간이 줄고 어디서 늘었어요?','쓰면서 불편하거나 걱정되는 점이 있었어요?'], rule:'AI를 쓴 결과물은 보고할 때 AI를 썼다고 밝힌다',
+  out:'1) 30일 목표\n경영진 보고 자료의 목차와 문안 초안을 AI로 만들고, 핵심 메시지와 숫자는 사람이 정한다.\n\n2) 4주 계획\n1주 | 지난 보고 자료를 몇 번 고쳤는지 적어 두기 | 지금의 수정 횟수\n2주 | 공개 자료와 빈 양식으로 AI에게 목차, 문안 초안 받기 | 초안에서 그대로 쓴 부분\n3주 | AI 초안으로 보고 자료를 만들고 AI 사용을 밝히기 | 보고 전 고친 횟수\n4주 | 1:1로 담당자 소감 듣고 계속할 범위 정하기 | 시간이 줄었는지, 품질이 떨어지지 않았는지\n\n3) 팀원에게 알릴 말\n이번 달 보고 자료는 목차와 문안 초안을 AI로 먼저 만들어 봅니다.\n숫자와 핵심 메시지는 우리가 직접 정합니다.\nAI를 쓴 자료는 보고할 때 AI를 썼다고 밝혀 주세요.\n\n4) 30일 뒤 돌아볼 질문\n보고 전 고친 횟수가 줄었나?\nAI 초안이 시간을 줄였나, 늘렸나?\n어디까지 AI에 맡기는 게 맞나?'}
+];
+function p3PresetInit(){
+  if (!INSTR) return; const host = document.getElementById('fields-p3'); if (!host) return;
+  const box = document.createElement('div'); box.className = 'tnote';
+  box.innerHTML = '<b>강사 메모</b>시연용 예시 불러오기 (직무, 시범 업무, 볼 지표, 질문 2개, 원칙이 한 번에 채워집니다. 실습 1의 직무도 함께 바뀝니다. 결과 예는 새 채팅 기준입니다) ';
+  const outBox = document.createElement('div'); outBox.className = 'box'; outBox.hidden = true;
+  outBox.innerHTML = '<div class="ptitle" style="font-weight:700;margin-bottom:6px">이 예시로 받게 되는 결과 예 (강사 참고. 실제 답은 조금씩 다릅니다)</div><pre></pre>';
+  P3PRESETS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.style.margin = '4px'; b.textContent = p.name;
+    b.addEventListener('click', () => {
+      S.sel['p1.team'] = [p.team]; S.sel['p3.task'] = []; S.sel['p3.metric'] = []; S.sel['p3.qs'] = p.qs.slice(); S.sel['p3.rule'] = [];
+      S.txt['p3.taskx'] = p.task; S.txt['p3.metricx'] = p.metric; S.txt['p3.qsx'] = ''; S.txt['p3.rulex'] = p.rule; S.edit['p3'] = null; save();
+      const s1 = CFG.steps.find(x => x.id === 'p1'), s3 = CFG.steps.find(x => x.id === 'p3');
+      try { renderFields(s1); renderPreview(s1); renderCard(); } catch (e) {}
+      renderFields(s3); renderPreview(s3);
+      outBox.querySelector('pre').textContent = p.out; outBox.hidden = false; });
+    box.appendChild(b); });
+  box.appendChild(outBox);
+  host.parentNode.insertBefore(box, host);
+}
+
+function planWordInit(){ const b = document.getElementById('plan-word'); if (!b) return;
+  b.addEventListener('click', () => { const ta = document.getElementById('paste-p3'); const v = (ta && ta.value || '').trim();
+    const m = document.getElementById('pastemsg-p3');
+    if (!v) { if (m) m.innerHTML = '<div class="warn">먼저 ChatGPT 답을 위 칸에 붙여넣어 주세요.</div>'; if (ta) ta.focus(); return; }
+    const team = ((S.sel['p1.team'] || [])[0] || '').trim();
+    saveWord((team ? team + ' ' : '우리 팀 ') + 'AI 활용 30일 Action Plan', mdToHtml(v), '30일_Action_Plan' + (team ? '_' + team.replace(/[\\/:*?"<>|\s]+/g, '') : '') + '.doc');
+    if (m) m.innerHTML = '<div class="note">워드 파일을 내려받았습니다. 팀원과 공유하고 패들렛에도 올려 주세요.</div>'; }); }
 
 init(); extraInit(); show();
 </script></body></html>
