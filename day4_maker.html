@@ -1,4 +1,72 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나만의 업무 대시보드 메이커</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:#222;font:14px/1.6 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:24px}header,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header h1{margin:0 auto 0 0;font-size:25px}button,input,select,textarea{font:inherit;padding:8px;border:1px solid #ccc;border-radius:6px;background:white;color:#222}button{cursor:pointer}.primary{background:#b70928;color:white;border-color:#b70928}section,article,.alert{background:white;border:1px solid #ddd;border-radius:9px;padding:16px;margin-top:14px}article small{display:block;white-space:pre-line}.alert{border-color:#b70928;color:#b70928}.alert p{margin:4px 0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.toolbar label{margin:0}body{word-break:keep-all}h2{font-size:17px;margin:0 0 10px}small{color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.kpi{font-size:30px;font-weight:700;overflow-wrap:anywhere}.bad{color:#b70928}.good{color:#187343}.barrow{display:grid;grid-template-columns:minmax(85px,25%) 1fr minmax(65px,auto);gap:8px;align-items:center;margin:9px 0;overflow-wrap:anywhere}.calcbtn{margin-left:12px;padding:3px 10px;font-size:13px;font-weight:400}section:not(.calc) .how,section:not(.calc) .sub{display:none}.how{background:#f5f5f5;border-radius:6px;padding:6px 10px;margin-bottom:12px;color:#444}.sub{grid-column:2/-1;margin-top:-6px}.track{height:14px;background:#eee;position:relative}.fill{height:100%;background:#555;position:absolute}.scroll{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left;white-space:nowrap}th{background:#eee}dialog{width:min(740px,95vw);border:1px solid #ccc;border-radius:10px;padding:20px}dialog::backdrop{background:#0006}textarea{width:100%;height:180px}label{display:block;margin:8px 0}svg{width:100%;height:auto}#status{color:#666} @media print{header button,.actions,dialog,details,#status,.no-print{display:none!important}body{background:white}main{padding:0}section,article{break-inside:avoid}}</style><main><header><h1 id="title">나만의 업무 대시보드</h1><button class="primary" id="import">데이터 넣기</button><button id="sample">예시 데이터</button><button id="metric">지표 추가</button><button id="edit">화면 편집</button><button onclick="print()">인쇄 / PDF</button></header><small>넣은 데이터는 밖으로 보내지 않습니다.<span class="no-print"><br><b>임시저장됩니다. 이 탭을 닫으면 지워집니다.</b> 계속 쓰려면 맨 아래 [표 내려받기]를 누르고, 다음에 [데이터 넣기]에서 그 파일을 선택하세요.<br>함께 쓰는 PC에서는 끝날 때 [데이터 지우기]를 누르고, 내려받은 파일도 지우세요.</span></small><p id="status"></p><div id="dashboard"></div><details id="raw"><summary>데이터 표 보기</summary><div class="scroll" id="table"></div></details><section class="actions no-print"><button id="csv">📥 표 내려받기 (엑셀용)</button><button id="clear">데이터 지우기</button><small style="flex-basis:100%">내려받은 파일에는 넣은 숫자가 들어 있습니다.</small></section></main><dialog id="dlg"><form method="dialog"><button style="float:right">닫기</button></form><div id="body"></div></dialog><script>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나만의 업무 대시보드 메이커</title><style>
+:root{--bg:#f4f4f6;--card:#fff;--ink:#1c1b22;--dim:#6b6a75;--faint:#9a99a3;--line:#e6e6ea;--well:#f7f7f9;--accent:#3b3577;--red:#b70928;--green:#187343;--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","맑은 고딕",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:1240px;margin:auto;padding:36px 32px 56px}
+header{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+header h1{margin:0 auto 0 0;font-size:26px;font-weight:800;letter-spacing:-.6px}
+.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{cursor:pointer;font-weight:600;font-size:13.5px;transition:background .15s,border-color .15s}
+button:hover{background:var(--well);border-color:#d3d3da}
+header button:not(.primary){background:transparent}
+header button:not(.primary):hover{background:var(--card)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.primary:hover{background:#2c2760;border-color:#2c2760}
+main>small{display:block;margin-top:10px;color:var(--faint);font-size:13px;line-height:1.7}
+main>small b{color:var(--dim);font-weight:600}
+#status{margin:8px 0 0;color:var(--faint);font-size:12.5px}
+#status:empty{display:none}
+section,.alert{background:var(--card);border:0;border-radius:14px;padding:22px 24px;margin-top:14px;box-shadow:0 1px 2px rgba(20,20,40,.04),0 4px 16px rgba(20,20,40,.04)}
+h2{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:0 0 16px;letter-spacing:-.2px}
+article{flex:1 1 200px;min-width:0;margin:0;padding:16px 18px;border-radius:10px;background:var(--well)}
+article h2{font-size:14px;margin-bottom:10px}
+article>small:first-child{font-size:13px;font-weight:600;color:var(--dim)}
+article small{display:block;white-space:pre-line}
+article>.kpi+small{display:none;font-size:12px;color:var(--faint);margin-top:4px}
+#dashboard:has(section.calc) article>.kpi+small{display:block}
+small{color:var(--dim)}
+.alert{background:#fdf4f5;color:var(--red);box-shadow:none;font-size:13.5px}
+.alert p{margin:3px 0}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;color:var(--dim);font-size:13.5px}
+.toolbar label{margin:0}
+.grid{display:flex;flex-wrap:wrap;gap:10px}
+section:has(.barrow) .grid article,section:has(svg) .grid article{flex-basis:200px}
+.kpi{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bad{color:var(--red)}
+.good{color:var(--green)}
+.barrow{display:grid;grid-template-columns:minmax(56px,30%) 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:13.5px;overflow-wrap:anywhere}
+.barrow>span:first-child{color:var(--dim)}
+.barrow>span:last-of-type{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.calcbtn{margin-left:auto;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--dim);background:transparent}
+section:not(.calc) .how,section:not(.calc) .sub{display:none}
+.how{border-radius:6px;padding:6px 10px;margin-bottom:10px;background:var(--card);color:var(--dim);font-size:12.5px}
+.sub{grid-column:2/-1;margin-top:-6px;font-size:12px;color:var(--faint)}
+.track{height:8px;background:#e7e7ec;border-radius:4px;position:relative;overflow:hidden}
+.fill{height:100%;background:#4a4956;border-radius:4px;position:absolute}
+section>p.bad{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border-radius:999px;background:#fdf1f3;font-weight:600;font-size:13px}
+section>p:not(.bad){margin:0;color:var(--dim)}
+details{margin-top:14px;background:var(--card);border-radius:14px;padding:14px 24px;box-shadow:0 1px 2px rgba(20,20,40,.04)}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--dim)}
+.scroll{overflow:auto;max-height:420px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--card);color:var(--dim);font-weight:600;font-size:12.5px;position:sticky;top:0;border-bottom:1px solid #d6d6dc}
+section.actions{background:transparent;box-shadow:none;padding:4px 0}
+section.actions small{color:var(--faint);font-size:12.5px}
+dialog{width:min(720px,95vw);border:0;border-radius:16px;padding:24px 28px;box-shadow:0 24px 64px rgba(20,20,40,.22)}
+dialog h2{font-size:18px}
+dialog::backdrop{background:rgba(20,20,30,.4)}
+dialog .actions{margin:6px 0 4px}
+dialog .actions button{padding:4px 10px;font-size:13px;font-weight:500}
+textarea{width:100%;height:180px}
+label{display:block;margin:10px 0;color:var(--dim);font-size:13.5px;font-weight:600}
+label input:not([type=checkbox]),label select{margin-left:6px;color:var(--ink);font-weight:400}
+svg{width:100%;height:auto}
+@media(max-width:650px){main{padding:20px 16px}header h1{flex-basis:100%;margin-bottom:8px}}
+@media print{header button,.actions,dialog,details,#status,.no-print{display:none!important}body{background:white}main{padding:0}section,article{box-shadow:none;break-inside:avoid}section{border:1px solid var(--line)}}
+</style><main><header><h1 id="title">나만의 업무 대시보드</h1><button class="primary" id="import">데이터 넣기</button><button id="sample">예시 데이터</button><button id="metric">지표 추가</button><button id="edit">화면 편집</button><button onclick="print()">인쇄 / PDF</button></header><small>넣은 데이터는 밖으로 보내지 않습니다.<span class="no-print"><br><b>임시저장됩니다. 이 탭을 닫으면 지워집니다.</b> 계속 쓰려면 맨 아래 [표 내려받기]를 누르고, 다음에 [데이터 넣기]에서 그 파일을 선택하세요.<br>함께 쓰는 PC에서는 끝날 때 [데이터 지우기]를 누르고, 내려받은 파일도 지우세요.</span></small><p id="status"></p><div id="dashboard"></div><details id="raw"><summary>데이터 표 보기</summary><div class="scroll" id="table"></div></details><section class="actions no-print"><button id="csv">📥 표 내려받기 (엑셀용)</button><button id="clear">데이터 지우기</button><small style="flex-basis:100%">내려받은 파일에는 넣은 숫자가 들어 있습니다.</small></section></main><dialog id="dlg"><form method="dialog"><button style="float:right">닫기</button></form><div id="body"></div></dialog><script>
 'use strict';const $=x=>document.getElementById(x), E=(tag,text,cls)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}, key='offline-dashboard-maker-v1';let s={title:'나만의 업무 대시보드',dir:'high',cols:{},headers:[],rows:[],metrics:[],group:'',chart:'bar',filter:'',hidden:[]};try{let x=JSON.parse(sessionStorage.getItem(key));if(x&&Array.isArray(x.rows))s=x}catch{}function save(){try{sessionStorage.setItem(key,JSON.stringify(s));$('status').textContent=s.rows.length?'임시저장됨 · '+s.rows.length+'개 행':''}catch{$('status').textContent='임시저장을 할 수 없습니다. [표 내려받기]를 이용하세요'}}const num=x=>{if(x==null||String(x).trim()==='')return NaN;let t=String(x).trim().replace(/,/g,'').replace(/%$/,'');return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)?Number(t):NaN}, fmt=x=>Number.isFinite(x)?x.toLocaleString('ko-KR',{maximumFractionDigits:2}):'-';function numeric(){return s.headers.filter(h=>{let v=s.rows.map(r=>r[h]).filter(x=>String(x??'').trim());return v.length&&v.every(x=>Number.isFinite(num(x)))})}function parse(t){t=t.replace(/^\uFEFF/,'');let d=t.split(/\r?\n/)[0].includes('\t')?'\t':',',a=[],r=[],v='',q=false;for(let i=0;i<t.length;i++){let c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}else if(c==='"'&&!v)q=true;else if(c===d){r.push(v);v=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(v);a.push(r);r=[];v=''}else v+=c}if(q)throw Error('따옴표를 확인하세요');r.push(v);a.push(r);a=a.filter(r=>r.some(x=>x.trim()));let h=a.shift()?.map(x=>x.trim());if(!h||h.some(x=>!x)||new Set(h).size!==h.length||!a.length)throw Error('첫 줄은 열 이름이어야 합니다. 빈 이름이나 같은 이름이 없는지, 제목 줄이 들어가지 않았는지 확인하세요');if(a.some(r=>r.length!==h.length))throw Error('열 개수가 다른 행이 있습니다');return {headers:h,rows:a.map(r=>Object.fromEntries(h.map((x,i)=>[x,r[i]])))}}
 function calculate(f,rows,agg='sum'){let i=0;const ws=()=>{while(/\s/.test(f[i]||'')&&i<f.length)i++};function atom(){ws();if(f[i]==='('){i++;let v=expr();ws();if(f[i++]!==')')throw Error('괄호 확인');return v}if(f[i]==='-'||f[i]==='+'){let c=f[i++];return (c==='-'?-1:1)*atom()}if(f[i]==='['){let j=f.indexOf(']',++i);if(j<0)throw Error('열 이름 괄호 확인');let h=f.slice(i,j);i=j+1;if(!s.headers.includes(h))throw Error('없는 열: '+h);let a=rows.map(r=>num(r[h]));if(!a.length||a.some(x=>!Number.isFinite(x)))return NaN;let v=a.reduce((a,b)=>a+b,0);return agg==='avg'?v/a.length:v}let m=f.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);if(!m)throw Error('계산식 확인');i+=m[0].length;return Number(m[0])}function term(){let v=atom();ws();while(f[i]==='*'||f[i]==='/'){let c=f[i++],b=atom();v=c==='*'?v*b:b===0?NaN:v/b;ws()}return v}function expr(){let v=term();ws();while(f[i]==='+'||f[i]==='-'){let c=f[i++],b=term();v=c==='+'?v+b:v-b;ws()}return v}let v=expr();ws();if(i!==f.length)throw Error('지원하지 않는 계산식');return Number.isFinite(v)?v:NaN}function val(m,r){try{return calculate(m.formula,r,m.agg)}catch{return NaN}}const isRate=h=>/율|비중|%/.test(h)||s.rows.some(r=>String(r[h]).includes('%')),isAvg=h=>isRate(h)||/단가|평균|점수|기간|시간/.test(h),isLabel=h=>/(^|[^전작])(연도|년도)$|^(년|연|월|분기|일자|날짜|번호|순번|코드|사번|no\.?|year)$/i.test(h.trim()),unitCol=()=>s.headers.find(h=>h.trim()==='단위'),units=rows=>{let u=unitCol();return u?new Set(rows.map(r=>String(r[u]).trim())):new Set()};
 function autoMetric(kind){let c=s.cols||{},low=s.dir==='low';if(kind==='ach')return {name:'달성률',formula:low?`[${c.target}]/[${c.actual}]*100`:`[${c.actual}]/[${c.target}]*100`,unit:'%',threshold:95,direction:'low',agg:c.avg?'avg':'sum',auto:'ach'};return {name:'전년 대비',formula:c.rate?`[${c.actual}]-[${c.prior}]`:`([${c.actual}]/[${c.prior}]-1)*100`,unit:c.rate?'%p':'%',threshold:0,direction:low?'high':'low',agg:c.avg?'avg':'sum',auto:'yoy'}}
