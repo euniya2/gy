@@ -72,6 +72,8 @@
   footer{color:var(--dim);font-size:13px;text-align:center;padding:24px 20px}
   @media print{nav{display:none}body{background:#fff}.copy,.pager{display:none}.page{display:block}}
 
+details.apply{margin:22px 0 6px;border:1px solid #d9d3ec;border-radius:12px;padding:12px 16px;background:#faf9fd}details.apply summary{cursor:pointer;font-weight:700;color:#3b3486}
+
   .field{margin:16px 0}
   .flabel{font-weight:700;font-size:16px;margin:0 0 6px;color:var(--ink)}
   .flabel small{font-weight:400;color:var(--dim);font-size:13.5px;margin-left:6px}
@@ -242,10 +244,16 @@
 - A4 한 장</pre><button class="bigcopy boxcopy" type="button">📋 프롬프트 복사</button></div>
 <div class="note">파일을 만드는 데 시간이 조금 걸릴 수 있습니다. 고칠 생각이라면 고친 다음에 저장해야 고친 내용이 파일에 들어갑니다.</div><div class="pastebox"><h4>📥 AI 의사결정 1PAGE 붙여넣기</h4><p class="sub" style="margin:0 0 6px">고친 1PAGE를 붙여넣으면 [내 기록]에 남습니다. DAY 5에서 다시 씁니다.</p>
 <textarea class="paste" id="paste-p6" placeholder="ChatGPT 답변 아래 복사 아이콘을 누른 뒤 여기에 Ctrl + V"></textarea>
-<div id="pastemsg-p6"></div></div><div class="note">'최종 결정' 칸은 비어 있습니다. 확인할 것을 확인한 뒤 <b>내가</b> 채웁니다.</div><div class="pager"><a class="btn ghost" href="#p5">← 실습 5 반대편 점검</a><a class="btn" href="#record">내 기록 →</a></div></section></div><div class="page" id="record"><section><h2>내 기록</h2>
+<div id="pastemsg-p6"></div></div><div class="note">'최종 결정' 칸은 비어 있습니다. 확인할 것을 확인한 뒤 <b>내가</b> 채웁니다.</div><details class="apply"><summary>🧩 수업 끝나고 업무에서 써 보기 · 보고용 3줄로</summary><p class="sub" style="margin:8px 0">같은 채팅에 이어서 붙여넣으면 1PAGE가 상사 보고용과 팀원 공유용으로 나뉩니다.</p><div class="box"><button class="copy" type="button" onclick="copyText(this.parentNode.querySelector('pre').textContent,this)">복사</button><pre>위 1PAGE를 두 가지로 나눠 다시 써줘.
+1. 상사 보고용 3줄: 결론 / 근거 / 필요한 결정
+2. 팀원 공유용 3줄: 정해진 것 / 우리 팀이 할 일 / 궁금하면 물어볼 곳
+
+[필수 조건]
+- 1PAGE에 없는 내용은 새로 만들지 않는다
+- 실명과 내부 숫자는 쓰지 않는다</pre></div></details><div class="pager"><a class="btn ghost" href="#p5">← 실습 5 반대편 점검</a><a class="btn" href="#record">내 기록 →</a></div></section></div><div class="page" id="record"><section><h2>내 기록</h2>
   <p class="sub">안건, 내가 고른 대안과 이유, AI 의사결정 1PAGE, 단계별 프롬프트가 남습니다. 이 컴퓨터의 이 브라우저에만 저장됩니다.</p>
-  <div class="warn">여러 사람이 함께 쓰는 PC라면 수업이 끝날 때 <b>[기록 지우기]</b>를 눌러 주세요. 보관하려면 먼저 <b>[기록 인쇄]</b>를 누릅니다.</div>
-  <div class="tools"><button class="mini" id="rec-print" type="button">🖨 기록 인쇄</button><button class="mini" id="rec-word" type="button">📄 워드로 저장</button><button class="mini" id="rec-copy" type="button">기록 전체 복사</button><button class="mini" id="rec-clear" type="button">기록 지우기</button></div>
+  <div class="note">기록은 5일차까지 이어서 씁니다. 지우기는 5일차 마지막에 한꺼번에 합니다.</div>
+  <div class="tools"><button class="mini" id="rec-print" type="button">🖨 기록 인쇄</button><button class="mini" id="rec-word" type="button">📄 워드로 저장</button><button class="mini" id="rec-copy" type="button">기록 전체 복사</button><button class="mini" id="rec-clear" type="button" style="display:none">기록 지우기</button></div>
   <div id="rec-list"></div><div class="pager"><a class="btn ghost" href="#start">← 처음으로</a><span></span></div></section></div></div>
 <footer>직책자 AI-Driven 리더십 강화 교육 | 판단에서 실행까지, 직책자의 AI 5일<br>※ 해당 문서는 배포 및 공유를 제한합니다</footer>
 <script>
