@@ -587,7 +587,7 @@
   <div class="myscroll"><table class="mytable edit" id="myTable"></table></div>
   <div class="rowtools"><button type="button" class="btn ghost" data-do="add">+ 줄 추가</button><button type="button" class="btn ghost" data-do="clear">숫자 모두 비우기</button><button type="button" class="btn ghost" data-do="back">예시로 되돌리기</button></div>
   <div class="mybtns"><button class="bigcopy ghost" type="button" id="myCopyTop">📋 내 데이터 표 복사</button><button class="bigcopy ghost" type="button" id="myCsvTop">📥 내 데이터 CSV 내려받기</button></div>
-  <div class="note">열의 순서: 이름, 목표, 실적, 전년실적, 두 번째 목표, 두 번째 실적, 비고<br>전년실적이나 두 번째 목표·실적이 없으면 비워 둡니다. 안 쓰는 줄은 <b>✕</b>로 지웁니다.<br>엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>표에 적은 내용은 저장되지 않습니다. <b>이 페이지를 새로고침하면 지워집니다.</b></div>
+  <div class="note">열의 순서: 이름, 목표, 실적, 전년실적, 두 번째 목표, 두 번째 실적, 비고<br>전년실적이나 두 번째 목표·실적이 없으면 비워 둡니다. 안 쓰는 줄은 <b>✕</b>로 지웁니다.<br>엑셀에서 여러 칸을 복사해 첫 칸에 붙여 넣으면 한 번에 채워집니다.<br>표에 적은 내용은 <b>이 PC의 브라우저에만 저장</b>됩니다. 다른 PC나 다른 브라우저에서는 보이지 않습니다.<br>공용 PC에서는 다 쓴 뒤 [예시로 되돌리기]를 누릅니다.</div>
 
   <h3>만들어지면 · 내 데이터 넣기</h3>
   <div class="steps">
@@ -838,6 +838,7 @@ document.getElementById('clearLog').addEventListener('click', () => {
   updatePicks();
   renderLog();
   try { localStorage.removeItem(KEY); } catch (e) {}
+  const back = document.querySelector('#p5 [data-do="back"]'); if (back) back.click();
 });
 </script>
 <script>
@@ -866,7 +867,16 @@ document.getElementById('clearLog').addEventListener('click', () => {
   const table = $('myTable');
   const sample = () => $('dataMD').textContent.trim().split(/\r?\n/).slice(1).map(l => l.split(','));
   const row = (v, i) => '<tr>' + COLS.map((c, k) => `<td><input autocomplete="off" class="${k > 0 && k < 6 ? 'num' : ''}" aria-label="${i + 1}번째 줄 ${c}" value="${v[k] || ''}"></td>`).join('') + '<td><button type="button" class="x" aria-label="줄 지우기">✕</button></td></tr>';
-  table.innerHTML = '<thead><tr>' + COLS.map(c => `<th><input class="colname" autocomplete="off" value="${c}" aria-label="${c} 열 이름"></th>`).join('') + '<th></th></tr></thead><tbody>' + sample().map(row).join('') + '</tbody>';
+  const MYKEY = 'mc2612-day3-my';
+  const NMS = ['nmTeam', 'nmDept', 'nmSales', 'nmProfit', 'nmUnit'];
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(MYKEY) || 'null'); } catch (e) {}
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const row0 = row;
+  const startRows = kept && kept.rows && kept.rows.length ? kept.rows : sample();
+  const startHeads = kept && kept.heads ? kept.heads : COLS;
+  table.innerHTML = '<thead><tr>' + COLS.map((c, i) => `<th><input class="colname" autocomplete="off" value="${esc(startHeads[i] != null ? startHeads[i] : c)}" aria-label="${c} 열 이름"></th>`).join('') + '<th></th></tr></thead><tbody>' + startRows.map((v, i) => row0(v.map(esc), i)).join('') + '</tbody>';
+  if (kept && kept.nm) NMS.forEach(id => { if (kept.nm[id] != null && $(id)) $(id).value = kept.nm[id]; });
   const body = table.tBodies[0];
   const heads = [...table.querySelectorAll('.colname')];
   const names = () => heads.map((x, i) => x.value.trim().replace(/,/g, ' ') || COLS[i]);
@@ -887,7 +897,14 @@ document.getElementById('clearLog').addEventListener('click', () => {
     if (list.length) out.push('', '[이름]', ...list, '- 제목, 카드, 그래프, 판단 도구에 모두 같게 적용할 것', '- 적은 이름만 바꾸고, 같은 글자가 들어간 다른 이름은 어색하지 않게 맞출 것');
     out.push('', '[필수 조건]', '- 계산 방법과 기준은 그대로 둘 것', '- 외부 라이브러리 없이, 인터넷 없이도 열릴 것', '- 넣은 데이터는 밖으로 보내지 말 것', '나머지는 그대로 둘 것. 수정한 전체 파일을 .html로 내려받을 수 있게 할 것.');
     $('colPrompt').textContent = out.join('\n');
+    keep();
   }
+  function keep() {
+    const v = { heads: heads.map(x => x.value), rows: [...body.rows].map(tr => [...tr.cells].slice(0, 7).map(td => td.firstChild.value)), nm: {} };
+    NMS.forEach(id => { v.nm[id] = $(id).value; });
+    try { localStorage.setItem(MYKEY, JSON.stringify(v)); } catch (e) {}
+  }
+  body.addEventListener('input', keep);
   [...heads, ...['nmTeam', 'nmDept', 'nmSales', 'nmProfit', 'nmUnit'].map($)].forEach(x => x.addEventListener('input', build));
   build();
   table.addEventListener('paste', e => {
@@ -908,11 +925,13 @@ document.getElementById('clearLog').addEventListener('click', () => {
     if (!e.target.closest('.x')) return;
     if (body.rows.length > 1) e.target.closest('tr').remove();
     else body.querySelectorAll('input').forEach(x => { x.value = ''; });
+    keep();
   });
   document.querySelectorAll('#p5 [data-do]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.do === 'add') { body.insertAdjacentHTML('beforeend', row([], body.rows.length)); body.lastElementChild.querySelector('input').focus(); }
     if (b.dataset.do === 'clear') body.querySelectorAll('.num').forEach(x => { x.value = ''; });
-    if (b.dataset.do === 'back') { body.innerHTML = sample().map(row).join(''); heads.forEach((x, i) => { x.value = COLS[i]; }); build(); }
+    if (b.dataset.do === 'back') { body.innerHTML = sample().map(row).join(''); heads.forEach((x, i) => { x.value = COLS[i]; }); NMS.forEach(id => { $(id).value = ''; }); build(); try { localStorage.removeItem(MYKEY); } catch (e) {} return; }
+    keep();
   }));
   function data(btn) {
     const warn = msg => { btn.textContent = msg; setTimeout(() => { btn.textContent = btn.dataset.label; }, 2500); return ''; };
